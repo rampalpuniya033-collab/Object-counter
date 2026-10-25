@@ -147,6 +147,17 @@
   .calendar-day:not(.selected):hover{border-color:#aaa}
   .field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;outline:none}
   .field textarea{min-height:78px;resize:vertical}
+  .amount-entry{position:relative;width:100%}
+  .amount-entry input{width:100%;padding-right:92px;font-variant-numeric:tabular-nums}
+  .amount-tools{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;gap:4px;align-items:center}
+  .amount-tool-btn{width:32px;height:32px;border:1px solid #e0e0e0;border-radius:9px;background:#fff;color:#111;display:grid;place-items:center;padding:0}
+  .amount-tool-btn:active{background:#f0f0f0}
+  .amount-tool-btn svg{width:16px;height:16px}
+  .amount-tool-btn.plus{font-size:22px;font-weight:500;line-height:1}
+  .amount-tool-btn:disabled{opacity:.35;cursor:default}
+  .amount-calculation{min-height:16px;margin-top:5px;color:#666;font-size:11px;line-height:1.35;font-variant-numeric:tabular-nums}
+  .amount-calculation.has-total{color:#111;font-weight:750}
+  .amount-calculation.invalid{color:#8a2828}
   .save-btn{width:100%;margin-top:14px;border:0;background:#111;color:#fff;border-radius:13px;padding:13px;font-weight:750}
   .cancel-btn{width:100%;margin-top:8px;border:1px solid var(--line);background:#fff;color:#111;border-radius:13px;padding:12px;font-weight:650}
   .history-group{margin-bottom:18px}.history-date{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:12px;color:var(--muted);font-weight:700}
@@ -513,7 +524,16 @@
         </div>
         <div class="field">
           <label for="amount">Amount (₹)</label>
-          <input type="number" id="amount" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required>
+          <div class="amount-entry">
+            <input type="text" id="amount" inputmode="decimal" autocomplete="off" placeholder="0.00 or 100+50" aria-describedby="amountCalculation" required>
+            <div class="amount-tools">
+              <button class="amount-tool-btn plus" type="button" id="amountPlusBtn" aria-label="Add another amount" title="Add another amount">+</button>
+              <button class="amount-tool-btn" type="button" id="amountUndoBtn" aria-label="Undo last amount" title="Undo last amount" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-2"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="amount-calculation" id="amountCalculation" aria-live="polite">Enter an amount, or add amounts with +.</div>
         </div>
         <div class="field">
           <label for="name">Expense name</label>
@@ -795,9 +815,71 @@
     return /^[^@\s]+@[A-Za-z0-9._-]+$/.test(String(value || "").trim());
   }
 
+  function parseAmountExpression(raw) {
+    const expression = String(raw ?? "").trim();
+    if (!expression) return null;
+    // Only add positive numeric terms separated by plus signs, e.g. 120+35.50+10.
+    const number = "(?:\\d+(?:\\.\\d*)?|\\.\\d+)";
+    const validExpression = new RegExp("^" + number + "(?:\\s*\\+\\s*" + number + ")*$");
+    if (!validExpression.test(expression)) return null;
+    const values = expression.split("+").map(part => Number(part.trim()));
+    if (values.some(value => !Number.isFinite(value) || value < 0)) return null;
+    const total = values.reduce((sum, value) => sum + value, 0);
+    return Number.isFinite(total) ? total : null;
+  }
+
+  function updateAmountCalculation() {
+    const raw = $("amount").value;
+    const output = $("amountCalculation");
+    const total = parseAmountExpression(raw);
+    const hasInput = raw.trim().length > 0;
+    output.classList.remove("has-total", "invalid");
+    if (total !== null) {
+      output.textContent = `Calculated total: ${money(total)}`;
+      output.classList.add("has-total");
+    } else if (hasInput) {
+      output.textContent = "Complete the amount expression, e.g. 100+50.";
+      output.classList.add("invalid");
+    } else {
+      output.textContent = "Enter an amount, or add amounts with +.";
+    }
+    $("amountUndoBtn").disabled = !hasInput;
+  }
+
+  function undoLastAmount() {
+    const current = $("amount").value.trim();
+    if (!current) return;
+    const parts = current.split("+").map(part => part.trim());
+    if (parts.length && parts[parts.length - 1] === "") parts.pop();
+    else parts.pop();
+    $("amount").value = parts.join("+");
+    updateAmountCalculation();
+    $("amount").focus();
+    const length = $("amount").value.length;
+    try { $("amount").setSelectionRange(length, length); } catch (_) {}
+  }
+
+  function addAmountTerm() {
+    const amountInput = $("amount");
+    const current = amountInput.value.trim();
+    if (!current || current.endsWith("+")) {
+      amountInput.focus();
+      return;
+    }
+    // Add a separator only after a complete expression, not after an unfinished one.
+    if (parseAmountExpression(current) === null) return;
+    amountInput.value = current + "+";
+    updateAmountCalculation();
+    amountInput.focus();
+    try { amountInput.setSelectionRange(amountInput.value.length, amountInput.value.length); } catch (_) {}
+  }
+
   function openUpiModal(fromExpenseForm=false) {
     $("myUpiId").value = getMyUpiId();
-    if (fromExpenseForm) $("upiPayAmount").value = $("amount").value || "";
+    if (fromExpenseForm) {
+      const calculatedAmount = parseAmountExpression($("amount").value);
+      $("upiPayAmount").value = calculatedAmount !== null && calculatedAmount > 0 ? calculatedAmount.toFixed(2) : "";
+    }
     $("upiModal").classList.add("open");
     $("upiModal").setAttribute("aria-hidden","false");
   }
@@ -878,6 +960,7 @@
         openModal();
         setSelectedDate(pending.date);
         $("amount").value = pending.amount.toFixed(2);
+        updateAmountCalculation();
         setSelectedPaymentMethod("UPI");
         setSelectedCategory(pending.category);
       }
@@ -890,6 +973,7 @@
     $("editId").value = expense?.id || "";
     setSelectedDate(expense?.date || dateKey());
     $("amount").value = expense?.amount ?? "";
+    updateAmountCalculation();
     $("name").value = expense?.name ?? "";
     setSelectedCategory(expense?.category ?? "Food");
     setSelectedPaymentMethod(expense?.paymentMethod ?? "Cash");
@@ -907,6 +991,7 @@
     closeAppDialog();
     $("expenseModal").classList.remove("open");
     $("expenseForm").reset();
+    updateAmountCalculation();
     $("editId").value = "";
     setSelectedCategory("Food");
     setSelectedPaymentMethod("Cash");
@@ -1389,14 +1474,23 @@
   $("addBtn").onclick = () => openModal();
   $("closeModal").onclick = closeModal;
   $("cancelBtn").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); closeModal(); });
+  $("amount").addEventListener("input", updateAmountCalculation);
+  $("amountPlusBtn").addEventListener("click", addAmountTerm);
+  $("amountUndoBtn").addEventListener("click", undoLastAmount);
 
   $("expenseForm").addEventListener("submit", e=>{
     e.preventDefault();
     const id = $("editId").value;
+    const calculatedAmount = parseAmountExpression($("amount").value);
+    if (calculatedAmount === null || calculatedAmount <= 0) {
+      updateAmountCalculation();
+      showAppDialog("Check amount", "Enter a valid amount such as 100, or add amounts like 100+50+20.", "OK");
+      return;
+    }
     const data = {
       id: id || crypto.randomUUID(),
       date: $("date").value || dateKey(),
-      amount: Number($("amount").value),
+      amount: calculatedAmount,
       name: $("name").value.trim(),
       category: $("category").value,
       paymentMethod: $("paymentMethod").value || "Cash",
