@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes">
+<meta name="viewport" content="width=1200, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes">
 <meta name="theme-color" content="#176b52">
 <title>राजस्थान जिला मानचित्र | अपना खाता डेमो पोर्टल</title>
 <style>
@@ -326,14 +326,34 @@ nav{display:none}
   .info-dialog{max-height:86vh;border-radius:14px}
   .app-modal-actions .btn{flex:1}
 }
+@page{
+  size:A4 portrait;
+  margin:10mm;
+}
 @media print{
-  header,nav,.drawer,.drawer-backdrop,.info-backdrop,.app-modal-backdrop,.toast,.menu-toggle,.notice,.hero,.quick,.actions,footer,.no-print{display:none!important}
-  body{background:white}
+  header,nav,.drawer,.drawer-backdrop,.info-backdrop,.app-modal-backdrop,.toast,.menu-toggle,.notice,.hero,.quick,.actions,footer,.no-print,.panel-back-bar,.jb-mode-pills,.jb-location-banner{display:none!important}
+  html,body{background:#fff!important;margin:0!important;padding:0!important;font-size:12px!important}
+  main,.wrap{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
   .panel{display:none!important}
-  .panel.active{display:block!important;border:0;box-shadow:none}
-  .result{display:block!important}
-  .result-head{background:white}
-  .wrap{width:100%}
+  .panel.active{display:block!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+  .panel.active h2{font-size:18px!important;margin:0 0 2px!important}
+  .panel.active .sub{font-size:11px!important;margin:0 0 10px!important}
+  .grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-bottom:10px!important}
+  .field label{font-size:10.5px!important;margin-bottom:3px!important}
+  .field input,.app-select-trigger{min-height:30px!important;padding:5px 8px!important;font-size:11px!important;box-shadow:none!important}
+  .app-select-chevron{display:none!important}
+  .result{display:block!important;margin-top:8px!important;border:1px solid #cbd5cf!important;border-radius:8px!important}
+  .result-head{background:#f7faf8!important;padding:8px 12px!important;font-size:12px!important;break-after:avoid;page-break-after:avoid}
+  .result-body{padding:10px 12px!important}
+  .info-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin-bottom:10px!important}
+  .info{padding:6px 8px!important;break-inside:avoid;page-break-inside:avoid}
+  .info small{font-size:9.5px!important}
+  .info strong{font-size:11.5px!important}
+  table{width:100%!important;border-collapse:collapse!important;font-size:11px!important}
+  thead{display:table-header-group}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  th,td{padding:6px 8px!important}
+  .disclaimer,.note,.result .muted,.result p{margin:8px 0 0!important;padding:6px 10px!important;font-size:10.5px!important;line-height:1.35!important;break-inside:avoid;page-break-inside:avoid}
 }
 
 /* =========================================================
@@ -1031,6 +1051,27 @@ html,body{touch-action:pan-x pan-y pinch-zoom;-webkit-text-size-adjust:100%;text
   color:#fff;
 }
 .jb-mode-pill:active{transform:scale(0.97);}
+
+
+/* Remove mobile Chrome/WebView blue tap highlight flash everywhere */
+*{-webkit-tap-highlight-color:transparent!important;-webkit-tap-highlight-color:rgba(0,0,0,0)!important;}
+button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,.jb-mode-pill,.rj-district,.tile,.nav-btn{
+  -webkit-tap-highlight-color:transparent!important;
+  -webkit-touch-callout:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.app-select-option:focus,.app-select-option:focus-visible,.app-select-option:active{
+  outline:none!important;
+  background:#eef6f2;
+}
+
+
+/* Keep exact desktop layout on mobile screens too (without affecting A4 print) */
+@media screen{
+  html,body{min-width:1120px!important;overflow-x:auto;}
+  .wrap{width:1120px!important;max-width:1120px!important;min-width:1120px!important;margin-left:auto!important;margin-right:auto!important;}
+}
 
 </style>
 </head>
