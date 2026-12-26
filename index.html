@@ -796,6 +796,199 @@ figcaption,.media-caption{
 html,body{touch-action:pan-x pan-y pinch-zoom;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .drawer-nav,.info-dialog,.app-modal,.select-sheet-list{touch-action:pan-y pinch-zoom}
 
+
+/* =========================================================
+   Interactive Rajasthan 41-District SVG Map & District Modal
+   ========================================================= */
+.rajasthan-map-wrap{
+  width:100%;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 8px 12px;
+  touch-action:pan-x pan-y pinch-zoom;
+}
+.rajasthan-svg{
+  width:100%;
+  max-width:760px;
+  height:auto;
+  display:block;
+  margin:0 auto;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.rj-district{
+  cursor:pointer;
+  outline:none;
+  transform-box:fill-box;
+  transform-origin:center;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),filter .18s ease;
+}
+.rj-district path{
+  stroke:#3f352d;
+  stroke-width:2;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+  transition:stroke .18s ease,stroke-width .18s ease,filter .18s ease;
+}
+.rj-district:hover{
+  transform:scale(1.028);
+  filter:drop-shadow(0 4px 10px rgba(15,81,61,.22));
+}
+.rj-district:hover path,
+.rj-district:focus-visible path{
+  stroke:#0f513d;
+  stroke-width:3;
+}
+.rj-district:active,
+.rj-district.is-pressed{
+  transform:scale(.945);
+  transition-duration:.11s;
+  filter:drop-shadow(0 6px 14px rgba(15,81,61,.26));
+}
+.rj-district.is-bounce{
+  animation:rjDistrictPop .34s cubic-bezier(.34,1.56,.64,1);
+}
+.rj-district.is-active path{
+  stroke:#0f513d;
+  stroke-width:3.4;
+}
+@keyframes rjDistrictPop{
+  0%{transform:scale(.93)}
+  55%{transform:scale(1.055)}
+  100%{transform:scale(1)}
+}
+.rj-district-label{
+  font-family:system-ui,-apple-system,"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;
+  font-weight:750;
+  fill:#18221e;
+  text-anchor:middle;
+  dominant-baseline:central;
+  pointer-events:none;
+  paint-order:stroke fill;
+  stroke:rgba(255,255,255,.82);
+  stroke-width:2.8px;
+  stroke-linejoin:round;
+}
+.rj-district-label-group{
+  pointer-events:none;
+  transform-box:fill-box;
+  transform-origin:center;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.rj-district.has-data .rj-saved-dot{
+  fill:#0f513d;
+  stroke:#fff;
+  stroke-width:1.8;
+  pointer-events:none;
+}
+.rj-map-outer-glow{
+  fill:none;
+  stroke:#0f513d;
+  stroke-width:3.2;
+  stroke-linejoin:round;
+  opacity:.22;
+  pointer-events:none;
+}
+.map-card-head{
+  flex-wrap:wrap;
+}
+.map-saved-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--soft);
+  border:1px solid #c6dfd2;
+  color:var(--green2);
+  font-size:11.5px;
+  font-weight:750;
+  white-space:nowrap;
+}
+.map-saved-badge .icon{width:14px;height:14px;color:var(--green)}
+.map-saved-badge[hidden]{display:none}
+.map-card-tools{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+/* District Details Modal */
+.district-modal-backdrop{
+  position:fixed;inset:0;z-index:78;
+  background:rgba(10,28,21,.5);
+  backdrop-filter:blur(2px);
+  display:grid;place-items:center;padding:16px;
+  opacity:0;visibility:hidden;
+  transition:opacity .22s var(--ease-ui),visibility .22s var(--ease-ui);
+}
+.district-modal-backdrop.visible{opacity:1;visibility:visible}
+.district-modal{
+  background:#fff;width:min(520px,100%);max-height:min(90vh,760px);
+  border:1px solid var(--line);border-radius:var(--radius-xl);
+  box-shadow:var(--shadow-modal);
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(16px) scale(.96);
+  transition:transform .24s var(--ease-ui);
+}
+.district-modal-backdrop.visible .district-modal{transform:translateY(0) scale(1)}
+.district-modal-top{height:4px;background:linear-gradient(90deg,var(--gold),var(--green));flex:none}
+.district-modal-head{
+  display:flex;align-items:center;gap:12px;
+  padding:15px 18px 13px;background:#f8fbf9;border-bottom:1px solid var(--line);flex:none;
+}
+.district-swatch{
+  width:42px;height:42px;border-radius:11px;border:2px solid rgba(15,81,61,.28);
+  display:grid;place-items:center;flex:none;color:#173228;
+}
+.district-swatch .icon{width:21px;height:21px}
+.district-modal-title{flex:1;min-width:0}
+.district-modal-title h3{margin:0;font-size:19px;color:var(--green2);line-height:1.2}
+.district-modal-title small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.district-modal-body{
+  padding:16px 18px;overflow-y:auto;flex:1;
+}
+.dm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dm-field-full{grid-column:1 / -1}
+.dm-field label{display:block;font-size:12.5px;font-weight:700;color:#40574d;margin-bottom:5px}
+.dm-field input,.dm-field textarea{
+  width:100%;border:1px solid #cfdcd5;border-radius:var(--radius-sm);
+  padding:10px 12px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;
+  outline:none;transition:border-color .18s,box-shadow .18s;
+}
+.dm-field textarea{min-height:76px;resize:vertical;line-height:1.45}
+.dm-field input:focus,.dm-field textarea:focus{
+  border-color:var(--green);box-shadow:0 0 0 3px #176b5218;
+}
+.dm-quick-links{
+  margin-top:15px;padding-top:13px;border-top:1px solid #e7eeea;
+}
+.dm-quick-label{
+  display:block;font-size:11.5px;font-weight:800;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;
+}
+.dm-quick-row{display:flex;flex-wrap:wrap;gap:8px}
+.dm-quick-row .btn{padding:8px 12px;font-size:12.5px;flex:1;min-width:110px}
+.district-modal-actions{
+  display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;
+  padding:13px 18px 16px;background:#f8fbf9;border-top:1px solid #e7eeea;flex:none;
+}
+.district-modal-actions .dm-del-btn{margin-right:auto}
+@media(max-width:520px){
+  .dm-grid{grid-template-columns:1fr}
+  .district-modal-backdrop{padding:10px}
+  .rajasthan-map-wrap{padding:4px 2px 8px}
+  .district-modal-actions .dm-del-btn{margin-right:0;width:100%}
+  .district-modal-actions .btn{flex:1}
+}
+@media print{
+  .district-modal-backdrop,.map-card-tools{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -902,24 +1095,23 @@ html,body{touch-action:pan-x pan-y pinch-zoom;-webkit-text-size-adjust:100%;text
     <div class="map-card-head">
      <div>
       <b data-i18n="home.mapCardTitle">राजस्थान प्रशासनिक मानचित्र</b>
-      <small data-i18n="home.mapCardSub">जिला सीमाएँ एवं विधानसभा क्षेत्र</small>
+      <small data-i18n="home.mapCardSub">किसी भी जिले पर क्लिक करके उसका विवरण भरें · 41 जिले</small>
+     </div>
+     <div class="map-card-tools">
+      <span class="map-saved-badge" id="mapSavedBadge" hidden>
+       <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+       <span id="mapSavedBadgeText"></span>
+      </span>
      </div>
     </div>
-    <div class="official-map-frame">
-     <div class="map-fallback" style="position:relative;z-index:1;min-height:220px">
-      <svg class="icon"><use href="#i-map"></use></svg>
-      <b data-i18n="home.fallbackTitle">सरकारी मानचित्र यहाँ खुलेगा</b>
-      <span data-i18n="home.fallbackDesc">यदि आपके ब्राउज़र में PDF दिखाई न दे, तो नीचे दिए गए आधिकारिक बटन चुनें।</span>
-     </div>
+    <div class="rajasthan-map-wrap" id="rajasthanMapWrap">
+     <svg id="rajasthanMapSvg" class="rajasthan-svg" viewBox="15 20 1045 965" role="img" data-i18n-aria="home.iframeTitle" aria-label="राजस्थान के सभी 41 जिलों का इंटरैक्टिव मानचित्र">
+      <g id="rjMapGlow"></g>
+      <g id="rjMapPolygons"></g>
+      <g id="rjMapLabels"></g>
+     </svg>
     </div>
-    <div class="map-source-note" data-i18n="home.sourceNote">स्रोत: राज्य निर्वाचन विभाग, राजस्थान · मानचित्र स्रोत में राज्य रिमोट सेंसिंग एप्लीकेशन सेंटर, विज्ञान एवं प्रौद्योगिकी विभाग, राजस्थान का उल्लेख है।</div>
    </div>
-   <div class="map-actions">
-    <a class="btn primary" href="https://gis.rajasthan.gov.in/citizen/Default.aspx" target="_blank" rel="noopener"><svg class="icon"><use href="#i-map"></use></svg><span data-i18n="home.gisBtn">सरकारी इंटरैक्टिव GIS मानचित्र</span></a>
-    <a class="btn secondary" href="https://election.rajasthan.gov.in/Elector%20Statics/Fact%20Sheet%2012.03.2026%20new%20map.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#i-file"></use></svg><span data-i18n="home.pdfBtn">जिला मानचित्र PDF</span></a>
-   </div>
-   <div class="home-hint"><svg class="icon"><use href="#i-menu"></use></svg><span data-i18n-html="home.hintHtml"><b>अन्य सभी सुविधाएँ</b> ऊपर बाईं ओर तीन लाइन वाले मेन्यू में उपलब्ध हैं।</span></div>
-   <p class="home-disclaimer" data-i18n="home.disclaimer">यह फ्रंटएंड डेमो है। सरकारी नक्शा/सूचना देखने के लिए ऊपर दिए गए आधिकारिक लिंक उपयोग करें।</p>
   </section>
 
   <!-- Jamabandi Panel -->
@@ -1072,7 +1264,6 @@ html,body{touch-action:pan-x pan-y pinch-zoom;-webkit-text-size-adjust:100%;text
     <button class="btn primary" id="checkStatus" type="button"><svg class="icon"><use href="#i-search"></use></svg><span data-i18n="status.checkBtn">स्थिति जाँचें</span></button>
    </div>
    <div class="result" id="statusResult"><div class="result-body" id="statusOutput"></div></div>
-</div>
   </section>
 
   <!-- Services Panel -->
@@ -1240,6 +1431,55 @@ html,body{touch-action:pan-x pan-y pinch-zoom;-webkit-text-size-adjust:100%;text
    </div>
   </div>
   <div class="select-sheet-list" id="selectSheetList" role="listbox"></div>
+ </section>
+</div>
+
+<!-- Interactive District Details Modal -->
+<div class="district-modal-backdrop" id="districtModalBackdrop" aria-hidden="true">
+ <section class="district-modal" id="districtModal" role="dialog" aria-modal="true" aria-labelledby="districtModalTitle">
+  <div class="district-modal-top"></div>
+  <div class="district-modal-head">
+   <div class="district-swatch" id="districtSwatch" aria-hidden="true">
+    <svg class="icon"><use href="#i-pin"></use></svg>
+   </div>
+   <div class="district-modal-title">
+    <h3 id="districtModalTitle">जिला</h3>
+    <small id="districtModalSub"></small>
+   </div>
+   <button class="icon-button app-modal-close" id="closeDistrictModal" type="button" data-i18n-aria="districtModal.closeAria" aria-label="जिला विवरण बंद करें">
+    <svg class="icon"><use href="#i-close"></use></svg>
+   </button>
+  </div>
+  <form class="district-modal-body" id="districtDetailsForm" novalidate>
+   <div class="dm-grid" style="grid-template-columns:1fr">
+    <div class="dm-field">
+     <label for="dmTehsil" data-i18n="common.tehsil">तहसील</label>
+     <select id="dmTehsil"><option value="">तहसील चुनें</option></select>
+    </div>
+    <div class="dm-field">
+     <label for="dmPanchayat" data-i18n="districtModal.panchayatLabel">ग्राम पंचायत</label>
+     <select id="dmPanchayat" disabled><option value="">पहले तहसील चुनें</option></select>
+    </div>
+    <div class="dm-field">
+     <label for="dmVillage" data-i18n="common.village">गाँव</label>
+     <select id="dmVillage" disabled><option value="">पहले ग्राम पंचायत चुनें</option></select>
+    </div>
+   </div>
+   <div class="dm-quick-links">
+    <span class="dm-quick-label" data-i18n="districtModal.quickLabel">सीधे सेवा खोलें</span>
+    <div class="dm-quick-row">
+     <button class="btn secondary" type="button" data-dm-go="jamabandi"><svg class="icon"><use href="#i-file"></use></svg><span data-i18n="nav.jamabandi">जमाबंदी नकल</span></button>
+     <button class="btn secondary" type="button" data-dm-go="map"><svg class="icon"><use href="#i-map"></use></svg><span data-i18n="nav.map">भू-नक्शा</span></button>
+    </div>
+   </div>
+  </form>
+  <div class="district-modal-actions">
+   <button class="btn secondary" id="dmCancelBtn" type="button" data-i18n="modal.cancel">रद्द करें</button>
+   <button class="btn primary" id="dmSaveBtn" type="submit" form="districtDetailsForm">
+    <svg class="icon"><use href="#i-check"></use></svg>
+    <span data-i18n="districtModal.saveBtn">विवरण सेव करें</span>
+   </button>
+  </div>
  </section>
 </div>
 
@@ -1421,7 +1661,7 @@ const I18N = {
       sub: "सरकारी प्रशासनिक मानचित्र · 41 जिले",
       districtsWord: "जिले",
       mapCardTitle: "राजस्थान प्रशासनिक मानचित्र",
-      mapCardSub: "जिला सीमाएँ एवं विधानसभा क्षेत्र",
+      mapCardSub: "किसी भी जिले पर क्लिक करके उसका विवरण भरें · 41 जिले",
       openFullMap: "पूरा नक्शा खोलें",
       iframeTitle: "राजस्थान सरकार का आधिकारिक प्रशासनिक जिला मानचित्र",
       fallbackTitle: "सरकारी मानचित्र यहाँ खुलेगा",
@@ -1647,6 +1887,31 @@ const I18N = {
       optionsCount: "विकल्प उपलब्ध",
       selectFirstDistrict: "कृपया पहले जिला चुनें।",
       selectFirstTehsil: "कृपया पहले तहसील चुनें।"
+    },
+    districtModal: {
+      closeAria: "जिला विवरण बंद करें",
+      panchayatLabel: "ग्राम पंचायत",
+      selectPanchayat: "ग्राम पंचायत चुनें",
+      selectPanchayatFirst: "पहले ग्राम पंचायत चुनें",
+      villageLabel: "गाँव / शहर",
+      khasraLabel: "खसरा / खाता नंबर",
+      ownerLabel: "खातेदार / आवेदक का नाम",
+      noteLabel: "अतिरिक्त विवरण",
+      tehsilPh: "तहसील का नाम",
+      villagePh: "गाँव या शहर का नाम",
+      khasraPh: "उदाहरण: 125/2",
+      ownerPh: "पूरा नाम",
+      notePh: "इस जिले से संबंधित नोट्स या विवरण लिखें...",
+      quickLabel: "सीधे सेवा खोलें",
+      saveBtn: "विवरण सेव करें",
+      deleteBtn: "हटाएँ",
+      savedToast: "जिले का विवरण सेव हो गया।",
+      deletedToast: "जिले का विवरण हटा दिया गया।",
+      emptyWarning: "कृपया तहसील, ग्राम पंचायत और गाँव चुनें।",
+      deleteTitle: "जिला विवरण हटाएँ?",
+      deleteMsg: "क्या आप इस जिले का सेव किया गया विवरण हटाना चाहते हैं?",
+      savedBadgeSuffix: "जिले सेव",
+      savedStatus: "विवरण सेव है"
     }
   },
 
@@ -1713,7 +1978,7 @@ const I18N = {
       sub: "Official administrative map · 41 districts",
       districtsWord: "Districts",
       mapCardTitle: "Rajasthan Administrative Map",
-      mapCardSub: "District boundaries & assembly constituencies",
+      mapCardSub: "Click any district to fill in its details · 41 districts",
       openFullMap: "Open full map",
       iframeTitle: "Official Administrative District Map of Rajasthan Government",
       fallbackTitle: "Official map will load here",
@@ -1939,6 +2204,31 @@ const I18N = {
       optionsCount: "options available",
       selectFirstDistrict: "Please select a district first.",
       selectFirstTehsil: "Please select a tehsil first."
+    },
+    districtModal: {
+      closeAria: "Close district details",
+      panchayatLabel: "Gram Panchayat",
+      selectPanchayat: "Select Gram Panchayat",
+      selectPanchayatFirst: "Select panchayat first",
+      villageLabel: "Village / Town",
+      khasraLabel: "Khasra / Khata Number",
+      ownerLabel: "Account Holder / Applicant Name",
+      noteLabel: "Additional Details",
+      tehsilPh: "Tehsil name",
+      villagePh: "Village or town name",
+      khasraPh: "Example: 125/2",
+      ownerPh: "Full name",
+      notePh: "Enter notes or details related to this district...",
+      quickLabel: "Open service directly",
+      saveBtn: "Save Details",
+      deleteBtn: "Delete",
+      savedToast: "District details saved.",
+      deletedToast: "District details removed.",
+      emptyWarning: "Please select Tehsil, Gram Panchayat, and Village.",
+      deleteTitle: "Delete District Details?",
+      deleteMsg: "Do you want to remove the saved details for this district?",
+      savedBadgeSuffix: "saved",
+      savedStatus: "Details saved"
     }
   }
 };
@@ -1950,7 +2240,8 @@ const $ = id => document.getElementById(id);
 const STORAGE_LANG_KEY = "apnaKhataLang";
 const STORAGE_APPS_KEY = "apnaKhataDemoApps";
 
-let currentLang = localStorage.getItem(STORAGE_LANG_KEY) === "en" ? "en" : "hi";
+let currentLang = "hi";
+try { if (localStorage.getItem(STORAGE_LANG_KEY) === "en") currentLang = "en"; } catch (e) {}
 const state = {
   lastLandSearch: null,
   lastMapSearch: null,
@@ -2015,13 +2306,14 @@ function getApps() {
 const overlayState = {
   selectOpen: false,
   modalOpen: false,
+  districtOpen: false,
   infoOpen: false,
   drawerOpen: false,
   pushedTokens: []
 };
 
 function syncBodyLock() {
-  document.body.classList.toggle("modal-open", overlayState.selectOpen || overlayState.modalOpen || overlayState.infoOpen || overlayState.drawerOpen);
+  document.body.classList.toggle("modal-open", overlayState.selectOpen || overlayState.modalOpen || overlayState.districtOpen || overlayState.infoOpen || overlayState.drawerOpen);
 }
 
 function pushOverlayHistory(name) {
@@ -2056,6 +2348,11 @@ window.addEventListener("popstate", e => {
   if (overlayState.modalOpen) {
     popOverlayToken("modal");
     AppModal.dismissFromBack();
+    return;
+  }
+  if (overlayState.districtOpen) {
+    popOverlayToken("district");
+    closeDistrictModal(true);
     return;
   }
   if (overlayState.infoOpen) {
@@ -2253,8 +2550,11 @@ const AppSelect = (() => {
     mutationDistrict: "#i-pin",
     tehsil: "#i-map",
     mapTehsil: "#i-map",
+    dmTehsil: "#i-map",
+    dmPanchayat: "#i-grid",
     village: "#i-home",
     mapVillage: "#i-home",
+    dmVillage: "#i-home",
     searchType: "#i-search",
     year: "#i-calendar",
     mutationType: "#i-edit"
@@ -2278,6 +2578,8 @@ const AppSelect = (() => {
 
   function getDisabledHint(select) {
     if (select.id === "tehsil" || select.id === "mapTehsil") return t("picker.selectFirstDistrict");
+    if (select.id === "dmPanchayat") return t("common.selectTehsilFirst");
+    if (select.id === "dmVillage") return t("districtModal.selectPanchayatFirst");
     if (select.id === "village" || select.id === "mapVillage") return t("picker.selectFirstTehsil");
     return "";
   }
@@ -2681,7 +2983,7 @@ function renderStatusResult(no) {
 --------------------------------------------------------- */
 function applyLanguage(lang, notify = false) {
   currentLang = lang === "en" ? "en" : "hi";
-  localStorage.setItem(STORAGE_LANG_KEY, currentLang);
+  try { localStorage.setItem(STORAGE_LANG_KEY, currentLang); } catch (e) {}
   document.documentElement.lang = currentLang;
   document.title = t("pageTitle");
 
@@ -2732,8 +3034,17 @@ function applyLanguage(lang, notify = false) {
     btn.setAttribute("aria-checked", active ? "true" : "false");
   });
 
-  // Re-render dynamic district grid & location dropdowns preserving values
+  // Re-render interactive Rajasthan SVG map & location dropdowns preserving values
   renderDistrictGrid();
+  renderRajasthanMap();
+  if (overlayState.districtOpen && activeDistrictKey) {
+    const info = getDistrictFullInfo(activeDistrictKey);
+    const saved = getAllDistrictDetails()[activeDistrictKey];
+    $("districtModalTitle").textContent = currentLang === "en" ? info.en : info.hi;
+    const secondary = currentLang === "en" ? info.hi : info.en;
+    $("districtModalSub").textContent = saved && saved.updatedAt ? `${secondary} · ${t("districtModal.savedStatus")}` : secondary;
+    populateDmTehsils(activeDistrictKey, $("dmTehsil").value, $("dmPanchayat").value, $("dmVillage").value);
+  }
   ["district", "mapDistrict", "mutationDistrict"].forEach(id => populateDistrictSelect(id, true));
   updateTehsilOptions("district", "tehsil", "village", true);
   updateTehsilOptions("mapDistrict", "mapTehsil", "mapVillage", true);
@@ -2876,6 +3187,10 @@ document.addEventListener("keydown", e => {
       $("appModalClose").click();
       return;
     }
+    if (overlayState.districtOpen) {
+      closeDistrictModal();
+      return;
+    }
     if (overlayState.infoOpen) {
       closeInfo();
       return;
@@ -2962,7 +3277,7 @@ $("makeApplication").addEventListener("click", () => {
     status: t("mutation.statusReceived"),
     date: new Date().toLocaleDateString(currentLang === "en" ? "en-IN" : "hi-IN")
   };
-  localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(apps));
+  try { localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(apps)); } catch (e) {}
   state.lastMutationNo = no;
   renderMutationResult(no);
   $("applicationNo").value = no;
@@ -3001,7 +3316,7 @@ $("clearDemoAppsBtn").addEventListener("click", async () => {
     confirmText: t("settings.clearConfirmBtn")
   });
   if (!ok) return;
-  localStorage.removeItem(STORAGE_APPS_KEY);
+  try { localStorage.removeItem(STORAGE_APPS_KEY); } catch (e) {}
   state.lastMutationNo = null;
   state.lastStatusNo = null;
   $("mutationResult").classList.remove("show");
@@ -3020,6 +3335,430 @@ function copyText(text) {
   }
 }
 
+
+
+/* ---------------------------------------------------------
+   13. Interactive Rajasthan 41-District SVG Map & Details Modal
+--------------------------------------------------------- */
+const STORAGE_DISTRICT_DETAILS_KEY = "apnaKhataDistrictDetails";
+const rajasthanMapData = {"जैसलमेर":{"key":"जैसलमेर","color":"#f3d4e6","paths":["M28,429L28,434L24,442L25,446L23,449L22,474L27,484L30,484L67,505L96,504L99,507L100,514L97,529L99,531L97,537L98,544L95,549L102,553L125,553L129,549L142,550L152,547L167,547L172,555L183,556L189,562L193,563L203,559L203,553L192,547L202,535L210,528L217,528L227,516L234,514L244,516L250,511L256,511L258,513L271,511L276,516L275,522L277,526L285,526L287,529L294,532L301,529L306,536L316,536L323,532L327,532L326,520L322,513L327,503L323,489L325,486L324,475L328,471L328,466L323,457L322,438L309,426L306,414L298,406L297,381L290,371L291,365L284,360L284,353L281,347L283,344L273,334L272,328L251,328L249,330L234,331L197,346L185,347L179,342L173,321L169,313L163,309L164,308L155,304L138,305L117,318L106,328L99,337L96,350L86,365L72,381L34,417Z"],"cx":168,"cy":439,"area":46778,"maxR":96.3},"बीकानेर":{"key":"बीकानेर","color":"#cae3c5","paths":["M571,221L564,221L561,218L562,204L556,197L551,203L548,203L544,198L535,200L527,189L506,190L501,192L495,201L495,205L483,217L475,236L467,242L457,244L432,242L418,234L391,235L378,230L361,218L352,229L342,263L312,295L305,316L305,320L309,327L309,335L313,335L323,326L329,329L338,338L338,345L333,355L343,359L349,359L354,356L360,361L354,377L357,382L364,380L369,374L384,369L388,369L395,376L402,372L406,377L414,378L418,388L433,398L446,393L450,397L451,406L453,408L462,407L467,418L472,420L491,405L494,390L499,385L507,384L506,382L509,377L528,383L536,380L537,370L535,354L540,349L551,346L555,354L559,354L566,347L577,343L580,320L583,315L585,304L590,299L591,294L587,290L578,288L570,278L564,276L559,277L555,271L558,265L558,254L562,248L562,235L572,228Z"],"cx":460,"cy":319,"area":35218,"maxR":76.2},"बाड़मेर":{"key":"बाड़मेर","color":"#afacd7","paths":["M271,512L262,514L250,512L244,517L239,517L237,515L227,517L217,529L210,529L193,545L194,548L204,553L204,558L193,564L183,557L172,556L167,548L152,548L142,551L129,550L125,554L112,555L102,554L94,550L88,560L90,589L110,617L121,623L146,623L151,620L154,623L153,654L156,662L159,664L163,674L176,687L180,697L179,703L183,718L202,752L209,758L215,757L226,739L226,734L233,729L234,720L239,714L249,709L263,709L266,706L279,707L294,693L300,677L308,670L307,664L299,664L297,660L286,651L286,638L283,630L292,625L293,619L284,612L284,604L271,597L273,587L264,587L259,583L258,569L274,548L284,538L289,537L289,531L285,527L277,527L275,525L275,516Z"],"cx":219,"cy":636,"area":24068,"maxR":65.8},"चूरू":{"key":"चूरू","color":"#ebf4b1","paths":["M728,203L713,199L707,204L699,204L695,210L670,212L664,206L654,206L648,203L646,205L647,213L643,217L631,216L627,219L619,220L616,218L601,218L596,213L587,220L572,221L573,228L563,235L563,248L559,254L559,265L556,271L558,276L564,275L570,277L578,287L589,290L592,294L591,299L586,304L580,324L578,343L575,346L564,349L559,355L556,355L551,347L538,351L536,354L538,370L537,380L542,384L557,380L572,393L580,373L590,362L609,361L630,365L635,359L634,353L638,346L634,336L640,328L641,307L650,301L655,293L668,292L670,287L680,280L683,268L689,265L693,258L709,272L722,272L730,267L736,252L747,245L741,239L741,235L739,236L735,233Z"],"cx":623,"cy":263,"area":15651,"maxR":44.0},"जोधपुर":{"key":"जोधपुर","color":"#fdca9f","paths":["M502,468L459,468L452,458L445,457L441,459L436,468L426,470L422,474L420,480L416,484L412,484L400,477L402,465L397,462L388,461L382,464L374,474L365,475L363,477L364,480L359,487L359,492L362,497L360,505L357,508L350,506L341,508L338,501L327,504L323,513L327,520L328,532L334,536L344,548L350,550L357,547L364,547L370,540L376,540L387,544L398,557L397,572L389,582L391,585L413,598L418,593L429,591L432,587L437,586L438,582L443,577L462,570L472,574L478,561L482,561L490,568L495,568L501,563L508,563L512,570L518,567L525,568L527,565L527,537L535,523L531,517L527,516L515,504L510,490L509,475Z"],"cx":454,"cy":517,"area":15608,"maxR":50.4},"श्रीगंगानगर":{"key":"श्रीगंगानगर","color":"#e4ec73","paths":["M581,61L550,60L548,57L556,40L552,32L541,33L526,48L505,52L499,56L487,59L476,73L476,80L463,119L447,149L442,155L441,154L442,157L433,167L427,181L410,188L386,203L384,202L374,210L370,210L367,214L362,216L362,218L378,229L391,234L418,233L432,241L457,243L467,241L474,236L482,217L494,205L497,195L503,190L527,188L535,199L544,197L548,202L551,202L556,196L557,188L569,176L576,158L574,156L571,158L557,158L546,146L538,146L535,143L535,137L539,131L530,121L529,113L533,109L548,104L557,95L566,94L569,88L581,76L583,67Z"],"cx":495,"cy":150,"area":14548,"maxR":42.4},"फलोदी":{"key":"फलोदी","color":"#b4d488","paths":["M272,327L274,334L284,344L282,347L285,353L285,360L292,365L291,371L298,381L299,406L307,414L310,426L323,438L324,457L329,466L329,471L325,475L326,486L324,489L328,503L338,500L341,507L350,505L358,507L361,497L358,492L358,487L363,480L362,477L365,474L374,473L382,463L388,460L397,461L403,466L401,477L405,481L416,483L423,472L429,468L436,467L442,457L448,456L449,435L446,420L451,407L449,397L446,394L433,399L417,388L414,379L408,379L402,373L395,377L388,370L369,375L362,382L357,383L353,377L359,361L354,357L349,360L335,358L332,355L337,345L337,338L329,330L323,327L313,336L310,336L304,319L286,326Z"],"cx":386,"cy":418,"area":14021,"maxR":43.4},"नागौर":{"key":"नागौर","color":"#f6bbcf","paths":["M451,409L447,420L450,435L449,456L455,460L456,465L459,467L502,467L510,475L511,490L516,504L527,515L531,516L536,523L547,525L554,523L570,524L578,520L591,522L598,517L608,515L612,511L613,505L611,503L611,498L613,495L613,488L611,483L598,471L597,458L593,447L594,441L589,426L590,418L576,403L581,395L581,391L577,388L571,394L557,381L542,385L537,381L528,384L509,378L506,385L499,386L495,389L492,405L472,421L465,416L463,408Z"],"cx":536,"cy":432,"area":13562,"maxR":49.2},"हनुमानगढ़":{"key":"हनुमानगढ़","color":"#bcbddc","paths":["M530,113L531,121L540,131L536,137L536,143L538,145L546,145L557,157L571,157L574,155L577,158L570,176L557,190L557,197L563,204L562,218L564,220L587,219L596,212L601,217L616,217L619,219L627,218L631,215L643,216L646,213L645,205L648,202L654,205L664,205L666,209L670,211L695,209L699,203L707,203L714,198L728,202L728,197L732,188L725,181L721,182L715,175L718,166L718,156L708,147L705,149L698,148L693,152L685,150L681,154L678,154L673,148L665,147L660,137L647,132L641,137L632,139L628,137L623,139L621,137L626,123L622,113L625,103L624,89L615,86L621,83L619,73L612,65L601,62L582,61L584,67L582,76L575,81L569,92L564,96L557,96L547,105L540,109L533,110Z"],"cx":616,"cy":177,"area":13085,"maxR":40.4},"जालोर":{"key":"जालोर","color":"#f09345","paths":["M438,636L427,625L418,611L407,606L403,609L404,613L398,623L398,628L383,634L380,641L370,651L357,652L352,658L334,652L329,653L322,647L318,648L307,662L309,670L301,677L295,693L279,708L266,707L263,710L249,710L239,715L235,720L234,729L227,734L227,739L215,758L241,762L258,755L275,761L285,759L293,767L300,762L308,762L318,756L323,761L337,764L342,759L353,758L353,750L357,741L361,738L366,739L371,736L373,723L384,715L393,705L405,687L409,676L411,674L417,674L424,678L430,677L432,672L427,663L442,654Z"],"cx":336,"cy":703,"area":12813,"maxR":42.3},"पाली":{"key":"पाली","color":"#e4d5dc","paths":["M526,569L518,568L512,571L509,564L501,564L495,569L490,569L482,562L478,562L475,572L472,575L460,571L447,576L439,582L437,587L415,596L413,603L410,605L411,608L416,609L423,616L428,625L440,638L443,654L439,658L435,658L428,663L433,672L429,679L428,689L435,693L443,691L448,696L449,702L439,709L434,715L434,720L439,725L449,729L454,739L466,729L472,720L473,712L478,701L481,698L489,697L502,682L505,670L514,663L523,652L530,633L539,621L538,606L542,599L553,590L552,587L531,576Z"],"cx":484,"cy":620,"area":11724,"maxR":47.9},"भीलवाड़ा":{"key":"भीलवाड़ा","color":"#afacd7","paths":["M565,617L564,621L566,628L560,637L562,644L555,650L558,655L554,661L557,677L563,681L561,689L565,693L570,693L575,701L583,702L585,698L592,694L599,686L606,688L612,685L615,690L621,691L625,687L642,683L647,689L653,688L666,693L687,695L696,713L706,707L721,706L718,692L723,683L720,674L714,672L699,657L699,654L710,644L710,638L717,628L717,618L720,613L717,611L707,609L697,619L680,619L667,598L645,596L634,590L610,591L598,604L579,614L575,612Z"],"cx":629,"cy":639,"area":11675,"maxR":47.2},"बालोतरा":{"key":"बालोतरा","color":"#ebed9a","paths":["M290,532L290,536L284,539L275,548L259,569L259,578L262,585L272,586L274,588L272,597L283,602L286,607L285,613L294,619L293,625L284,631L287,638L287,651L291,653L299,663L306,663L320,646L324,647L329,652L334,651L338,654L352,657L357,651L370,650L378,643L383,633L387,630L394,630L397,628L397,623L403,613L402,609L411,604L413,599L391,586L388,582L397,568L397,557L394,551L387,545L376,541L370,541L364,548L357,548L350,551L344,549L336,539L328,533L323,533L316,537L306,537L301,530L294,533Z"],"cx":340,"cy":599,"area":11466,"maxR":50.8},"जयपुर":{"key":"जयपुर","color":"#d359c6","paths":["M780,389L775,388L772,390L766,399L755,398L737,409L729,407L723,412L716,413L707,426L711,428L716,427L720,432L720,437L712,442L706,451L703,451L701,448L695,448L684,459L668,459L666,465L660,471L663,488L675,496L676,505L686,515L690,514L698,507L703,506L711,515L728,515L739,521L741,518L741,508L744,505L759,505L764,510L781,513L785,511L786,504L790,500L800,501L804,499L802,486L810,471L809,448L816,438L813,428L805,430L801,426L795,415L788,409L787,400Z"],"cx":762,"cy":459,"area":10991,"maxR":47.5},"सीकर":{"key":"सीकर","color":"#cde4d4","paths":["M642,307L641,328L635,336L639,346L635,353L636,359L632,364L639,375L635,381L651,394L650,401L653,403L667,404L675,399L680,400L687,409L681,419L682,424L686,428L696,432L701,431L716,412L723,411L729,406L737,408L755,397L766,398L772,389L775,387L780,388L780,382L776,375L779,362L787,357L794,337L793,331L787,332L784,329L791,312L790,307L769,306L760,308L751,305L739,310L737,321L744,329L743,335L740,338L729,340L717,334L711,334L710,339L718,347L718,352L712,360L704,357L698,351L700,347L699,342L690,331L688,323L678,310L678,300L673,294L654,294L654,298Z"],"cx":669,"cy":366,"area":10975,"maxR":32.8},"उदयपुर":{"key":"उदयपुर","color":"#e3ecab","paths":["M490,698L481,699L474,712L473,720L467,729L453,741L449,755L445,758L434,777L438,792L442,796L441,801L434,810L435,821L448,833L454,845L459,844L463,847L473,841L475,843L469,852L467,865L474,874L485,867L490,852L498,845L525,845L522,827L517,818L512,814L512,811L517,806L515,786L518,780L529,789L539,794L562,794L578,789L596,798L598,794L595,787L589,783L588,779L582,779L580,777L584,765L577,761L576,756L562,741L563,729L555,724L549,724L544,729L538,724L533,724L530,727L530,732L526,740L527,744L521,747L517,742L512,743L509,740L512,727L501,725L495,719L489,707Z"],"cx":478,"cy":780,"area":10342,"maxR":39.0},"टोंक":{"key":"टोंक","color":"#dcc3a4","paths":["M799,501L790,501L787,504L786,511L781,514L764,511L759,506L743,506L742,518L739,522L728,516L711,516L706,508L703,507L698,508L687,516L687,523L682,532L682,539L688,554L692,554L697,550L703,552L711,550L718,557L713,571L698,591L699,594L707,600L708,609L717,610L721,613L729,612L734,617L741,616L746,610L754,610L756,605L767,595L777,596L786,592L797,603L803,603L808,599L814,584L813,577L809,575L803,580L798,581L795,577L796,568L792,563L788,564L785,561L784,552L791,544L797,545L800,541L802,511Z"],"cx":751,"cy":564,"area":8240,"maxR":35.2},"बारां":{"key":"बारां","color":"#afacd7","paths":["M948,642L935,642L936,643L929,649L925,656L914,656L902,661L896,658L879,658L865,652L861,647L852,653L844,653L840,656L829,657L825,660L823,670L814,688L813,695L823,710L828,708L836,709L846,718L845,725L840,729L844,748L851,753L852,765L860,778L865,780L876,780L894,777L899,782L908,781L910,783L909,782L918,774L922,759L921,748L914,738L902,731L905,728L905,722L902,714L897,709L901,704L920,703L933,698L951,699L957,694L960,676L954,662L954,649Z"],"cx":867,"cy":690,"area":8209,"maxR":35.0},"अजमेर":{"key":"अजमेर","color":"#fdd49c","paths":["M651,454L641,475L631,483L635,491L633,499L625,505L621,501L618,501L614,505L613,511L608,516L587,523L587,539L584,543L588,547L593,546L596,551L606,551L610,554L618,549L622,550L628,557L629,562L624,568L624,572L634,582L635,589L645,595L667,597L680,618L691,617L694,619L706,609L706,600L701,597L697,591L707,580L717,557L711,551L705,553L697,551L692,555L686,552L681,539L681,532L686,523L686,516L675,505L674,496L662,487L659,471L665,465L666,461L658,453Z"],"cx":649,"cy":529,"area":8057,"maxR":33.6},"झालावाड़":{"key":"झालावाड़","color":"#e2e596","paths":["M897,781L894,778L876,781L865,781L860,779L851,765L850,753L843,748L840,732L834,727L826,726L821,732L817,731L811,739L801,741L796,751L796,759L793,764L772,768L770,774L764,772L753,779L752,793L755,803L759,805L753,819L758,831L756,833L751,831L734,831L725,834L720,842L720,854L724,859L730,862L733,869L755,876L768,862L786,857L791,853L793,841L811,829L810,817L812,815L833,813L835,815L842,815L852,822L857,822L865,817L869,821L875,821L885,826L901,824L906,816L907,808L895,791L894,782Z"],"cx":822,"cy":781,"area":7422,"maxR":33.6},"डीडवाना-कुचामन":{"key":"डीडवाना-कुचामन","color":"#d3e4ec","paths":["M576,384L576,387L582,391L582,395L577,403L591,418L590,426L595,441L594,447L598,458L599,471L612,483L614,488L614,495L612,498L613,504L617,503L619,500L625,504L632,499L634,491L630,483L640,475L651,453L658,452L665,460L669,457L684,458L695,447L706,450L710,443L719,437L717,428L711,429L706,427L703,431L698,433L686,429L680,421L686,410L680,401L675,400L667,405L651,403L649,401L650,394L634,381L638,375L632,365L629,366L609,362L590,363L582,371L579,381Z"],"cx":627,"cy":428,"area":6718,"maxR":35.2},"बूंदी":{"key":"बूंदी","color":"#e3ecab","paths":["M818,599L815,600L810,596L803,604L797,604L786,593L783,593L777,597L765,597L754,611L746,611L741,617L734,618L729,613L720,614L718,618L718,628L711,638L711,644L700,654L700,657L712,670L718,672L723,678L724,683L719,692L722,705L736,705L742,707L753,700L756,684L761,678L773,677L779,672L787,674L792,665L800,663L803,660L807,647L819,637L820,617L824,614L825,609Z"],"cx":762,"cy":643,"area":6482,"maxR":34.2},"चित्तौड़गढ़":{"key":"चित्तौड़गढ़","color":"#f5bccf","paths":["M688,696L666,694L653,689L647,690L642,684L625,688L621,692L617,692L612,686L606,689L599,687L592,695L586,698L585,701L589,705L589,709L572,723L566,725L563,733L563,741L571,748L572,752L578,758L578,761L585,765L581,778L587,778L591,785L596,787L599,793L597,798L603,802L604,807L606,808L609,806L612,799L611,789L617,779L623,775L642,774L648,771L649,767L655,761L666,762L673,756L677,746L675,737L686,731L687,723L695,713L690,705Z","M690,719L687,727L688,735L686,745L688,750L711,756L734,756L737,758L744,758L760,747L764,738L763,725L754,720L740,707L710,707L703,709Z"],"cx":623,"cy":733,"area":6253,"maxR":42.4},"सिरोही":{"key":"सिरोही","color":"#fcb8cf","paths":["M411,675L407,681L406,687L394,705L384,716L374,723L372,736L366,740L359,740L355,746L355,756L352,759L342,760L337,766L346,774L351,774L356,777L366,791L377,791L381,783L386,785L397,798L416,799L423,803L435,796L434,790L436,785L433,781L433,777L448,755L453,739L449,730L439,726L433,720L433,715L448,702L447,696L444,692L435,694L427,689L428,679L421,678L417,675Z"],"cx":407,"cy":748,"area":5820,"maxR":38.0},"सवाई माधोपुर":{"key":"सवाई माधोपुर","color":"#fce8df","paths":["M851,477L843,480L835,496L835,502L841,509L835,527L833,529L827,526L821,519L811,520L808,517L803,517L800,543L797,546L791,545L785,550L786,561L788,563L792,562L797,568L796,577L798,580L804,579L809,574L814,577L815,584L811,591L811,595L815,599L818,598L826,609L840,605L843,600L848,600L856,604L863,595L879,592L890,577L898,570L890,559L885,534L868,494L862,485Z"],"cx":853,"cy":560,"area":5718,"maxR":37.6},"कोटा":{"key":"कोटा","color":"#cde4da","paths":["M854,604L843,601L840,606L826,610L825,614L821,617L820,637L809,645L802,662L792,666L787,675L779,673L773,678L761,679L757,684L754,700L743,707L749,715L765,727L765,738L761,745L763,754L762,762L764,766L771,768L793,763L795,751L802,739L811,738L817,730L821,731L827,725L834,726L839,730L844,725L846,720L844,716L833,709L823,711L813,697L812,692L822,670L823,662L827,657L840,655L844,652L852,652L860,647L854,637L854,632L851,627L851,615Z"],"cx":785,"cy":705,"area":5543,"maxR":30.2},"अलवर":{"key":"अलवर","color":"#e4ed71","paths":["M890,349L880,347L871,358L862,356L856,359L853,354L848,354L845,357L837,355L835,359L835,371L830,387L827,389L824,386L812,384L808,387L805,400L799,413L796,415L805,429L813,427L816,432L816,437L821,438L828,436L832,432L839,432L850,423L856,425L858,432L870,431L872,428L876,427L879,419L883,415L887,415L890,418L890,423L892,425L896,421L906,421L908,414L913,409L916,402L914,399L898,394L892,390L894,385L901,386L902,382L900,375L891,372L893,360L890,355Z"],"cx":861,"cy":392,"area":4938,"maxR":31.8},"बांसवाड़ा":{"key":"बांसवाड़ा","color":"#b3d87b","paths":["M607,850L595,851L587,860L567,871L567,890L561,893L554,907L553,916L547,924L546,931L561,943L562,952L570,956L576,955L579,960L588,967L598,963L616,963L630,953L645,947L644,945L646,942L641,932L636,929L628,930L624,926L624,923L640,909L642,910L647,906L637,889L633,887L616,889L613,886L613,882L618,875L618,867L612,854Z"],"cx":589,"cy":919,"area":4791,"maxR":36.8},"झुंझुनूं":{"key":"झुंझुनूं","color":"#edd6ad","paths":["M748,246L737,252L733,264L722,273L709,273L693,259L691,263L684,268L682,278L669,290L669,293L673,293L678,298L679,310L689,323L691,331L700,342L701,347L699,351L708,358L712,359L717,352L717,347L709,339L712,333L717,333L729,339L742,335L743,329L736,321L738,311L743,307L751,304L760,307L769,305L790,306L796,304L798,298L797,294L786,276L774,264L767,263L758,253L754,252Z"],"cx":710,"cy":302,"area":4613,"maxR":30.0},"ब्यावर":{"key":"ब्यावर","color":"#cae3c5","paths":["M582,521L570,525L554,524L547,526L535,524L528,537L528,565L526,568L529,574L541,579L554,590L543,599L539,606L539,618L545,623L549,622L550,617L555,612L560,611L559,602L565,598L573,597L575,599L573,605L574,610L579,613L598,603L610,590L634,589L633,582L623,572L623,569L628,563L624,553L618,550L610,555L606,552L597,552L593,547L588,548L583,543L586,539L586,523Z"],"cx":557,"cy":555,"area":4519,"maxR":29.4},"प्रतापगढ़":{"key":"प्रतापगढ़","color":"#d4cce3","paths":["M647,772L642,775L623,776L616,781L612,789L613,799L610,806L606,809L600,809L593,818L581,819L581,842L583,845L591,846L594,850L609,850L616,859L619,867L619,875L614,882L614,886L616,888L633,886L641,892L646,904L652,905L666,893L668,870L665,855L672,843L672,835L669,831L669,827L664,822L664,808L650,801L656,788L656,780L654,775Z"],"cx":633,"cy":828,"area":4345,"maxR":32.4},"राजसमंद":{"key":"राजसमंद","color":"#b5d580","paths":["M574,598L561,601L561,610L551,617L548,624L540,621L535,626L524,652L516,662L506,670L503,682L490,696L490,707L496,719L501,724L511,725L513,727L510,740L512,742L516,741L521,746L525,746L529,727L533,723L538,723L544,728L549,723L555,723L563,728L588,709L588,705L585,702L577,703L570,694L565,694L560,689L562,680L556,677L553,661L557,655L554,650L561,644L559,637L565,628L563,619L568,614L574,612L572,606Z"],"cx":531,"cy":693,"area":4300,"maxR":30.8},"करौली":{"key":"करौली","color":"#f6bbcf","paths":["M880,448L877,450L874,459L854,477L863,485L869,494L886,534L891,559L895,566L900,569L919,553L935,547L947,535L942,527L943,522L939,518L932,517L929,510L929,506L932,502L941,498L945,490L938,473L924,472L920,468L918,469L907,463L898,464L892,457L890,451Z"],"cx":902,"cy":495,"area":4269,"maxR":30.2},"डूंगरपुर":{"key":"डूंगरपुर","color":"#afacd7","paths":["M592,848L583,846L580,850L576,850L567,841L563,844L538,844L532,848L526,845L523,847L498,846L491,852L486,867L475,875L484,882L487,894L495,896L499,893L503,896L502,908L500,910L501,915L514,922L526,921L535,932L542,933L546,930L546,924L552,916L553,907L559,895L566,890L566,871L591,856L594,852Z"],"cx":530,"cy":879,"area":3855,"maxR":32.4},"दौसा":{"key":"दौसा","color":"#cfe6ae","paths":["M887,416L881,417L877,427L869,432L859,433L855,425L850,424L837,434L832,433L826,438L816,439L810,448L811,471L803,486L803,491L805,493L805,498L801,501L803,516L808,516L811,519L821,518L825,524L833,528L837,515L840,513L839,507L834,502L834,496L840,483L845,477L853,477L861,468L870,463L880,447L890,450L898,463L907,462L898,449L896,430L889,423L889,418Z"],"cx":842,"cy":455,"area":3458,"maxR":23.0},"भरतपुर":{"key":"भरतपुर","color":"#afadd5","paths":["M971,397L968,395L957,402L957,406L954,409L938,416L933,416L922,401L917,402L904,423L896,422L893,426L897,430L899,449L908,463L918,468L920,467L924,471L937,472L943,482L953,476L954,464L958,460L963,460L975,455L995,438L991,433L980,434L975,431L981,426L983,416L982,410L978,408Z"],"cx":934,"cy":443,"area":3066,"maxR":28.0},"धौलपुर":{"key":"धौलपुर","color":"#eaeba5","paths":["M1053,448L1048,444L1032,442L1025,445L1023,448L1004,449L997,448L994,445L994,440L975,456L963,461L958,461L955,464L954,476L943,483L946,490L945,495L930,505L931,515L939,517L944,522L943,527L948,534L972,523L990,511L999,508L1018,489L1026,492L1030,491L1037,476L1045,471L1054,454Z"],"cx":984,"cy":483,"area":2894,"maxR":28.6},"कोटपूतली-बहरोड़":{"key":"कोटपूतली-बहरोड़","color":"#f7c3eb","paths":["M838,293L828,293L823,289L811,290L808,295L810,301L800,306L794,316L796,326L794,341L790,348L789,355L780,362L777,371L782,392L788,400L789,409L794,414L798,413L806,395L807,387L810,384L821,384L829,388L829,384L832,380L835,356L839,354L839,347L836,342L831,341L827,337L828,325L834,320L837,312L845,305L844,298Z"],"cx":811,"cy":361,"area":2634,"maxR":24.0},"सलूम्बर":{"key":"सलूम्बर","color":"#cae3c5","paths":["M518,781L516,786L518,806L513,811L513,814L523,827L526,844L532,847L539,843L563,843L567,840L576,849L580,849L582,847L580,842L580,819L582,817L593,817L596,812L603,807L602,802L578,790L562,795L539,795Z"],"cx":546,"cy":819,"area":2509,"maxR":25.0},"डीग":{"key":"डीग","color":"#fbcaa1","paths":["M898,334L895,344L890,350L894,360L892,372L902,376L903,385L901,387L893,386L893,390L912,397L916,401L922,400L933,415L938,415L956,406L955,403L964,398L967,394L954,384L952,375L946,372L940,341L935,335L930,333L917,333L911,335L904,333Z"],"cx":918,"cy":358,"area":2053,"maxR":25.2},"खैरथल-तिजारा":{"key":"खैरथल-तिजारा","color":"#b4d48a","paths":["M891,286L882,281L874,281L851,303L851,308L849,310L844,306L838,312L835,320L829,325L828,338L838,344L840,347L840,354L845,356L848,353L852,353L856,358L862,355L871,357L880,346L890,348L894,344L898,299Z"],"cx":871,"cy":323,"area":1688,"maxR":25.8}};
+
+// Manual fine-tuning for narrow/rotated labels so they match the uploaded map cleanly
+const rjLabelMeta = {
+  "श्रीगंगानगर": { enLines: ["Sri", "Ganganagar"], hiLines: ["श्री", "गंगानगर"], fs: 15.5, dy: 2 },
+  "हनुमानगढ़": { fs: 14.5 },
+  "चूरू": { fs: 17.5 },
+  "बीकानेर": { fs: 21 },
+  "झुंझुनूं": { fs: 13.5 },
+  "सीकर": { fs: 16.5 },
+  "जैसलमेर": { fs: 22 },
+  "फलोदी": { fs: 17 },
+  "नागौर": { fs: 18 },
+  "डीडवाना-कुचामन": { enLines: ["Deedwana", "Kuchaman"], hiLines: ["डीडवाना-", "कुचामन"], fs: 11.5 },
+  "जोधपुर": { fs: 19 },
+  "बाड़मेर": { fs: 19 },
+  "बालोतरा": { fs: 16.5 },
+  "जालोर": { fs: 17 },
+  "सिरोही": { fs: 14.5 },
+  "पाली": { fs: 18 },
+  "ब्यावर": { fs: 13.5 },
+  "अजमेर": { fs: 17 },
+  "जयपुर": { fs: 19 },
+  "कोटपूतली-बहरोड़": { enLines: ["Kotputli", "Behror"], hiLines: ["कोटपूतली-", "बहरोड़"], fs: 8.8, rot: -62 },
+  "खैरथल-तिजारा": { enLines: ["Khairthal", "Tijara"], hiLines: ["खैरथल-", "तिजारा"], fs: 9.5, rot: -45 },
+  "अलवर": { fs: 15.5 },
+  "डीग": { fs: 13, rot: 46 },
+  "भरतपुर": { fs: 11, rot: -35 },
+  "धौलपुर": { fs: 12.5, rot: -26 },
+  "दौसा": { fs: 13, rot: -58 },
+  "करौली": { fs: 13, rot: 54 },
+  "सवाई माधोपुर": { enLines: ["Sawai", "Madhopur"], hiLines: ["सवाई", "माधोपुर"], fs: 11.5 },
+  "टोंक": { fs: 17 },
+  "भीलवाड़ा": { fs: 16.5 },
+  "राजसमंद": { fs: 11.5, rot: -66 },
+  "उदयपुर": { fs: 16 },
+  "सलूम्बर": { fs: 11.5 },
+  "चित्तौड़गढ़": { fs: 12.5, rot: -32 },
+  "डूंगरपुर": { fs: 11.5 },
+  "बांसवाड़ा": { fs: 12, rot: -15 },
+  "प्रतापगढ़": { fs: 11.5, rot: -84 },
+  "बूंदी": { fs: 15 },
+  "कोटा": { fs: 15.5 },
+  "बारां": { fs: 16.5 },
+  "झालावाड़": { fs: 15 }
+};
+
+function getAllDistrictDetails() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_DISTRICT_DETAILS_KEY) || "{}"); }
+  catch (e) { return {}; }
+}
+
+function saveAllDistrictDetails(obj) {
+  try { localStorage.setItem(STORAGE_DISTRICT_DETAILS_KEY, JSON.stringify(obj)); }
+  catch (e) {}
+}
+
+function getDistrictFullInfo(hiKey) {
+  const found = allDistricts41.find(d => d.hi === hiKey);
+  return found || { hi: hiKey, en: hiKey };
+}
+
+function getDistrictDisplayName(hiKey) {
+  const info = getDistrictFullInfo(hiKey);
+  return currentLang === "en" ? info.en : info.hi;
+}
+
+let activeDistrictKey = null;
+
+function renderRajasthanMap() {
+  const glowG = $("rjMapGlow");
+  const polyG = $("rjMapPolygons");
+  const labelG = $("rjMapLabels");
+  if (!polyG || !labelG) return;
+
+  const savedAll = getAllDistrictDetails();
+  const savedCount = Object.keys(savedAll).length;
+
+  const badge = $("mapSavedBadge");
+  const badgeText = $("mapSavedBadgeText");
+  if (badge && badgeText) {
+    if (savedCount > 0) {
+      badge.hidden = false;
+      badgeText.textContent = `${savedCount} ${t("districtModal.savedBadgeSuffix")}`;
+    } else {
+      badge.hidden = true;
+    }
+  }
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  glowG.innerHTML = "";
+  polyG.innerHTML = "";
+  labelG.innerHTML = "";
+
+  Object.values(rajasthanMapData).forEach(d => {
+    const hasData = !!savedAll[d.key];
+    const displayName = getDistrictDisplayName(d.key);
+
+    // Outer subtle warm glow under paths
+    d.paths.forEach(pStr => {
+      const glow = document.createElementNS(SVG_NS, "path");
+      glow.setAttribute("d", pStr);
+      glow.setAttribute("class", "rj-map-outer-glow");
+      glowG.appendChild(glow);
+    });
+
+    const g = document.createElementNS(SVG_NS, "g");
+    g.setAttribute("class", "rj-district" + (hasData ? " has-data" : "") + (activeDistrictKey === d.key ? " is-active" : ""));
+    g.setAttribute("role", "button");
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("data-district-key", d.key);
+    g.setAttribute("aria-label", hasData ? `${displayName} — ${t("districtModal.savedStatus")}` : displayName);
+
+    d.paths.forEach(pStr => {
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", pStr);
+      path.setAttribute("fill", "#ffffff");
+      g.appendChild(path);
+    });
+
+    const titleEl = document.createElementNS(SVG_NS, "title");
+    titleEl.textContent = hasData ? `${displayName} (${t("districtModal.savedStatus")})` : displayName;
+    g.appendChild(titleEl);
+
+    // Live SVG text label placed INSIDE the district group so fill, border, and name animate together!
+    const meta = rjLabelMeta[d.key] || {};
+    const lx = d.cx + (meta.dx || 0);
+    const ly = d.cy + (meta.dy || 0);
+    const fs = meta.fs || 14;
+    const rot = meta.rot || 0;
+    const lines = currentLang === "en" ? (meta.enLines || [displayName]) : (meta.hiLines || [displayName]);
+
+    const textEl = document.createElementNS(SVG_NS, "text");
+    textEl.setAttribute("class", "rj-district-label");
+    textEl.setAttribute("x", lx);
+    textEl.setAttribute("y", ly);
+    textEl.setAttribute("font-size", fs);
+    if (rot) textEl.setAttribute("transform", `rotate(${rot} ${lx} ${ly})`);
+
+    if (lines.length === 1) {
+      textEl.textContent = lines[0];
+    } else {
+      const lineStep = fs * 1.08;
+      const startDy = -((lines.length - 1) * lineStep) / 2;
+      lines.forEach((ln, i) => {
+        const tspan = document.createElementNS(SVG_NS, "tspan");
+        tspan.setAttribute("x", lx);
+        tspan.setAttribute("dy", i === 0 ? startDy : lineStep);
+        tspan.textContent = ln;
+        textEl.appendChild(tspan);
+      });
+    }
+    g.appendChild(textEl);
+
+    // Subtle green dot indicator inside district if details are saved
+    if (hasData) {
+      const dot = document.createElementNS(SVG_NS, "circle");
+      dot.setAttribute("class", "rj-saved-dot");
+      dot.setAttribute("cx", lx);
+      dot.setAttribute("cy", ly - fs * 0.9 - (lines.length > 1 ? fs * 0.42 : 0));
+      dot.setAttribute("r", 5);
+      g.appendChild(dot);
+    }
+
+    // Bring district to front on hover/press so borders & pop animation stay crisp
+    g.addEventListener("pointerenter", () => polyG.appendChild(g));
+    g.addEventListener("pointerdown", () => {
+      polyG.appendChild(g);
+      g.classList.add("is-pressed");
+    });
+    g.addEventListener("pointerup", () => g.classList.remove("is-pressed"));
+    g.addEventListener("pointerleave", () => g.classList.remove("is-pressed"));
+    g.addEventListener("pointercancel", () => g.classList.remove("is-pressed"));
+
+    g.addEventListener("click", () => {
+      polyG.appendChild(g);
+      g.classList.remove("is-bounce");
+      void g.getBoundingClientRect();
+      g.classList.add("is-bounce");
+      setTimeout(() => openDistrictModal(d.key), 150);
+    });
+    g.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        polyG.appendChild(g);
+        g.classList.remove("is-bounce");
+        void g.getBoundingClientRect();
+        g.classList.add("is-bounce");
+        setTimeout(() => openDistrictModal(d.key), 150);
+      }
+    });
+    polyG.appendChild(g);
+  });
+}
+
+// Hierarchical Tehsil -> Gram Panchayat -> Village data for district modal selection
+function getDistrictHierarchy(hiKey) {
+  if (locationData[hiKey] && locationData[hiKey].tehsils) {
+    const out = {};
+    Object.entries(locationData[hiKey].tehsils).forEach(([tHi, tObj]) => {
+      const panchayats = {};
+      (tObj.villages || []).forEach(vHi => {
+        const vEn = villageEnMap[vHi] || vHi;
+        const pHi = `${vHi} ग्राम पंचायत`;
+        const pEn = `${vEn} Gram Panchayat`;
+        panchayats[pHi] = {
+          en: pEn,
+          villages: [{ hi: vHi, en: vEn }]
+        };
+      });
+      out[tHi] = { en: tObj.en || tHi, panchayats };
+    });
+    return out;
+  }
+  // Structured demo fallback for districts not yet expanded in locationData
+  const info = getDistrictFullInfo(hiKey);
+  const t1Hi = `${hiKey} सदर`;
+  const t1En = `${info.en} Sadar`;
+  const t2Hi = `${hiKey} पूर्व`;
+  const t2En = `${info.en} East`;
+  return {
+    [t1Hi]: {
+      en: t1En,
+      panchayats: {
+        [`${hiKey} केंद्र`]: { en: `${info.en} Central`, villages: [{ hi: `${hiKey} खास`, en: `${info.en} Khas` }, { hi: "रामपुर", en: "Rampur" }] },
+        [`${hiKey} उत्तर`]: { en: `${info.en} North`, villages: [{ hi: "गोविंदपुरा", en: "Govindpura" }, { hi: "श्यामपुर", en: "Shyampur" }] }
+      }
+    },
+    [t2Hi]: {
+      en: t2En,
+      panchayats: {
+        [`${hiKey} ग्राम`]: { en: `${info.en} Gram`, villages: [{ hi: "लक्ष्मणगढ़", en: "Laxmangarh" }, { hi: "विजयपुर", en: "Vijaypur" }] }
+      }
+    }
+  };
+}
+
+function populateDmTehsils(hiKey, preserveTehsil = "", preservePanchayat = "", preserveVillage = "") {
+  const tehSel = $("dmTehsil");
+  const panSel = $("dmPanchayat");
+  const vilSel = $("dmVillage");
+  if (!tehSel || !panSel || !vilSel) return;
+
+  const tree = getDistrictHierarchy(hiKey);
+  tehSel.innerHTML = "";
+  tehSel.add(new Option(t("common.selectTehsil"), ""));
+  Object.entries(tree).forEach(([tHi, tObj]) => {
+    tehSel.add(new Option(currentLang === "en" ? tObj.en : tHi, tHi));
+  });
+  tehSel.disabled = false;
+  if (preserveTehsil && tree[preserveTehsil]) tehSel.value = preserveTehsil;
+  AppSelect.sync(tehSel);
+
+  populateDmPanchayats(hiKey, preservePanchayat, preserveVillage);
+}
+
+function populateDmPanchayats(hiKey, preservePanchayat = "", preserveVillage = "") {
+  const tehSel = $("dmTehsil");
+  const panSel = $("dmPanchayat");
+  const vilSel = $("dmVillage");
+  if (!tehSel || !panSel || !vilSel) return;
+
+  const tree = getDistrictHierarchy(hiKey);
+  const tNode = tehSel.value ? tree[tehSel.value] : null;
+  panSel.innerHTML = "";
+  if (!tNode) {
+    panSel.add(new Option(t("common.selectTehsilFirst"), ""));
+    panSel.disabled = true;
+    AppSelect.sync(panSel);
+    populateDmVillages(hiKey, "");
+    return;
+  }
+
+  panSel.add(new Option(t("districtModal.selectPanchayat"), ""));
+  Object.entries(tNode.panchayats).forEach(([pHi, pObj]) => {
+    panSel.add(new Option(currentLang === "en" ? pObj.en : pHi, pHi));
+  });
+  panSel.disabled = false;
+  if (preservePanchayat && tNode.panchayats[preservePanchayat]) panSel.value = preservePanchayat;
+  AppSelect.sync(panSel);
+
+  populateDmVillages(hiKey, preserveVillage);
+}
+
+function populateDmVillages(hiKey, preserveVillage = "") {
+  const tehSel = $("dmTehsil");
+  const panSel = $("dmPanchayat");
+  const vilSel = $("dmVillage");
+  if (!tehSel || !panSel || !vilSel) return;
+
+  const tree = getDistrictHierarchy(hiKey);
+  const tNode = tehSel.value ? tree[tehSel.value] : null;
+  const pNode = (tNode && panSel.value) ? tNode.panchayats[panSel.value] : null;
+  vilSel.innerHTML = "";
+  if (!pNode) {
+    vilSel.add(new Option(t("districtModal.selectPanchayatFirst"), ""));
+    vilSel.disabled = true;
+    AppSelect.sync(vilSel);
+    return;
+  }
+
+  vilSel.add(new Option(t("common.selectVillage"), ""));
+  (pNode.villages || []).forEach(vObj => {
+    vilSel.add(new Option(currentLang === "en" ? vObj.en : vObj.hi, vObj.hi));
+  });
+  vilSel.disabled = false;
+  if (preserveVillage && (pNode.villages || []).some(v => v.hi === preserveVillage)) {
+    vilSel.value = preserveVillage;
+  }
+  AppSelect.sync(vilSel);
+}
+
+$("dmTehsil").addEventListener("change", () => {
+  if (activeDistrictKey) populateDmPanchayats(activeDistrictKey, "", "");
+});
+$("dmPanchayat").addEventListener("change", () => {
+  if (activeDistrictKey) populateDmVillages(activeDistrictKey, "");
+});
+
+function openDistrictModal(hiKey) {
+  activeDistrictKey = hiKey;
+  const info = getDistrictFullInfo(hiKey);
+  const saved = getAllDistrictDetails()[hiKey] || {};
+
+  $("districtSwatch").style.background = "#ffffff";
+  $("districtModalTitle").textContent = currentLang === "en" ? info.en : info.hi;
+  const secondary = currentLang === "en" ? info.hi : info.en;
+  $("districtModalSub").textContent = saved.updatedAt
+    ? `${secondary} · ${t("districtModal.savedStatus")}`
+    : secondary;
+
+  populateDmTehsils(hiKey, saved.tehsil || "", saved.panchayat || "", saved.village || "");
+
+  overlayState.districtOpen = true;
+  syncBodyLock();
+  $("districtModalBackdrop").classList.add("visible");
+  $("districtModalBackdrop").setAttribute("aria-hidden", "false");
+  pushOverlayHistory("district");
+  renderRajasthanMap();
+}
+
+function closeDistrictModal(fromBack = false) {
+  if (!overlayState.districtOpen) return;
+  overlayState.districtOpen = false;
+  $("districtModalBackdrop").classList.remove("visible");
+  $("districtModalBackdrop").setAttribute("aria-hidden", "true");
+  activeDistrictKey = null;
+  if (!fromBack) popOverlayToken("district");
+  syncBodyLock();
+  renderRajasthanMap();
+}
+
+$("closeDistrictModal").addEventListener("click", () => closeDistrictModal());
+$("dmCancelBtn").addEventListener("click", () => closeDistrictModal());
+$("districtModalBackdrop").addEventListener("click", e => {
+  if (e.target === $("districtModalBackdrop")) closeDistrictModal();
+});
+
+$("districtDetailsForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!activeDistrictKey) return;
+  const tehsil = $("dmTehsil").value;
+  const panchayat = $("dmPanchayat").value;
+  const village = $("dmVillage").value;
+
+  if (!tehsil || !panchayat || !village) {
+    AppModal.warning(t("modal.validationTitle"), t("districtModal.emptyWarning"));
+    return;
+  }
+
+  const all = getAllDistrictDetails();
+  all[activeDistrictKey] = {
+    tehsil,
+    panchayat,
+    village,
+    updatedAt: new Date().toLocaleDateString(currentLang === "en" ? "en-IN" : "hi-IN")
+  };
+  saveAllDistrictDetails(all);
+  showToast(t("districtModal.savedToast"), "success");
+  closeDistrictModal();
+});
+
+document.querySelectorAll("[data-dm-go]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const targetPage = btn.getAttribute("data-dm-go");
+    const distKey = activeDistrictKey;
+    const selTehsil = $("dmTehsil").value;
+    const selVillage = $("dmVillage").value;
+    closeDistrictModal();
+    showPage(targetPage);
+
+    if (distKey && locationData[distKey]) {
+      if (targetPage === "jamabandi") {
+        $("district").value = distKey;
+        updateTehsilOptions("district", "tehsil", "village", false);
+        if (selTehsil && locationData[distKey].tehsils[selTehsil]) {
+          $("tehsil").value = selTehsil;
+          $("tehsil").dispatchEvent(new Event("change"));
+          if (selVillage) {
+            $("village").value = selVillage;
+            AppSelect.sync("village");
+          }
+        }
+      } else if (targetPage === "map") {
+        $("mapDistrict").value = distKey;
+        updateTehsilOptions("mapDistrict", "mapTehsil", "mapVillage", false);
+        if (selTehsil && locationData[distKey].tehsils[selTehsil]) {
+          $("mapTehsil").value = selTehsil;
+          $("mapTehsil").dispatchEvent(new Event("change"));
+          if (selVillage) {
+            $("mapVillage").value = selVillage;
+            AppSelect.sync("mapVillage");
+          }
+        }
+      }
+    }
+  });
+});
 
 /* Initialize custom in-app select pickers & saved language on startup */
 AppSelect.init();
