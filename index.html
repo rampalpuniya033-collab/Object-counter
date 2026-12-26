@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1200, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes">
 <meta name="theme-color" content="#176b52">
-<title>राजस्थान जिला मानचित्र | अपना खाता डेमो पोर्टल</title>
+<title>राजस्थान जिला मानचित्र | भूमि अभिलेख पोर्टल</title>
 <style>
 :root{
   --green:#176b52;
@@ -724,59 +724,33 @@ figcaption,.media-caption{
 
 
 
-/* Approved Official Ashoka Pillar Emblem + 3-line Government of Rajasthan Lockup */
+/* Compact Rajasthan Government emblem beside the menu button */
 .emblem-block{
   display:flex;
-  flex-direction:column;
   align-items:center;
   justify-content:center;
   flex:none;
-  text-align:center;
-  min-width:76px;
-  gap:1px;
-  padding:1px 2px;
+  width:48px;
+  min-width:48px;
+  padding:0;
+  margin:0;
 }
 .official-emblem-img{
-  width:28px;
-  height:auto;
-  max-height:40px;
   display:block;
+  width:46px;
+  height:auto;
+  max-height:90px;
+  object-fit:contain;
   border:0!important;
   border-radius:0!important;
   background:transparent!important;
   box-shadow:none!important;
-  object-fit:contain!important;
-  margin-bottom:1px;
-}
-.emblem-motto{
-  font-size:7.8px;
-  font-weight:700;
-  color:#111a16;
-  line-height:1.1;
-  letter-spacing:.01em;
-  white-space:nowrap;
-}
-.emblem-hi{
-  font-size:7.2px;
-  font-weight:700;
-  color:#111a16;
-  line-height:1.1;
-  white-space:nowrap;
-}
-.emblem-en{
-  font-size:6.1px;
-  font-weight:700;
-  color:#1e2925;
-  line-height:1.1;
-  letter-spacing:-.01em;
-  white-space:nowrap;
+  padding:0!important;
+  margin:0;
 }
 @media(max-width:480px){
-  .emblem-block{min-width:66px;padding:0 1px}
-  .official-emblem-img{width:24px;max-height:35px}
-  .emblem-motto{font-size:7px}
-  .emblem-hi{font-size:6.5px}
-  .emblem-en{font-size:5.5px}
+  .emblem-block{width:43px;min-width:43px}
+  .official-emblem-img{width:42px;max-height:82px}
 }
 
 
@@ -1073,6 +1047,641 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
   .wrap{width:1120px!important;max-width:1120px!important;min-width:1120px!important;margin-left:auto!important;margin-right:auto!important;}
 }
 
+
+/* =========================================================
+   Premium Classic Dark Mode (Pure Black & White Monochrome)
+   ========================================================= */
+@media screen{
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --green:#ffffff;
+    --green2:#d4d4d4;
+    --green-soft:#1e1e1e;
+    --gold:#e5e5e5;
+    --gold-dark:#b8b8b8;
+    --ink:#f5f5f5;
+    --muted:#a3a3a3;
+    --bg:#000000;
+    --card:#111111;
+    --line:#2b2b2b;
+    --soft:#1a1a1a;
+    --danger:#ff6b6b;
+    --danger-bg:#241414;
+    --danger-line:#4d2626;
+    --warn:#e5e5e5;
+    --warn-bg:#1c1c1c;
+    --warn-line:#383838;
+    --info:#d4d4d4;
+    --info-bg:#181818;
+    --info-line:#333333;
+    --shadow:0 12px 34px rgba(0,0,0,.7);
+    --shadow-sm:0 4px 16px rgba(0,0,0,.55);
+    --shadow-md:0 14px 36px rgba(0,0,0,.75);
+    --shadow-modal:0 28px 80px rgba(0,0,0,.9);
+  }
+  html[data-theme="dark"] body{
+    background:#000000;
+    color:var(--ink);
+  }
+  html[data-theme="dark"] header{
+    background:#0a0a0a;
+    border-bottom:1px solid #262626;
+    box-shadow:0 4px 20px rgba(0,0,0,.6);
+  }
+  html[data-theme="dark"] header h1,
+  html[data-theme="dark"] header strong,
+  html[data-theme="dark"] .panel h2,
+  html[data-theme="dark"] .panel h3{
+    color:#ffffff;
+  }
+  html[data-theme="dark"] .menu-toggle,
+  html[data-theme="dark"] .icon-button,
+  html[data-theme="dark"] .panel-back-btn{
+    background:#171717;
+    border-color:#333333;
+    color:#f5f5f5;
+  }
+  html[data-theme="dark"] .menu-toggle:hover,
+  html[data-theme="dark"] .icon-button:hover,
+  html[data-theme="dark"] .panel-back-btn:hover{
+    background:#262626;
+    border-color:#ffffff;
+    color:#ffffff;
+  }
+  /* Header Emblem Badge (real class: .official-emblem-img) */
+  html[data-theme="dark"] .official-emblem-img,
+  html[data-theme="dark"] .emblem-img{
+    filter:none!important;
+    background:#ffffff!important;
+    padding:2px!important;
+    border-radius:4px!important;
+    border:1px solid #d8dedb!important;
+  }
+  html[data-theme="dark"] .emblem-motto,
+  html[data-theme="dark"] .emblem-hi{
+    color:#f5f5f5!important;
+  }
+  html[data-theme="dark"] .emblem-en{
+    color:#d4d4d4!important;
+  }
+  html[data-theme="dark"] header .header-meta,
+  html[data-theme="dark"] header .subtitle,
+  html[data-theme="dark"] header small{
+    color:#b8b8b8!important;
+  }
+
+  /* Backdrops */
+  html[data-theme="dark"] .drawer-backdrop,
+  html[data-theme="dark"] .info-backdrop,
+  html[data-theme="dark"] .app-modal-backdrop,
+  html[data-theme="dark"] .select-sheet-backdrop,
+  html[data-theme="dark"] .district-modal-backdrop{
+    background:rgba(0,0,0,.72)!important;
+  }
+
+  /* Drawer Menu (real classes: .drawer, .drawer-head, .drawer-nav, .drawer-foot) */
+  html[data-theme="dark"] .drawer{
+    background:#0d0d0d!important;
+    border-right:1px solid #2b2b2b!important;
+    color:#f5f5f5!important;
+    box-shadow:18px 0 48px rgba(0,0,0,.85)!important;
+  }
+  html[data-theme="dark"] .drawer-head{
+    background:#080808!important;
+    border-bottom:1px solid #262626!important;
+  }
+  html[data-theme="dark"] .drawer-head strong{color:#ffffff!important;}
+  html[data-theme="dark"] .drawer-head small{color:#a3a3a3!important;}
+  html[data-theme="dark"] .drawer-nav{
+    background:#0d0d0d!important;
+    color:#f5f5f5!important;
+  }
+  html[data-theme="dark"] .drawer-label{
+    color:#8c8c8c!important;
+  }
+  html[data-theme="dark"] .drawer-label.spaced{
+    border-top-color:#262626!important;
+  }
+  html[data-theme="dark"] .drawer-link{
+    color:#e5e5e5!important;
+    background:transparent!important;
+  }
+  html[data-theme="dark"] .drawer-link>.icon{
+    color:#d4d4d4!important;
+  }
+  html[data-theme="dark"] .drawer-link .trail{
+    color:#7a7a7a!important;
+  }
+  html[data-theme="dark"] .drawer-link:hover{
+    background:#1c1c1c!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .drawer-link:hover>.icon,
+  html[data-theme="dark"] .drawer-link:hover .trail{
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .drawer-link.active{
+    background:#242424!important;
+    color:#ffffff!important;
+    box-shadow:inset 3px 0 #ffffff!important;
+  }
+  html[data-theme="dark"] .drawer-link.active>.icon,
+  html[data-theme="dark"] .drawer-link.active .trail{
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .drawer-foot{
+    background:#080808!important;
+    border-top:1px solid #262626!important;
+    color:#a3a3a3!important;
+  }
+
+  /* Info Dialog, App Modal & District Details Modal */
+  html[data-theme="dark"] .info-dialog,
+  html[data-theme="dark"] .app-modal,
+  html[data-theme="dark"] .district-modal{
+    background:#111111!important;
+    border:1px solid #2e2e2e!important;
+    color:#f5f5f5!important;
+  }
+  html[data-theme="dark"] .info-dialog-head,
+  html[data-theme="dark"] .district-modal-head,
+  html[data-theme="dark"] .district-modal-actions,
+  html[data-theme="dark"] .app-modal-actions{
+    background:#0b0b0b!important;
+    border-color:#262626!important;
+  }
+  html[data-theme="dark"] .district-modal-top,
+  html[data-theme="dark"] .app-modal-top,
+  html[data-theme="dark"] .select-sheet-top{
+    background:#ffffff!important;
+  }
+  html[data-theme="dark"] .district-modal-title h3,
+  html[data-theme="dark"] .info-dialog-head h2,
+  html[data-theme="dark"] .info-dialog-body h3,
+  html[data-theme="dark"] .app-modal-title-wrap h3{
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .district-modal-title small,
+  html[data-theme="dark"] .info-dialog-head small,
+  html[data-theme="dark"] .app-modal-title-wrap small{
+    color:#a3a3a3!important;
+  }
+  html[data-theme="dark"] .district-modal-body,
+  html[data-theme="dark"] .info-dialog-body,
+  html[data-theme="dark"] .app-modal-body{
+    background:#111111!important;
+    color:#d4d4d4!important;
+  }
+  html[data-theme="dark"] .info-dialog-body a{
+    color:#ffffff!important;
+    text-decoration:underline;
+  }
+  html[data-theme="dark"] .app-modal-icon{
+    background:#1c1c1c!important;
+    border-color:#363636!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .app-modal-detail{
+    background:#181818!important;
+    border-color:#2e2e2e!important;
+    color:#f5f5f5!important;
+  }
+  html[data-theme="dark"] .app-modal-input-wrap input{
+    background:#0a0a0a!important;
+    border-color:#383838!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .app-modal-input-wrap input:focus{
+    border-color:#ffffff!important;
+    box-shadow:0 0 0 3px rgba(255,255,255,.12)!important;
+  }
+
+  /* Custom In-App Select / Picker Popup (.select-sheet-*) */
+  html[data-theme="dark"] .select-sheet{
+    background:#111111!important;
+    border:1px solid #303030!important;
+    color:#f5f5f5!important;
+    box-shadow:0 28px 80px rgba(0,0,0,.92)!important;
+  }
+  html[data-theme="dark"] .select-sheet-handle{
+    background:#404040!important;
+  }
+  html[data-theme="dark"] .select-sheet-head{
+    background:#0b0b0b!important;
+    border-bottom:1px solid #262626!important;
+  }
+  html[data-theme="dark"] .select-sheet-ico{
+    background:#1e1e1e!important;
+    border-color:#383838!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .select-sheet-title-wrap h3{
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .select-sheet-title-wrap small{
+    color:#a3a3a3!important;
+  }
+  html[data-theme="dark"] .select-sheet-search{
+    background:#111111!important;
+    border-bottom:1px solid #262626!important;
+  }
+  html[data-theme="dark"] .select-search-box .search-ico{
+    color:#8c8c8c!important;
+  }
+  html[data-theme="dark"] .select-search-box input{
+    background:#0a0a0a!important;
+    border-color:#363636!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .select-search-box input::placeholder{
+    color:#737373!important;
+  }
+  html[data-theme="dark"] .select-search-box input:focus{
+    background:#050505!important;
+    border-color:#ffffff!important;
+    box-shadow:0 0 0 3px rgba(255,255,255,.12)!important;
+  }
+  html[data-theme="dark"] .select-search-clear{
+    color:#a3a3a3!important;
+  }
+  html[data-theme="dark"] .select-search-clear:hover{
+    background:#242424!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .select-sheet-list{
+    background:#111111!important;
+  }
+  html[data-theme="dark"] .select-option-btn{
+    color:#f5f5f5!important;
+    background:transparent!important;
+    border-color:transparent!important;
+  }
+  html[data-theme="dark"] .select-option-btn:hover,
+  html[data-theme="dark"] .select-option-btn.is-focused{
+    background:#1f1f1f!important;
+    border-color:#383838!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .select-option-btn.is-selected{
+    background:#262626!important;
+    border-color:#ffffff!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .select-option-label{
+    color:inherit!important;
+  }
+  html[data-theme="dark"] .select-option-check{
+    background:#0a0a0a!important;
+    border-color:#595959!important;
+    color:transparent!important;
+  }
+  html[data-theme="dark"] .select-option-btn.is-selected .select-option-check{
+    background:#ffffff!important;
+    border-color:#ffffff!important;
+    color:#000000!important;
+  }
+  html[data-theme="dark"] .select-empty{
+    color:#a3a3a3!important;
+  }
+  html[data-theme="dark"] .select-empty .icon{
+    color:#737373!important;
+  }
+
+  /* Panels, Cards, Map Header & Result Blocks */
+  html[data-theme="dark"] .panel,
+  html[data-theme="dark"] .official-map-card,
+  html[data-theme="dark"] .settings-group,
+  html[data-theme="dark"] .tile,
+  html[data-theme="dark"] .result{
+    background:#111111;
+    border-color:#2b2b2b;
+    color:#f5f5f5;
+  }
+  html[data-theme="dark"] .map-card-head,
+  html[data-theme="dark"] .official-map-head,
+  html[data-theme="dark"] .result-head,
+  html[data-theme="dark"] figcaption,
+  html[data-theme="dark"] .media-caption{
+    background:#141414!important;
+    border-color:#2b2b2b!important;
+    color:#f5f5f5!important;
+  }
+  html[data-theme="dark"] .map-card-head b{color:#ffffff!important;}
+  html[data-theme="dark"] .map-card-head small{color:#a3a3a3!important;}
+  html[data-theme="dark"] .ico-box,
+  html[data-theme="dark"] .district-swatch{
+    background:#1f1f1f!important;
+    border-color:#3a3a3a!important;
+    color:#ffffff!important;
+  }
+
+  /* Form Fields & AppSelect Triggers */
+  html[data-theme="dark"] .field label{color:#d4d4d4;}
+  html[data-theme="dark"] .field input,
+  html[data-theme="dark"] .field textarea,
+  html[data-theme="dark"] .app-select-trigger,
+  html[data-theme="dark"] .app-select-search input{
+    background:#0a0a0a!important;
+    border-color:#363636!important;
+    color:#f5f5f5!important;
+  }
+  html[data-theme="dark"] .app-select-trigger:hover:not(:disabled){
+    background:#161616!important;
+    border-color:#666666!important;
+  }
+  html[data-theme="dark"] .app-select-trigger:disabled{
+    background:#141414!important;
+    border-color:#262626!important;
+    color:#737373!important;
+  }
+  html[data-theme="dark"] .app-select-trigger.is-placeholder .app-select-value{
+    color:#808080!important;
+  }
+  html[data-theme="dark"] .app-select-arrow{
+    color:#d4d4d4!important;
+  }
+  html[data-theme="dark"] .field input:focus,
+  html[data-theme="dark"] .field textarea:focus,
+  html[data-theme="dark"] .app-select-trigger:focus,
+  html[data-theme="dark"] .app-select-trigger.is-open{
+    border-color:#ffffff!important;
+    box-shadow:0 0 0 3px rgba(255,255,255,.12)!important;
+  }
+  html[data-theme="dark"] .field input::placeholder,
+  html[data-theme="dark"] .app-select-search input::placeholder{
+    color:#737373!important;
+  }
+
+  /* Buttons */
+  html[data-theme="dark"] .btn.secondary{
+    background:#1a1a1a;
+    border-color:#383838;
+    color:#f5f5f5;
+  }
+  html[data-theme="dark"] .btn.secondary:hover{
+    background:#292929;
+    border-color:#ffffff;
+    color:#ffffff;
+  }
+  html[data-theme="dark"] .btn.primary{
+    background:#ffffff;
+    border-color:#ffffff;
+    color:#000000;
+  }
+  html[data-theme="dark"] .btn.primary:hover{
+    background:#e5e5e5;
+    border-color:#e5e5e5;
+    color:#000000;
+  }
+
+  /* Info, Status, Banner & Mode Pills */
+  html[data-theme="dark"] .info,
+  html[data-theme="dark"] .statusline,
+  html[data-theme="dark"] .mapbox,
+  html[data-theme="dark"] .jb-location-banner{
+    background:#171717;
+    border-color:#303030;
+    color:#e5e5e5;
+  }
+  html[data-theme="dark"] .jb-location-banner strong{color:#ffffff;}
+  html[data-theme="dark"] .jb-mode-pill{
+    background:#171717;
+    border-color:#333333;
+    color:#e5e5e5;
+  }
+  html[data-theme="dark"] .jb-mode-pill:hover{
+    border-color:#ffffff;
+    background:#242424;
+  }
+  html[data-theme="dark"] .jb-mode-pill.active{
+    background:#ffffff;
+    border-color:#ffffff;
+    color:#000000;
+  }
+  html[data-theme="dark"] table th{
+    background:#1a1a1a;
+    color:#e5e5e5;
+    border-color:#303030;
+  }
+  html[data-theme="dark"] table td{
+    border-color:#262626;
+    color:#f5f5f5;
+  }
+
+  /* Pure Black & White Rajasthan SVG Map (real class: .rajasthan-map-wrap) */
+  html[data-theme="dark"] .rajasthan-map-wrap,
+  html[data-theme="dark"] .rj-map-wrap,
+  html[data-theme="dark"] .rj-map-stage{
+    background:#080808!important;
+    border-color:#2b2b2b!important;
+  }
+  html[data-theme="dark"] .rj-district path{
+    fill:#121212!important;
+    stroke:#737373!important;
+  }
+  html[data-theme="dark"] .rj-district:hover{
+    filter:drop-shadow(0 4px 10px rgba(255,255,255,.16))!important;
+  }
+  html[data-theme="dark"] .rj-district:hover path,
+  html[data-theme="dark"] .rj-district.is-active path,
+  html[data-theme="dark"] .rj-district:focus-visible path,
+  html[data-theme="dark"] .rj-district.is-pressed path{
+    fill:#121212!important;
+    stroke:#ffffff!important;
+  }
+  html[data-theme="dark"] .rj-district-label,
+  html[data-theme="dark"] .rj-district text{
+    fill:#f5f5f5!important;
+    stroke:rgba(0,0,0,.85)!important;
+  }
+  html[data-theme="dark"] .rj-district.has-data .rj-saved-dot{
+    fill:#ffffff!important;
+    stroke:#000000!important;
+  }
+  html[data-theme="dark"] .rj-map-outer-glow{
+    stroke:#ffffff!important;
+    opacity:.14!important;
+  }
+
+  /* Footer & Toast */
+  html[data-theme="dark"] footer{
+    background:#080808;
+    border-top:1px solid #242424;
+    color:#a3a3a3;
+  }
+  html[data-theme="dark"] .toast{
+    background:#ffffff;
+    color:#000000;
+    border-color:#d4d4d4;
+  }
+}
+
+/* Compact Settings Card & Animated Theme Switch */
+.compact-settings-card{
+  max-width:680px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+.cs-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:18px 22px;
+}
+.cs-divider{
+  height:1px;
+  background:var(--line);
+  margin:0 22px;
+}
+.cs-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+}
+.cs-ico{
+  width:40px;
+  height:40px;
+  border-radius:11px;
+  background:var(--green-soft);
+  border:1px solid var(--line);
+  color:var(--green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 40px;
+}
+.cs-ico .icon{width:19px;height:19px;}
+.cs-text b{
+  display:block;
+  font-size:15px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.25;
+}
+.cs-text small{
+  display:block;
+  font-size:12.5px;
+  color:var(--muted);
+  margin-top:2px;
+}
+.cs-lang-seg{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:4px;
+  border-radius:999px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  flex:0 0 auto;
+}
+.cs-lang-btn{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  padding:7px 16px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.cs-lang-btn:hover{color:var(--ink);}
+.cs-lang-btn[aria-checked="true"]{
+  background:var(--green);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(15,81,61,.28);
+}
+/* Theme Toggle Switch */
+.theme-switch{
+  appearance:none;
+  border:0;
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+  flex:0 0 auto;
+}
+.theme-switch-track{
+  display:flex;
+  align-items:center;
+  width:64px;
+  height:34px;
+  border-radius:999px;
+  padding:3px;
+  background:#d7e3dc;
+  border:1px solid #c0d2c8;
+  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.theme-switch[aria-checked="true"] .theme-switch-track{
+  background:linear-gradient(135deg,#1d5c46 0%,#2ea87b 100%);
+  border-color:#3ec291;
+  box-shadow:0 0 12px rgba(46,168,123,.28);
+}
+.theme-switch-knob{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:#fff;
+  color:#c88a12;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+  transform:translateX(0);
+  transition:transform .25s cubic-bezier(.22,.8,.28,1),background .25s ease,color .25s ease;
+}
+.theme-switch[aria-checked="true"] .theme-switch-knob{
+  transform:translateX(30px);
+  background:#0f1814;
+  color:#e7c57a;
+}
+.theme-switch-knob svg{width:15px;height:15px;}
+.theme-switch-knob .ts-moon{display:none;}
+.theme-switch[aria-checked="true"] .theme-switch-knob .ts-sun{display:none;}
+.theme-switch[aria-checked="true"] .theme-switch-knob .ts-moon{display:block;}
+@media screen{
+  html[data-theme="dark"] .compact-settings-card{
+    background:#111111;
+    border-color:#2b2b2b;
+  }
+  html[data-theme="dark"] .cs-ico{
+    background:#1f1f1f;
+    border-color:#383838;
+    color:#ffffff;
+  }
+  html[data-theme="dark"] .cs-lang-seg{
+    background:#0a0a0a;
+    border-color:#303030;
+  }
+  html[data-theme="dark"] .cs-lang-btn[aria-checked="true"]{
+    background:#ffffff;
+    color:#000000;
+  }
+  html[data-theme="dark"] .theme-switch[aria-checked="true"] .theme-switch-track{
+    background:#ffffff;
+    border-color:#ffffff;
+    box-shadow:0 0 10px rgba(255,255,255,.18);
+  }
+  html[data-theme="dark"] .theme-switch[aria-checked="true"] .theme-switch-knob{
+    background:#000000;
+    color:#ffffff;
+  }
+}
+
+
+.neutral-portal-badge{width:34px!important;height:34px!important;padding:3px!important;color:#0f513d!important;background:#edf6f1!important;border:1px solid #c6dfd2!important;border-radius:9px!important;margin-bottom:2px!important;}
+@media screen{
+  html[data-theme="dark"] .neutral-portal-badge{
+    color:#ffffff!important;
+    background:#171717!important;
+    border-color:#3a3a3a!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1117,20 +1726,17 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
    <svg class="icon menu-symbol" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"></use></svg>
   </button>
 
-  <div class="emblem-block" role="img" data-i18n-aria="header.emblemAlt" aria-label="सत्यमेव जयते - राजस्थान सरकार - Government of Rajasthan">
-   <img class="official-emblem-img" src="data:image/png;base64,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" alt="Ashoka Pillar — Government of Rajasthan">
-   <span class="emblem-motto">सत्यमेव जयते</span>
-   <span class="emblem-hi">राजस्थान सरकार</span>
-   <span class="emblem-en">Government of Rajasthan</span>
+  <div class="emblem-block">
+   <img class="official-emblem-img" src="data:image/png;base64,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" alt="अशोक स्तंभ, सत्यमेव जयते, राजस्थान सरकार — Government of Rajasthan" width="96" height="181" decoding="async">
   </div>
 
   <div class="brand">
-   <h1 data-i18n="header.title">अपना खाता राजस्थान</h1>
-   <p data-i18n="header.subtitle">राजस्व मंडल राजस्थान · भूमि अभिलेख सूचना पोर्टल</p>
+   <h1 data-i18n="header.title">भूमि अभिलेख पोर्टल</h1>
+   <p data-i18n="header.subtitle">राजस्थान जिला मानचित्र · निर्माणाधीन पोर्टल</p>
   </div>
   <div class="head-right">
-   <strong data-i18n="header.govtRight">राजस्थान सरकार</strong>
-   <span data-i18n="header.dept">राजस्व विभाग</span>
+   <strong data-i18n="header.govtRight">विकास अधीन</strong>
+   <span data-i18n="header.dept">संस्करण 1.0</span>
   </div>
  </div>
 </header>
@@ -1156,7 +1762,7 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
   <button class="drawer-link" data-page="services" type="button"><svg class="icon"><use href="#i-grid"></use></svg><span data-i18n="nav.services">अन्य सेवाएँ</span><svg class="icon trail"><use href="#i-chevron"></use></svg></button>
 
   <div class="drawer-label spaced" data-i18n="drawer.groupSettings">सेटिंग्स और विकल्प</div>
-  <button class="drawer-link" data-page="settings" type="button"><svg class="icon"><use href="#i-settings"></use></svg><span data-i18n="nav.settings">सेटिंग्स</span><em class="lang-pill" id="drawerLangPill">हिन्दी</em><svg class="icon trail"><use href="#i-chevron"></use></svg></button>
+  <button class="drawer-link" data-page="settings" type="button"><svg class="icon"><use href="#i-settings"></use></svg><span data-i18n="nav.settings">सेटिंग्स</span><svg class="icon trail"><use href="#i-chevron"></use></svg></button>
 
   <div class="drawer-label spaced" data-i18n="drawer.groupInfo">जानकारी और सहायता</div>
   <button class="drawer-link" data-info="about" type="button"><svg class="icon"><use href="#i-info"></use></svg><span data-i18n="infoNav.about">पोर्टल के बारे में</span><svg class="icon trail"><use href="#i-chevron"></use></svg></button>
@@ -1168,7 +1774,7 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
   <a class="drawer-link" href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-link"></use></svg><span data-i18n="official.apnaKhata">राजस्थान अपना खाता</span><svg class="icon trail"><use href="#i-external"></use></svg></a>
   <a class="drawer-link" href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-map"></use></svg><span data-i18n="official.bhunaksha">राजस्थान भू-नक्शा</span><svg class="icon trail"><use href="#i-external"></use></svg></a>
  </nav>
- <div class="drawer-foot" data-i18n="drawer.foot">यह स्वतंत्र फ्रंटएंड डेमो है। वास्तविक सरकारी रिकॉर्ड के लिए संबंधित आधिकारिक पोर्टल देखें।</div>
+ <div class="drawer-foot" data-i18n="drawer.foot">यह एक स्वतंत्र निर्माणाधीन वेब पोर्टल है। अतिरिक्त सुविधाएँ शीघ्र जोड़ी जाएँगी।</div>
 </aside>
 
 <div class="wrap">
@@ -1231,9 +1837,9 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
     <div class="field"><label for="searchValue" data-i18n="jamabandi.searchValue">खोज विवरण</label><input id="searchValue" placeholder="नाम / खसरा / खाता नंबर"></div>
     <div class="field"><label for="year" data-i18n="jamabandi.year">जमाबंदी वर्ष</label>
      <select id="year">
-      <option value="current" data-i18n="jamabandi.yearCurrent">वर्तमान उपलब्ध रिकॉर्ड (डेमो)</option>
-      <option value="2023-2024" data-i18n="jamabandi.year2324">2023-2024 (डेमो)</option>
-      <option value="2022-2023" data-i18n="jamabandi.year2223">2022-2023 (डेमो)</option>
+      <option value="current" data-i18n="jamabandi.yearCurrent">वर्तमान उपलब्ध रिकॉर्ड (नमूना)</option>
+      <option value="2023-2024" data-i18n="jamabandi.year2324">2023-2024 (नमूना)</option>
+      <option value="2022-2023" data-i18n="jamabandi.year2223">2022-2023 (नमूना)</option>
      </select>
     </div>
    </div>
@@ -1244,7 +1850,7 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
    <div class="result" id="landResult">
     <div class="result-head">
      <strong data-i18n="jamabandi.resultHead">जमाबंदी विवरण — नमूना रिकॉर्ड</strong>
-     <span data-i18n="jamabandi.resultStatus">स्थिति: डेमो</span>
+     <span data-i18n="jamabandi.resultStatus">स्थिति: प्रीव्यू</span>
     </div>
     <div class="result-body">
      <div class="info-grid" id="landInfo"></div>
@@ -1286,12 +1892,12 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
     <div class="field"><label for="khasra" data-i18n="common.khasra">खसरा नंबर</label><input id="khasra" data-i18n-placeholder="map.khasraPlaceholder" placeholder="उदाहरण: 125/2"></div>
    </div>
    <div class="actions">
-    <button class="btn primary" id="showMap" type="button"><svg class="icon"><use href="#i-map"></use></svg><span data-i18n="map.showBtn">डेमो नक्शा देखें</span></button>
+    <button class="btn primary" id="showMap" type="button"><svg class="icon"><use href="#i-map"></use></svg><span data-i18n="map.showBtn">नक्शा देखें</span></button>
     <a class="btn secondary" href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener"><span data-i18n="map.officialBtn">आधिकारिक भू-नक्शा खोलें</span><svg class="icon"><use href="#i-external"></use></svg></a>
    </div>
    <div class="result" id="mapResult">
     <div class="result-head">
-     <strong data-i18n="map.resultHead">भूमि नक्शा — डेमो दृश्य</strong>
+     <strong data-i18n="map.resultHead">भूमि नक्शा — प्रीव्यू दृश्य</strong>
      <span id="mapCaption"></span>
     </div>
     <div class="result-body">
@@ -1315,7 +1921,7 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
     </button>
    </div>
    <h2 data-i18n="mutation.heading">नामांतरण (Mutation)</h2>
-   <p class="sub" data-i18n="mutation.sub">नामांतरण से संबंधित सामान्य जानकारी और डेमो आवेदन फॉर्म।</p>
+   <p class="sub" data-i18n="mutation.sub">नामांतरण से संबंधित सामान्य जानकारी और प्रीव्यू आवेदन फॉर्म।</p>
    <div class="grid">
     <div class="field"><label for="applicant" data-i18n="mutation.applicant">आवेदक का नाम</label><input id="applicant" data-i18n-placeholder="mutation.applicantPlaceholder" placeholder="पूरा नाम"></div>
     <div class="field"><label for="mobile" data-i18n="mutation.mobile">मोबाइल नंबर</label><input id="mobile" inputmode="numeric" maxlength="10" data-i18n-placeholder="mutation.mobilePlaceholder" placeholder="10 अंकों का नंबर"></div>
@@ -1334,7 +1940,7 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
     <div class="field"><label for="mutationNote" data-i18n="mutation.note">संक्षिप्त विवरण</label><input id="mutationNote" data-i18n-placeholder="mutation.notePlaceholder" placeholder="आवेदन का विवरण"></div>
    </div>
    <div class="actions">
-    <button class="btn primary" id="makeApplication" type="button"><svg class="icon"><use href="#i-edit"></use></svg><span data-i18n="mutation.submitBtn">डेमो आवेदन बनाएँ</span></button>
+    <button class="btn primary" id="makeApplication" type="button"><svg class="icon"><use href="#i-edit"></use></svg><span data-i18n="mutation.submitBtn">आवेदन बनाएँ</span></button>
    </div>
    <div class="result" id="mutationResult"><div class="result-body" id="mutationOutput"></div></div>
    <div class="statusline" data-i18n-html="mutation.statuslineHtml">यह फॉर्म किसी सरकारी सर्वर पर आवेदन जमा नहीं करता। वास्तविक आवेदन के लिए <a href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener">आधिकारिक अपना खाता पोर्टल</a> का उपयोग करें।</div>
@@ -1349,7 +1955,7 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
     </button>
    </div>
    <h2 data-i18n="status.heading">आवेदन स्थिति देखें</h2>
-   <p class="sub" data-i18n="status.sub">डेमो आवेदन संख्या दर्ज करें। इस ब्राउज़र में बनाए गए डेमो आवेदन की स्थिति दिखाई जाएगी।</p>
+   <p class="sub" data-i18n="status.sub">आवेदन संख्या दर्ज करें। इस ब्राउज़र में सहेजे गए प्रीव्यू आवेदन की स्थिति दिखाई जाएगी।</p>
    <div class="grid">
     <div class="field"><label for="applicationNo" data-i18n="status.appNoLabel">आवेदन संख्या</label><input id="applicationNo" data-i18n-placeholder="status.appNoPlaceholder" placeholder="उदाहरण: DEMO-123456"></div>
    </div>
@@ -1391,50 +1997,42 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
    <h2 data-i18n="settings.heading">सेटिंग्स</h2>
    <p class="sub" data-i18n="settings.sub">अपनी भाषा और पोर्टल प्राथमिकताएँ यहाँ से प्रबंधित करें।</p>
 
-   <div class="settings-group">
-    <div class="settings-group-head">
-     <div class="ico-box"><svg class="icon"><use href="#i-globe"></use></svg></div>
-     <div>
-      <h3 data-i18n="settings.langTitle">भाषा चयन</h3>
-      <p data-i18n="settings.langSub">पूरे पोर्टल, मेन्यू, फॉर्म और संदेशों की भाषा तुरंत बदलें।</p>
+   <div class="compact-settings-card">
+    <!-- Row 1: Compact Language Selector -->
+    <div class="cs-row">
+     <div class="cs-left">
+      <div class="cs-ico" aria-hidden="true"><svg class="icon"><use href="#i-globe"></use></svg></div>
+      <div class="cs-text">
+       <b data-i18n="settings.langTitle">भाषा चयन</b>
+       <small id="csLangHint">पूरे पोर्टल और मानचित्र की भाषा बदलें</small>
+      </div>
+     </div>
+     <div class="cs-lang-seg" role="radiogroup" data-i18n-aria="settings.langTitle" aria-label="भाषा चयन">
+      <button class="cs-lang-btn" type="button" data-lang-choice="hi" role="radio" aria-checked="true">हिन्दी</button>
+      <button class="cs-lang-btn" type="button" data-lang-choice="en" role="radio" aria-checked="false">English</button>
      </div>
     </div>
-    <div class="lang-grid" role="radiogroup" data-i18n-aria="settings.langTitle" aria-label="भाषा चयन">
-     <button class="lang-card" type="button" data-lang-choice="hi" role="radio" aria-checked="true">
-      <span class="lang-badge">हि</span>
-      <span class="lang-meta">
-       <b>हिन्दी (Hindi)</b>
-       <small data-i18n="settings.hiDesc">डिफ़ॉल्ट पोर्टल भाषा</small>
-      </span>
-      <span class="lang-check"><svg class="icon"><use href="#i-check"></use></svg></span>
-     </button>
-     <button class="lang-card" type="button" data-lang-choice="en" role="radio" aria-checked="false">
-      <span class="lang-badge">EN</span>
-      <span class="lang-meta">
-       <b>English</b>
-       <small data-i18n="settings.enDesc">Complete English interface</small>
-      </span>
-      <span class="lang-check"><svg class="icon"><use href="#i-check"></use></svg></span>
-     </button>
-    </div>
-    <p class="settings-meta-note">
-     <svg class="icon"><use href="#i-check-circle"></use></svg>
-     <span data-i18n="settings.savedNote">आपकी चुनी गई भाषा इस ब्राउज़र में सुरक्षित रहती है और अगली बार खोलने पर स्वतः लागू होती है।</span>
-    </p>
-   </div>
 
-   <div class="settings-group">
-    <div class="settings-group-head">
-     <div class="ico-box"><svg class="icon"><use href="#i-trash"></use></svg></div>
-     <div>
-      <h3 data-i18n="settings.dataTitle">डेमो डेटा प्रबंधन</h3>
-      <p data-i18n="settings.dataSub">इस ब्राउज़र में सेव किए गए डेमो नामांतरण आवेदनों को साफ करें।</p>
+    <div class="cs-divider"></div>
+
+    <!-- Row 2: Premium Dark Mode Toggle Switch with Sun/Moon Icon -->
+    <div class="cs-row">
+     <div class="cs-left">
+      <div class="cs-ico" id="csThemeIconBox" aria-hidden="true">
+       <svg class="icon" id="csThemeRowIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </div>
+      <div class="cs-text">
+       <b id="themeSectionTitle">डार्क मोड</b>
+       <small id="themeSectionSub">प्रीमियम, शांत और आँखों के लिए आरामदायक थीम</small>
+      </div>
      </div>
-    </div>
-    <div class="actions" style="margin-top:6px">
-     <button class="btn danger-btn" id="clearDemoAppsBtn" type="button">
-      <svg class="icon"><use href="#i-trash"></use></svg>
-      <span data-i18n="settings.clearDataBtn">सेव किए गए डेमो आवेदन हटाएँ</span>
+     <button class="theme-switch" id="themeToggleSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+      <span class="theme-switch-track">
+       <span class="theme-switch-knob">
+        <svg class="ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="ts-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+       </span>
+      </span>
      </button>
     </div>
    </div>
@@ -1445,12 +2043,12 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
 <footer>
  <div class="wrap foot">
   <div>
-   <strong data-i18n="footer.title">अपना खाता राजस्थान — फ्रंटएंड डेमो</strong><br>
-   <span data-i18n="footer.subtitle">भूमि अभिलेख सेवाओं का स्वतंत्र UI नमूना</span>
+   <strong data-i18n="footer.title">भूमि अभिलेख पोर्टल</strong><br>
+   <span data-i18n="footer.subtitle">राजस्थान जिला मानचित्र एवं सेवाएँ (निर्माणाधीन)</span>
   </div>
   <div>
-   <span data-i18n="footer.disclaimer">यह राजस्थान सरकार की आधिकारिक वेबसाइट नहीं है।</span><br>
-   <span data-i18n="footer.copy">© Demo interface</span>
+   <span data-i18n="footer.disclaimer">स्वतंत्र निर्माणाधीन पोर्टल · नई सुविधाएँ भविष्य में जोड़ी जाएँगी।</span><br>
+   <span data-i18n="footer.copy">© Land Records Portal</span>
   </div>
  </div>
 </footer>
@@ -1621,17 +2219,17 @@ const allDistricts41 = [
 --------------------------------------------------------- */
 const I18N = {
   hi: {
-    pageTitle: "राजस्थान जिला मानचित्र | अपना खाता डेमो पोर्टल",
+    pageTitle: "राजस्थान जिला मानचित्र | भूमि अभिलेख पोर्टल",
     langPill: "हिन्दी",
     header: {
       menuOpen: "मेन्यू खोलें",
       menuClose: "मेन्यू बंद करें",
-      emblemAlt: "राजस्थान सरकार - अशोक स्तंभ राजचिह्न",
-      govtLabel: "राजस्थान सरकार",
-      govtRight: "राजस्थान सरकार",
-      title: "अपना खाता राजस्थान",
-      subtitle: "राजस्व मंडल राजस्थान · भूमि अभिलेख सूचना पोर्टल",
-      dept: "राजस्व विभाग"
+      emblemAlt: "भूमि अभिलेख पोर्टल प्रतीक चिह्न",
+      govtLabel: "विकास अधीन",
+      govtRight: "विकास अधीन",
+      title: "भूमि अभिलेख पोर्टल",
+      subtitle: "राजस्थान जिला मानचित्र · निर्माणाधीन पोर्टल",
+      dept: "संस्करण 1.0"
     },
     drawer: {
       ariaLabel: "मुख्य मेन्यू",
@@ -1642,7 +2240,7 @@ const I18N = {
       groupSettings: "सेटिंग्स और विकल्प",
       groupInfo: "जानकारी और सहायता",
       groupOfficial: "आधिकारिक वेबसाइट",
-      foot: "यह स्वतंत्र फ्रंटएंड डेमो है। वास्तविक सरकारी रिकॉर्ड के लिए संबंधित आधिकारिक पोर्टल देखें।"
+      foot: "यह एक स्वतंत्र निर्माणाधीन वेब पोर्टल है। अतिरिक्त सुविधाएँ शीघ्र जोड़ी जाएँगी।"
     },
     nav: {
       home: "होम",
@@ -1674,7 +2272,7 @@ const I18N = {
       selectVillage: "गाँव चुनें",
       selectDistrictFirst: "पहले जिला चुनें",
       selectTehsilFirst: "पहले तहसील चुनें",
-      demoTag: "(डेमो)",
+      demoTag: "(प्रीव्यू)",
       back: "वापस"
     },
     home: {
@@ -1685,22 +2283,22 @@ const I18N = {
       mapCardTitle: "राजस्थान प्रशासनिक मानचित्र",
       mapCardSub: "किसी भी जिले पर क्लिक करके उसका विवरण भरें · 41 जिले",
       openFullMap: "पूरा नक्शा खोलें",
-      iframeTitle: "राजस्थान सरकार का आधिकारिक प्रशासनिक जिला मानचित्र",
+      iframeTitle: "राजस्थान प्रशासनिक जिला मानचित्र",
       fallbackTitle: "सरकारी मानचित्र यहाँ खुलेगा",
       fallbackDesc: "यदि आपके ब्राउज़र में PDF दिखाई न दे, तो “पूरा नक्शा खोलें” चुनें।",
       previewTitle: "सरकारी नक्शा सुरक्षित नए टैब में खोलें",
       previewDesc: "सरकारी वेबसाइटें मोबाइल फ़ाइल के अंदर एम्बेडेड PDF नक्शा ब्लॉक करती हैं। नीचे दिए गए बटन से आधिकारिक GIS मानचित्र या जिला PDF सीधे खोलें।",
       qJamabandiSub: "खसरा व खातेदार खोज",
-      qMapSub: "खेत नक्शा डेमो दृश्य",
-      qMutationSub: "डेमो आवेदन बनाएँ",
+      qMapSub: "खेत नक्शा प्रीव्यू",
+      qMutationSub: "प्रीव्यू आवेदन बनाएँ",
       qStatusSub: "स्थिति तुरंत जाँचें",
       sourceNote: "स्रोत: राज्य निर्वाचन विभाग, राजस्थान · मानचित्र स्रोत में राज्य रिमोट सेंसिंग एप्लीकेशन सेंटर, विज्ञान एवं प्रौद्योगिकी विभाग, राजस्थान का उल्लेख है।",
       gisBtn: "सरकारी इंटरैक्टिव GIS मानचित्र",
       pdfBtn: "जिला मानचित्र PDF",
       districtSummary: "सभी 41 जिलों की सूची देखें",
-      districtFootnote: "जिला नामों की सूची राजस्थान सरकार के स्थानीय स्वशासन विभाग के प्रकाशित जिला विवरण से मिलाई गई है।",
+      districtFootnote: "जिला, तहसील एवं ग्राम पंचायत नाम सार्वजनिक प्रशासनिक सूचियों के संदर्भ से जोड़े गए हैं।",
       hintHtml: "<b>अन्य सभी सुविधाएँ</b> ऊपर बाईं ओर तीन लाइन वाले मेन्यू में उपलब्ध हैं।",
-      disclaimer: "यह फ्रंटएंड डेमो है। सरकारी नक्शा/सूचना देखने के लिए ऊपर दिए गए आधिकारिक लिंक उपयोग करें।"
+      disclaimer: "यह निर्माणाधीन पोर्टल है। वास्तविक ऑनलाइन रिकॉर्ड के लिए ऊपर दिए गए बाहरी लिंक उपयोग करें।"
     },
     jamabandi: {
       heading: "जमाबंदी नकल देखें",
@@ -1715,13 +2313,13 @@ const I18N = {
       phKhasra: "खसरा नंबर",
       phKhata: "खाता नंबर",
       year: "जमाबंदी वर्ष",
-      yearCurrent: "वर्तमान उपलब्ध रिकॉर्ड (डेमो)",
-      year2324: "2023-2024 (डेमो)",
-      year2223: "2022-2023 (डेमो)",
+      yearCurrent: "वर्तमान उपलब्ध रिकॉर्ड (नमूना)",
+      year2324: "2023-2024 (नमूना)",
+      year2223: "2022-2023 (नमूना)",
       searchBtn: "रिकॉर्ड खोजें",
       resetBtn: "रीसेट",
       resultHead: "जमाबंदी विवरण — नमूना रिकॉर्ड",
-      resultStatus: "स्थिति: डेमो",
+      resultStatus: "स्थिति: प्रीव्यू",
       lblOwner: "खातेदार",
       lblKhasraNo: "खसरा नंबर",
       lblKhataNo: "खाता नंबर",
@@ -1731,7 +2329,7 @@ const I18N = {
       thArea: "क्षेत्रफल (हेक्टेयर)",
       thLandType: "भूमि किस्म",
       thOwner: "खातेदार",
-      agriLandDemo: "कृषि भूमि (डेमो)",
+      agriLandDemo: "कृषि भूमि (नमूना)",
       statuslineHtml: "यह केवल UI परीक्षण के लिए बनाया गया काल्पनिक रिकॉर्ड है। इसे कानूनी या राजस्व प्रमाण के रूप में उपयोग न करें। वास्तविक रिकॉर्ड देखने के लिए <a href=\"https://apnakhata.rajasthan.gov.in/\" target=\"_blank\" rel=\"noopener\">राजस्थान के आधिकारिक अपना खाता पोर्टल</a> पर जाएँ।",
       printBtn: "प्रिंट / PDF सेव करें",
       valMissing: "कृपया जिला, तहसील, गाँव और खोज विवरण भरें।",
@@ -1745,18 +2343,18 @@ const I18N = {
       heading: "भू-नक्शा",
       sub: "स्थान चुनें और खसरा नंबर डालकर नक्शा पैनल देखें।",
       khasraPlaceholder: "उदाहरण: 125/2",
-      showBtn: "डेमो नक्शा देखें",
+      showBtn: "नक्शा देखें",
       officialBtn: "आधिकारिक भू-नक्शा खोलें",
-      resultHead: "भूमि नक्शा — डेमो दृश्य",
+      resultHead: "भूमि नक्शा — प्रीव्यू दृश्य",
       captionKhasra: "खसरा",
       previewUnavailable: "नक्शा पूर्वावलोकन उपलब्ध नहीं",
       previewNote: "वास्तविक कैडस्ट्रल नक्शे के लिए अधिकृत भू-नक्शा सेवा/API आवश्यक है।",
       valMissing: "कृपया सभी स्थान विवरण और खसरा नंबर भरें।",
-      mapLoaded: "डेमो नक्शा पैनल खोला गया।"
+      mapLoaded: "नक्शा पैनल खोला गया।"
     },
     mutation: {
       heading: "नामांतरण (Mutation)",
-      sub: "नामांतरण से संबंधित सामान्य जानकारी और डेमो आवेदन फॉर्म।",
+      sub: "नामांतरण से संबंधित सामान्य जानकारी और प्रीव्यू आवेदन फॉर्म।",
       applicant: "आवेदक का नाम",
       applicantPlaceholder: "पूरा नाम",
       mobile: "मोबाइल नंबर",
@@ -1769,23 +2367,23 @@ const I18N = {
       optOther: "अन्य",
       note: "संक्षिप्त विवरण",
       notePlaceholder: "आवेदन का विवरण",
-      submitBtn: "डेमो आवेदन बनाएँ",
+      submitBtn: "आवेदन बनाएँ",
       statuslineHtml: "यह फॉर्म किसी सरकारी सर्वर पर आवेदन जमा नहीं करता। वास्तविक आवेदन के लिए <a href=\"https://apnakhata.rajasthan.gov.in/\" target=\"_blank\" rel=\"noopener\">आधिकारिक अपना खाता पोर्टल</a> का उपयोग करें।",
       valMissing: "कृपया सभी आवश्यक विवरण भरें: नाम, 10 अंकों का मोबाइल नंबर, प्रकार, जिला और खसरा नंबर।",
       valMobile: "कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।",
-      createdTitle: "डेमो आवेदन तैयार",
-      createdModalMsg: "आपकी डेमो आवेदन संख्या सफलतापूर्वक बन गई है और इस ब्राउज़र में सेव की गई है।",
+      createdTitle: "प्रीव्यू आवेदन तैयार",
+      createdModalMsg: "आपकी प्रीव्यू आवेदन संख्या सफलतापूर्वक बन गई है और इस ब्राउज़र में सेव की गई है।",
       appNoPrefix: "आवेदन संख्या",
       applicantPrefix: "आवेदक",
       typePrefix: "प्रकार",
-      savedDemoNote: "यह आवेदन केवल इसी ब्राउज़र में डेमो के लिए सेव हुआ है; सरकारी विभाग में जमा नहीं हुआ।",
+      savedDemoNote: "यह आवेदन अभी केवल इसी ब्राउज़र में सहेजा गया है; लाइव सर्वर एकीकरण निर्माणाधीन है।",
       copyBtn: "आवेदन संख्या कॉपी करें",
-      statusReceived: "डेमो आवेदन प्राप्त",
-      toastCreated: "डेमो आवेदन संख्या बनाई गई।"
+      statusReceived: "प्रीव्यू आवेदन प्राप्त",
+      toastCreated: "आवेदन संख्या बनाई गई।"
     },
     status: {
       heading: "आवेदन स्थिति देखें",
-      sub: "डेमो आवेदन संख्या दर्ज करें। इस ब्राउज़र में बनाए गए डेमो आवेदन की स्थिति दिखाई जाएगी।",
+      sub: "आवेदन संख्या दर्ज करें। इस ब्राउज़र में सहेजे गए प्रीव्यू आवेदन की स्थिति दिखाई जाएगी।",
       appNoLabel: "आवेदन संख्या",
       appNoPlaceholder: "उदाहरण: DEMO-123456",
       checkBtn: "स्थिति जाँचें",
@@ -1793,10 +2391,10 @@ const I18N = {
       resultTitle: "आवेदन विवरण",
       lblStatus: "स्थिति",
       lblDate: "तारीख",
-      demoStatusNote: "डेमो स्थिति: यह सरकारी आवेदन की वास्तविक स्थिति नहीं है।",
+      demoStatusNote: "प्रीव्यू स्थिति: यह केवल स्थानीय ब्राउज़र रिकॉर्ड है।",
       notFoundTitle: "रिकॉर्ड नहीं मिला।",
-      notFoundMsg: "यह संख्या इस ब्राउज़र में बनाए गए डेमो आवेदन से मेल नहीं खाती।",
-      savedHeading: "इस ब्राउज़र में सहेजे गए डेमो आवेदन"
+      notFoundMsg: "यह संख्या इस ब्राउज़र में सहेजे गए किसी आवेदन से मेल नहीं खाती।",
+      savedHeading: "इस ब्राउज़र में सहेजे गए आवेदन"
     },
     services: {
       heading: "अन्य राजस्व सेवाएँ",
@@ -1826,20 +2424,20 @@ const I18N = {
       enDesc: "पूर्ण अंग्रेज़ी इंटरफ़ेस",
       savedNote: "आपकी चुनी गई भाषा इस ब्राउज़र में सुरक्षित रहती है और अगली बार खोलने पर स्वतः लागू होती है।",
       langChangedToast: "भाषा बदलकर हिन्दी कर दी गई है।",
-      dataTitle: "डेमो डेटा प्रबंधन",
-      dataSub: "इस ब्राउज़र में सेव किए गए डेमो नामांतरण आवेदनों को साफ करें।",
-      clearDataBtn: "सेव किए गए डेमो आवेदन हटाएँ",
-      clearConfirmTitle: "सभी डेमो आवेदन हटाएँ?",
-      clearConfirmMsg: "क्या आप इस ब्राउज़र में सेव किए गए सभी डेमो नामांतरण आवेदनों को स्थायी रूप से हटाना चाहते हैं?",
+      dataTitle: "डेटा प्रबंधन",
+      dataSub: "इस ब्राउज़र में सेव किए गए स्थानीय आवेदनों को साफ करें।",
+      clearDataBtn: "सेव किए गए आवेदन हटाएँ",
+      clearConfirmTitle: "सभी स्थानीय आवेदन हटाएँ?",
+      clearConfirmMsg: "क्या आप इस ब्राउज़र में सेव किए गए सभी स्थानीय आवेदनों को स्थायी रूप से हटाना चाहते हैं?",
       clearConfirmBtn: "हाँ, हटाएँ",
-      clearEmptyMsg: "इस ब्राउज़र में कोई भी सेव किया गया डेमो आवेदन मौजूद नहीं है।",
-      clearSuccessMsg: "सभी सेव किए गए डेमो आवेदन सफलतापूर्वक हटा दिए गए हैं।"
+      clearEmptyMsg: "इस ब्राउज़र में कोई भी सहेजा गया आवेदन मौजूद नहीं है।",
+      clearSuccessMsg: "सभी सहेजे गए आवेदन सफलतापूर्वक हटा दिए गए हैं।"
     },
     footer: {
-      title: "अपना खाता राजस्थान — फ्रंटएंड डेमो",
+      title: "भूमि अभिलेख पोर्टल",
       subtitle: "भूमि अभिलेख सेवाओं का स्वतंत्र UI नमूना",
-      disclaimer: "यह राजस्थान सरकार की आधिकारिक वेबसाइट नहीं है।",
-      copy: "© Demo interface"
+      disclaimer: "स्वतंत्र निर्माणाधीन पोर्टल · नई सुविधाएँ भविष्य में जोड़ी जाएँगी।",
+      copy: "© Land Records Portal"
     },
     info: {
       badge: "पोर्टल सहायता",
@@ -1847,27 +2445,27 @@ const I18N = {
       items: {
         about: {
           title: "पोर्टल के बारे में",
-          html: `<p>यह राजस्थान के भूमि अभिलेख पोर्टल की शैली पर बनाया गया स्वतंत्र फ्रंटएंड डेमो है। इसका उद्देश्य सेवाओं का उपयोग और स्क्रीन लेआउट दिखाना है।</p><p>यह सरकारी वेबसाइट नहीं है और सरकारी डेटाबेस से जुड़ा हुआ नहीं है। यहाँ दिखाई गई जमाबंदी, आवेदन संख्या और स्थिति उदाहरण के लिए हैं।</p><div class="info-note">प्रमाणित रिकॉर्ड और सरकारी सेवाओं के लिए आधिकारिक <a href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener">अपना खाता पोर्टल</a> का उपयोग करें।</div>`
+          html: `<p>यह राजस्थान के जिलों के लिए बनाया जा रहा एक स्वतंत्र निर्माणाधीन वेब पोर्टल है। अतिरिक्त ऑनलाइन सुविधाएँ चरणबद्ध तरीके से जोड़ी जा रही हैं।</p><p>वर्तमान संस्करण में लाइव डेटाबेस एकीकरण निर्माणाधीन है; अभी दिखने वाले रिकॉर्ड और आवेदन केवल प्रीव्यू/उदाहरण के लिए हैं।</p><div class="info-note">अधिकृत ऑनलाइन रिकॉर्ड के लिए आप बाहरी पोर्टल <a href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener">अपना खाता</a> पर जा सकते हैं।</div>`
         },
         guide: {
           title: "पोर्टल कैसे उपयोग करें",
-          html: `<ol><li>तीन लाइन वाले मेन्यू को खोलें।</li><li>जमाबंदी नकल के लिए जिला, तहसील और गाँव चुनें।</li><li>खातेदार का नाम, खसरा नंबर या खाता नंबर दर्ज करें।</li><li>डेमो परिणाम को देखें; प्रिंट बटन से ब्राउज़र में PDF सेव कर सकते हैं।</li><li>असली नक्शे और सरकारी रिकॉर्ड के लिए आधिकारिक लिंक खोलें।</li></ol><div class="info-note">डेमो फॉर्म से सरकारी आवेदन जमा नहीं होता।</div>`
+          html: `<ol><li>तीन लाइन वाले मेन्यू को खोलें।</li><li>जमाबंदी नकल के लिए जिला, तहसील और गाँव चुनें।</li><li>खातेदार का नाम, खसरा नंबर या खाता नंबर दर्ज करें।</li><li>प्रीव्यू परिणाम देखें; प्रिंट बटन से ब्राउज़र में PDF सेव कर सकते हैं।</li><li>ऑनलाइन नक्शे और रिकॉर्ड के लिए बाहरी संदर्भ लिंक खोलें।</li></ol><div class="info-note">वर्तमान में सभी फॉर्म स्थानीय ब्राउज़र स्टोरेज में सहेजे जाते हैं।</div>`
         },
         faq: {
           title: "अक्सर पूछे जाने वाले सवाल",
-          html: `<h3>क्या यहाँ असली जमाबंदी दिखती है?</h3><p>नहीं। इस संस्करण में केवल नमूना रिकॉर्ड दिखता है।</p><h3>क्या आवेदन जमा हो जाता है?</h3><p>नहीं। आवेदन संख्या केवल इसी ब्राउज़र के डेमो स्टोरेज में बनती है।</p><h3>असली भू-नक्शा कहाँ मिलेगा?</h3><p><a href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener">राजस्थान भू-नक्शा पोर्टल</a> पर जाएँ।</p><h3>क्या इसे API से जोड़ा जा सकता है?</h3><p>हाँ, लेकिन इसके लिए विभाग से अधिकृत API/डेटा एक्सेस, तकनीकी दस्तावेज और उपयुक्त बैकएंड की आवश्यकता होगी।</p>`
+          html: `<h3>क्या यहाँ असली जमाबंदी दिखती है?</h3><p>नहीं। इस संस्करण में केवल नमूना रिकॉर्ड दिखता है।</p><h3>क्या आवेदन जमा हो जाता है?</h3><p>नहीं। अभी आवेदन संख्या केवल इसी ब्राउज़र के स्थानीय स्टोरेज में बनती है; लाइव बैकएंड निर्माणाधीन है।</p><h3>असली भू-नक्शा कहाँ मिलेगा?</h3><p><a href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener">राजस्थान भू-नक्शा पोर्टल</a> पर जाएँ।</p><h3>क्या इसे API से जोड़ा जा सकता है?</h3><p>हाँ, लेकिन इसके लिए विभाग से अधिकृत API/डेटा एक्सेस, तकनीकी दस्तावेज और उपयुक्त बैकएंड की आवश्यकता होगी।</p>`
         },
         contact: {
           title: "संपर्क और सहायता",
-          html: `<p>सरकारी रिकॉर्ड, आवेदन या पोर्टल की तकनीकी समस्या के लिए संबंधित आधिकारिक विभाग से संपर्क करें।</p><ul><li><a href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener">अपना खाता – राजस्थान</a></li><li><a href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener">भू-नक्शा – राजस्थान</a></li></ul><p>इस डेमो के भीतर कोई सरकारी हेल्पडेस्क या आवेदन सुविधा संचालित नहीं होती।</p>`
+          html: `<p>सरकारी रिकॉर्ड, आवेदन या पोर्टल की तकनीकी समस्या के लिए संबंधित आधिकारिक विभाग से संपर्क करें।</p><ul><li><a href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener">अपना खाता – राजस्थान</a></li><li><a href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener">भू-नक्शा – राजस्थान</a></li></ul><p>यह पोर्टल अभी निर्माणाधीन है; ऑनलाइन हेल्पडेस्क सुविधा भविष्य में जोड़ी जाएगी।</p>`
         },
         print: {
           title: "प्रिंट और PDF सेव करना",
-          html: `<ol><li>जमाबंदी नकल डेमो सेक्शन में नमूना परिणाम दिखाएँ।</li><li>प्रिंट / PDF सेव करें बटन चुनें।</li><li>ब्राउज़र के प्रिंट डायलॉग में “Save as PDF” चुनें।</li></ol><p>प्रिंट होने वाला परिणाम भी केवल डेमो डेटा है।</p>`
+          html: `<ol><li>जमाबंदी नकल सेक्शन में प्रीव्यू परिणाम दिखाएँ।</li><li>प्रिंट / PDF सेव करें बटन चुनें।</li><li>ब्राउज़र के प्रिंट डायलॉग में “Save as PDF” चुनें।</li></ol><p>वर्तमान में प्रिंट होने वाला परिणाम नमूना प्रीव्यू डेटा है।</p>`
         },
         girdawari: {
           title: "गिरदावरी विवरण",
-          html: `<p>गिरदावरी में खेत, फसल और निरीक्षण से संबंधित राजस्व विवरण दर्ज किए जाते हैं। इस डेमो में गिरदावरी का लाइव डेटा उपलब्ध नहीं है।</p><div class="info-note">वास्तविक विवरण के लिए अधिकृत राजस्व रिकॉर्ड या संबंधित विभागीय सेवा देखें।</div>`
+          html: `<p>गिरदावरी में खेत, फसल और निरीक्षण से संबंधित राजस्व विवरण दर्ज किए जाते हैं। इस निर्माणाधीन संस्करण में गिरदावरी का लाइव डेटा शीघ्र जोड़ा जाएगा।</p><div class="info-note">वास्तविक विवरण के लिए अधिकृत राजस्व रिकॉर्ड या संबंधित विभागीय सेवा देखें।</div>`
         },
         boundary: {
           title: "सीमाज्ञान",
@@ -1875,11 +2473,11 @@ const I18N = {
         },
         court: {
           title: "राजस्व न्यायालय",
-          html: `<p>राजस्व न्यायालय से जुड़े वाद, आदेश और सुनवाई की जानकारी आधिकारिक न्यायालय/राजस्व विभाग की सेवाओं से सत्यापित करें। इस डेमो में केस डेटा उपलब्ध नहीं है।</p>`
+          html: `<p>राजस्व न्यायालय से जुड़े वाद, आदेश और सुनवाई की जानकारी आधिकारिक न्यायालय/राजस्व विभाग की सेवाओं से सत्यापित करें। इस निर्माणाधीन संस्करण में केस डेटा शीघ्र जोड़ा जाएगा।</p>`
         },
         certificates: {
           title: "आवेदन और प्रमाणपत्र",
-          html: `<p>भूमि संबंधी प्रमाणपत्र या आवेदन के लिए संबंधित सरकारी सेवा में आवश्यक दस्तावेज, पात्रता और शुल्क की जानकारी जाँचें। यह डेमो कोई प्रमाणपत्र जारी नहीं करता।</p>`
+          html: `<p>भूमि संबंधी प्रमाणपत्र या आवेदन के लिए संबंधित सरकारी सेवा में आवश्यक दस्तावेज, पात्रता और शुल्क की जानकारी जाँचें। यह निर्माणाधीन पोर्टल अभी प्रमाणपत्र जारी नहीं करता।</p>`
         },
         notices: {
           title: "महत्वपूर्ण सूचनाएँ",
@@ -1938,17 +2536,17 @@ const I18N = {
   },
 
   en: {
-    pageTitle: "Rajasthan District Map | Apna Khata Demo Portal",
+    pageTitle: "Rajasthan District Map | Land Records Portal",
     langPill: "English",
     header: {
       menuOpen: "Open menu",
       menuClose: "Close menu",
-      emblemAlt: "Government of Rajasthan - Ashoka Pillar State Emblem",
+      emblemAlt: "Land Records Portal Emblem",
       govtLabel: "Govt. of Rajasthan",
-      govtRight: "Government of Rajasthan",
-      title: "Apna Khata Rajasthan",
-      subtitle: "Board of Revenue Rajasthan · Land Records Information Portal",
-      dept: "Revenue Department"
+      govtRight: "Under Development",
+      title: "Land Records Portal",
+      subtitle: "Rajasthan District Map · Under Development",
+      dept: "Version 1.0"
     },
     drawer: {
       ariaLabel: "Main menu",
@@ -1959,7 +2557,7 @@ const I18N = {
       groupSettings: "Settings & Preferences",
       groupInfo: "Information & Help",
       groupOfficial: "Official Websites",
-      foot: "This is an independent frontend demo. Visit the official portals for authentic government records."
+      foot: "Independent web portal under development. Additional features will be added in future updates."
     },
     nav: {
       home: "Home",
@@ -1991,7 +2589,7 @@ const I18N = {
       selectVillage: "Select Village",
       selectDistrictFirst: "Select district first",
       selectTehsilFirst: "Select tehsil first",
-      demoTag: "(Demo)",
+      demoTag: "(Preview)",
       back: "Back"
     },
     home: {
@@ -2008,16 +2606,16 @@ const I18N = {
       previewTitle: "Open Official Map Securely in a New Tab",
       previewDesc: "Government websites block embedded PDF maps inside local mobile HTML files. Use the buttons below to open the official GIS map or district PDF directly.",
       qJamabandiSub: "Search khasra & owner",
-      qMapSub: "Demo plot map view",
-      qMutationSub: "Create demo request",
+      qMapSub: "Plot map preview",
+      qMutationSub: "Create preview request",
       qStatusSub: "Track status instantly",
       sourceNote: "Source: State Election Department, Rajasthan · Map credits State Remote Sensing Application Centre, Department of Science & Technology, Rajasthan.",
       gisBtn: "Official Interactive GIS Map",
       pdfBtn: "District Map PDF",
       districtSummary: "View list of all 41 districts",
-      districtFootnote: "District names are cross-checked with the published district details of the Local Self Government Department, Government of Rajasthan.",
+      districtFootnote: "District, tehsil, and gram panchayat lists are compiled from publicly available administrative references.",
       hintHtml: "<b>All other features</b> are available in the three-line menu at the top left.",
-      disclaimer: "This is a frontend demo. Use the official links above to view live government maps and records."
+      disclaimer: "This portal is under development. Use the external links above for live online maps and records."
     },
     jamabandi: {
       heading: "View Jamabandi Copy",
@@ -2032,13 +2630,13 @@ const I18N = {
       phKhasra: "Khasra number",
       phKhata: "Khata number",
       year: "Jamabandi Year",
-      yearCurrent: "Latest available record (Demo)",
-      year2324: "2023-2024 (Demo)",
-      year2223: "2022-2023 (Demo)",
+      yearCurrent: "Latest available record (Sample)",
+      year2324: "2023-2024 (Sample)",
+      year2223: "2022-2023 (Sample)",
       searchBtn: "Search Record",
       resetBtn: "Reset",
       resultHead: "Jamabandi Details — Sample Record",
-      resultStatus: "Status: Demo",
+      resultStatus: "Status: Preview",
       lblOwner: "Account Holder",
       lblKhasraNo: "Khasra Number",
       lblKhataNo: "Khata Number",
@@ -2048,7 +2646,7 @@ const I18N = {
       thArea: "Area (Hectares)",
       thLandType: "Land Type",
       thOwner: "Account Holder",
-      agriLandDemo: "Agricultural Land (Demo)",
+      agriLandDemo: "Agricultural Land (Sample)",
       statuslineHtml: "This is a fictional record created only for UI testing. Do not use it as legal or revenue proof. Visit the <a href=\"https://apnakhata.rajasthan.gov.in/\" target=\"_blank\" rel=\"noopener\">official Rajasthan Apna Khata portal</a> for real records.",
       printBtn: "Print / Save PDF",
       valMissing: "Please select district, tehsil, village, and enter search details.",
@@ -2060,20 +2658,20 @@ const I18N = {
     },
     map: {
       heading: "Bhu-Naksha (Land Map)",
-      sub: "Select a location and enter a Khasra number to view the demo map panel.",
+      sub: "Select a location and enter a Khasra number to open the map preview panel.",
       khasraPlaceholder: "Example: 125/2",
-      showBtn: "View Demo Map",
+      showBtn: "View Map",
       officialBtn: "Open Official Bhu-Naksha",
-      resultHead: "Land Map — Demo View",
+      resultHead: "Land Map — Preview View",
       captionKhasra: "Khasra",
       previewUnavailable: "Map Preview Unavailable",
       previewNote: "An authorized Bhu-Naksha service or API is required for real cadastral maps.",
       valMissing: "Please fill in all location details and the Khasra number.",
-      mapLoaded: "Demo map panel opened."
+      mapLoaded: "Map preview panel opened."
     },
     mutation: {
       heading: "Mutation (Namantaran)",
-      sub: "General mutation information and demo application form.",
+      sub: "General mutation information and preview application form.",
       applicant: "Applicant Name",
       applicantPlaceholder: "Full name",
       mobile: "Mobile Number",
@@ -2086,23 +2684,23 @@ const I18N = {
       optOther: "Other",
       note: "Brief Description",
       notePlaceholder: "Application details",
-      submitBtn: "Create Demo Application",
+      submitBtn: "Create Application",
       statuslineHtml: "This form does not submit applications to any government server. Use the <a href=\"https://apnakhata.rajasthan.gov.in/\" target=\"_blank\" rel=\"noopener\">official Apna Khata portal</a> for real applications.",
       valMissing: "Please complete all required fields: name, 10-digit mobile number, type, district, and Khasra number.",
       valMobile: "Please enter a valid 10-digit mobile number.",
-      createdTitle: "Demo Application Ready",
-      createdModalMsg: "Your demo application number has been generated and saved locally in this browser.",
+      createdTitle: "Preview Application Ready",
+      createdModalMsg: "Your preview application number has been generated and saved locally in this browser.",
       appNoPrefix: "Application No.",
       applicantPrefix: "Applicant",
       typePrefix: "Type",
-      savedDemoNote: "This application is saved only in this browser for demo purposes; it has not been submitted to any government department.",
+      savedDemoNote: "This application is currently stored locally in your browser; live backend integration is under development.",
       copyBtn: "Copy Application Number",
-      statusReceived: "Demo application received",
-      toastCreated: "Demo application number created."
+      statusReceived: "Preview application received",
+      toastCreated: "Application number created."
     },
     status: {
       heading: "Check Application Status",
-      sub: "Enter a demo application number. Status for demo applications created in this browser will be shown.",
+      sub: "Enter an application number to check preview records saved locally in this browser.",
       appNoLabel: "Application Number",
       appNoPlaceholder: "Example: DEMO-123456",
       checkBtn: "Check Status",
@@ -2110,10 +2708,10 @@ const I18N = {
       resultTitle: "Application Details",
       lblStatus: "Status",
       lblDate: "Date",
-      demoStatusNote: "Demo status: This is not the real status of a government application.",
+      demoStatusNote: "Preview status: Stored locally in this browser.",
       notFoundTitle: "Record Not Found.",
-      notFoundMsg: "This number does not match any demo application created in this browser.",
-      savedHeading: "Saved Demo Applications in This Browser"
+      notFoundMsg: "This number does not match any application saved in this browser.",
+      savedHeading: "Saved Applications in This Browser"
     },
     services: {
       heading: "Other Revenue Services",
@@ -2143,20 +2741,20 @@ const I18N = {
       enDesc: "Complete English interface",
       savedNote: "Your selected language is saved in this browser and restored automatically next time.",
       langChangedToast: "Language switched to English.",
-      dataTitle: "Demo Data Management",
-      dataSub: "Clear demo mutation applications stored in this browser.",
-      clearDataBtn: "Clear Saved Demo Applications",
-      clearConfirmTitle: "Clear All Demo Applications?",
-      clearConfirmMsg: "Do you want to permanently remove all demo mutation applications saved in this browser?",
+      dataTitle: "Data Management",
+      dataSub: "Clear local mutation applications stored in this browser.",
+      clearDataBtn: "Clear Saved Applications",
+      clearConfirmTitle: "Clear All Local Applications?",
+      clearConfirmMsg: "Do you want to permanently remove all local mutation applications saved in this browser?",
       clearConfirmBtn: "Yes, Clear",
-      clearEmptyMsg: "There are no saved demo applications in this browser.",
-      clearSuccessMsg: "All saved demo applications have been cleared."
+      clearEmptyMsg: "There are no saved applications in this browser.",
+      clearSuccessMsg: "All saved applications have been cleared."
     },
     footer: {
-      title: "Apna Khata Rajasthan — Frontend Demo",
+      title: "Land Records Portal",
       subtitle: "Independent UI sample for land record services",
-      disclaimer: "This is not an official website of the Government of Rajasthan.",
-      copy: "© Demo interface"
+      disclaimer: "Independent portal under development · Additional features coming soon.",
+      copy: "© Land Records Portal"
     },
     info: {
       badge: "Portal Help",
@@ -2164,27 +2762,27 @@ const I18N = {
       items: {
         about: {
           title: "About Portal",
-          html: `<p>This is an independent frontend demo modeled after Rajasthan's land records portal to showcase usability and screen layout.</p><p>It is not a government website and is not connected to any live government database. Jamabandi records, application numbers, and statuses shown here are for demonstration only.</p><div class="info-note">For verified records and services, visit the official <a href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener">Apna Khata portal</a>.</div>`
+          html: `<p>This is an independent web portal currently under development with Rajasthan district, tehsil, and village navigation.</p><p>Live backend integration is planned for future updates; current records and applications are sample previews stored locally in your browser.</p><div class="info-note">For external online records, you can visit <a href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener">Apna Khata</a>.</div>`
         },
         guide: {
           title: "How to Use the Portal",
-          html: `<ol><li>Open the three-line hamburger menu.</li><li>For Jamabandi copy, select District, Tehsil, and Village.</li><li>Enter the Account Holder Name, Khasra Number, or Khata Number.</li><li>Review the demo result; use Print to save as PDF from your browser.</li><li>Use the official links for authentic maps and government records.</li></ol><div class="info-note">Demo forms do not submit real government applications.</div>`
+          html: `<ol><li>Open the three-line hamburger menu.</li><li>For Jamabandi copy, select District, Tehsil, and Village.</li><li>Enter the Account Holder Name, Khasra Number, or Khata Number.</li><li>Review the preview result; use Print to save as PDF from your browser.</li><li>Use the external links for live maps and online records.</li></ol><div class="info-note">Forms currently save locally in your browser while backend features are under development.</div>`
         },
         faq: {
           title: "Frequently Asked Questions",
-          html: `<h3>Does this show real Jamabandi records?</h3><p>No. This version displays only sample records.</p><h3>Are applications submitted to the government?</h3><p>No. Application numbers are stored only in your browser's demo storage.</p><h3>Where can I view real Bhu-Naksha maps?</h3><p>Visit the <a href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener">Rajasthan Bhu-Naksha portal</a>.</p><h3>Can this be connected to an API?</h3><p>Yes, with authorized departmental API access, technical documentation, and a suitable backend.</p>`
+          html: `<h3>Does this show real Jamabandi records?</h3><p>No. This version displays only sample records.</p><h3>Are applications submitted to the government?</h3><p>No. Application numbers are currently stored locally in your browser while backend services are under development.</p><h3>Where can I view real Bhu-Naksha maps?</h3><p>Visit the <a href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener">Rajasthan Bhu-Naksha portal</a>.</p><h3>Can this be connected to an API?</h3><p>Yes, with authorized departmental API access, technical documentation, and a suitable backend.</p>`
         },
         contact: {
           title: "Contact & Support",
-          html: `<p>For official records, applications, or technical support, contact the respective government department.</p><ul><li><a href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener">Apna Khata – Rajasthan</a></li><li><a href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener">Bhu-Naksha – Rajasthan</a></li></ul><p>No official helpdesk operates inside this demo.</p>`
+          html: `<p>For official records, applications, or technical support, contact the respective government department.</p><ul><li><a href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener">Apna Khata – Rajasthan</a></li><li><a href="https://bhunaksha.rajasthan.gov.in/" target="_blank" rel="noopener">Bhu-Naksha – Rajasthan</a></li></ul><p>This portal is under development; helpdesk features will be added in future updates.</p>`
         },
         print: {
           title: "Printing & Saving as PDF",
-          html: `<ol><li>Generate a sample record in the Jamabandi Copy section.</li><li>Click the Print / Save PDF button.</li><li>Choose “Save as PDF” in your browser's print dialog.</li></ol><p>Printed results contain demo data only.</p>`
+          html: `<ol><li>Generate a sample record in the Jamabandi Copy section.</li><li>Click the Print / Save PDF button.</li><li>Choose “Save as PDF” in your browser's print dialog.</li></ol><p>Printed results currently display sample preview data.</p>`
         },
         girdawari: {
           title: "Girdawari Details",
-          html: `<p>Girdawari contains revenue details related to fields, crops, and inspections. Live Girdawari data is not available in this demo.</p><div class="info-note">Check authorized revenue records or departmental services for real details.</div>`
+          html: `<p>Girdawari contains revenue details related to fields, crops, and inspections. Live Girdawari data is planned for a future update.</p><div class="info-note">Check authorized revenue records or departmental services for real details.</div>`
         },
         boundary: {
           title: "Boundary Demarcation",
@@ -2192,11 +2790,11 @@ const I18N = {
         },
         court: {
           title: "Revenue Court",
-          html: `<p>Verify revenue court cases, orders, and hearing dates through official court/revenue services. Case data is not available in this demo.</p>`
+          html: `<p>Verify revenue court cases, orders, and hearing dates through official court/revenue services. Case data is planned for a future update.</p>`
         },
         certificates: {
           title: "Applications & Certificates",
-          html: `<p>Check required documents, eligibility, and fees on the official government service portal for land certificates. This demo does not issue certificates.</p>`
+          html: `<p>Check required documents, eligibility, and fees on the official government service portal for land certificates. This portal does not issue certificates during development.</p>`
         },
         notices: {
           title: "Important Notices",
@@ -3061,6 +3659,7 @@ function applyLanguage(lang, notify = false) {
   renderRajasthanMap();
   if (typeof renderJamabandiLocationBanner === 'function') renderJamabandiLocationBanner();
   if (typeof syncJbModePills === 'function') syncJbModePills();
+  if (typeof updateThemeLabels === 'function') updateThemeLabels();
   if (overlayState.districtOpen && activeDistrictKey) {
     const info = getDistrictFullInfo(activeDistrictKey);
     const saved = getAllDistrictDetails()[activeDistrictKey];
@@ -3326,7 +3925,7 @@ $("checkStatus").addEventListener("click", () => {
   renderStatusResult(no);
 });
 
-$("clearDemoAppsBtn").addEventListener("click", async () => {
+if ($("clearDemoAppsBtn")) $("clearDemoAppsBtn").addEventListener("click", async () => {
   const apps = getApps();
   if (!Object.keys(apps).length) {
     AppModal.info(t("settings.dataTitle"), t("settings.clearEmptyMsg"));
@@ -3846,7 +4445,54 @@ document.querySelectorAll("[data-dm-go]").forEach(btn => {
   });
 });
 
+
+/* ---------------------------------------------------------
+   Theme Preference (Classic Light / Premium Dark Mode Switch)
+--------------------------------------------------------- */
+const THEME_STORAGE_KEY = "ak_portal_theme";
+let currentTheme = "light";
+try {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  if (savedTheme === "dark" || savedTheme === "light") currentTheme = savedTheme;
+} catch (e) {}
+
+function updateThemeLabels() {
+  const isEn = currentLang === "en";
+  const setTxt = (id, val) => { const el = $(id); if (el) el.textContent = val; };
+  setTxt("csLangHint", isEn ? "Switch language for the entire portal and map" : "पूरे पोर्टल और मानचित्र की भाषा बदलें");
+  setTxt("themeSectionTitle", isEn ? "Dark Mode" : "डार्क मोड");
+  setTxt("themeSectionSub", isEn
+    ? (currentTheme === "dark" ? "Premium dark theme is active" : "Switch to a calm, classic dark theme")
+    : (currentTheme === "dark" ? "प्रीमियम डार्क थीम चालू है" : "प्रीमियम और शांत डार्क थीम चालू करें"));
+}
+
+function applyTheme(theme, save = true) {
+  currentTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  const sw = $("themeToggleSwitch");
+  if (sw) sw.setAttribute("aria-checked", currentTheme === "dark" ? "true" : "false");
+  updateThemeLabels();
+  if (save) {
+    try { localStorage.setItem(THEME_STORAGE_KEY, currentTheme); } catch (e) {}
+  }
+}
+
+if ($("themeToggleSwitch")) {
+  $("themeToggleSwitch").addEventListener("click", () => {
+    const next = currentTheme === "dark" ? "light" : "dark";
+    applyTheme(next, true);
+    showToast(
+      next === "dark"
+        ? (currentLang === "en" ? "Dark Mode enabled." : "डार्क मोड चालू हो गया।")
+        : (currentLang === "en" ? "Light Mode enabled." : "लाइट मोड चालू हो गया।"),
+      "success"
+    );
+  });
+}
+
 /* Initialize custom in-app select pickers & saved language on startup */
+applyTheme(currentTheme, false);
+updateThemeLabels();
 AppSelect.init();
 applyLanguage(currentLang, false);
 try {
