@@ -889,27 +889,6 @@ html,body{touch-action:pan-x pan-y pinch-zoom;-webkit-text-size-adjust:100%;text
 .map-card-head{
   flex-wrap:wrap;
 }
-.map-saved-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  padding:4px 10px;
-  border-radius:999px;
-  background:var(--soft);
-  border:1px solid #c6dfd2;
-  color:var(--green2);
-  font-size:11.5px;
-  font-weight:750;
-  white-space:nowrap;
-}
-.map-saved-badge .icon{width:14px;height:14px;color:var(--green)}
-.map-saved-badge[hidden]{display:none}
-.map-card-tools{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
 
 /* District Details Modal */
 .district-modal-backdrop{
@@ -980,7 +959,7 @@ html,body{touch-action:pan-x pan-y pinch-zoom;-webkit-text-size-adjust:100%;text
   .district-modal-actions .btn{flex:1}
 }
 @media print{
-  .district-modal-backdrop,.map-card-tools{display:none!important}
+  .district-modal-backdrop{display:none!important}
 }
 
 
@@ -1786,12 +1765,6 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
      <div>
       <b data-i18n="home.mapCardTitle">राजस्थान प्रशासनिक मानचित्र</b>
       <small data-i18n="home.mapCardSub">किसी भी जिले पर क्लिक करके उसका विवरण भरें · 41 जिले</small>
-     </div>
-     <div class="map-card-tools">
-      <span class="map-saved-badge" id="mapSavedBadge" hidden>
-       <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
-       <span id="mapSavedBadgeText"></span>
-      </span>
      </div>
     </div>
     <div class="rajasthan-map-wrap" id="rajasthanMapWrap">
@@ -4040,19 +4013,6 @@ function renderRajasthanMap() {
   if (!polyG || !labelG) return;
 
   const savedAll = getAllDistrictDetails();
-  const savedCount = Object.keys(savedAll).length;
-
-  const badge = $("mapSavedBadge");
-  const badgeText = $("mapSavedBadgeText");
-  if (badge && badgeText) {
-    if (savedCount > 0) {
-      badge.hidden = false;
-      badgeText.textContent = `${savedCount} ${t("districtModal.savedBadgeSuffix")}`;
-    } else {
-      badge.hidden = true;
-    }
-  }
-
   const SVG_NS = "http://www.w3.org/2000/svg";
   glowG.innerHTML = "";
   polyG.innerHTML = "";
