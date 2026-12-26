@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes">
 <meta name="theme-color" content="#176b52">
 <title>राजस्थान जिला मानचित्र | अपना खाता डेमो पोर्टल</title>
 <style>
@@ -31,7 +31,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;line-height:1.55}
-body.modal-open{overflow:hidden;touch-action:none}
+body.modal-open{overflow:hidden;touch-action:pinch-zoom}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .topline{height:5px;background:linear-gradient(90deg,var(--gold),#f1d18a,var(--green))}
@@ -790,6 +790,11 @@ figcaption,.media-caption{
 .panel-back-btn:focus-visible{outline:3px solid #c8a04b;outline-offset:2px}
 .panel-back-btn .icon{width:17px;height:17px;stroke-width:2.2}
 @media print{.panel-back-bar{display:none!important}}
+
+
+/* Smooth zoom-in / zoom-out support in Desktop & Mobile mode */
+html,body{touch-action:pan-x pan-y pinch-zoom;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.drawer-nav,.info-dialog,.app-modal,.select-sheet-list{touch-action:pan-y pinch-zoom}
 
 </style>
 </head>
