@@ -1661,6 +1661,597 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
     border-color:#3a3a3a!important;
   }
 }
+
+
+/* =========================================================
+   My Land Records (Aadhaar / Farmer ID + OTP Verification)
+   ========================================================= */
+.mr-steps{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 18px;
+  padding:12px 14px;
+  background:#f6faf8;
+  border:1px solid var(--line);
+  border-radius:12px;
+  flex-wrap:wrap;
+}
+.mr-step{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+}
+.mr-step-num{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:800;
+  background:#e3ece7;
+  color:#4c6157;
+  border:1px solid #cbd9d1;
+  flex:none;
+}
+.mr-step.active{color:var(--green2);font-weight:750;}
+.mr-step.active .mr-step-num{
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green);
+}
+.mr-step.done{color:var(--green);}
+.mr-step.done .mr-step-num{
+  background:var(--soft);
+  color:var(--green2);
+  border-color:var(--green);
+}
+.mr-step-sep{
+  flex:1;
+  min-width:18px;
+  height:2px;
+  background:#d6e2dc;
+  border-radius:2px;
+}
+.mr-step-sep.done{background:var(--green);}
+.mr-card{
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:20px;
+  background:#fbfdfc;
+  box-shadow:var(--shadow-sm);
+}
+.mr-card[hidden]{display:none!important;}
+.mr-card-title{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:0 0 14px;
+}
+.mr-card-ico{
+  width:40px;
+  height:40px;
+  border-radius:11px;
+  background:var(--soft);
+  border:1px solid #cce0d5;
+  color:var(--green2);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.mr-card-ico .icon{width:20px;height:20px;}
+.mr-card-title h3{margin:0;font-size:17px;color:var(--green2);line-height:1.25;}
+.mr-card-title small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;}
+.mr-mode-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:0 0 16px;
+}
+.mr-mode-pill{
+  appearance:none;
+  border:1.5px solid #c9dcd3;
+  background:#fff;
+  color:#1f3b31;
+  border-radius:10px;
+  padding:10px 16px;
+  font-size:13.5px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease,transform .12s ease;
+}
+.mr-mode-pill .icon{width:17px;height:17px;}
+.mr-mode-pill:hover{border-color:#0f513d;background:#f3faf6;}
+.mr-mode-pill.active{
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+}
+.mr-input-row{
+  max-width:460px;
+}
+.mr-input-hint{
+  display:block;
+  margin-top:6px;
+  font-size:12px;
+  color:var(--muted);
+}
+.mr-demo-banner{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:11px 14px;
+  border-radius:10px;
+  background:var(--warn-bg);
+  border:1px solid var(--warn-line);
+  color:#76551b;
+  font-size:12.5px;
+  line-height:1.45;
+  margin-top:16px;
+}
+.mr-demo-banner .icon{width:18px;height:18px;color:var(--warn);margin-top:1px;flex:none;}
+.mr-otp-preview{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:12px 14px;
+  margin:14px 0 18px;
+  border-radius:10px;
+  background:var(--info-bg);
+  border:1px solid var(--info-line);
+  color:var(--info);
+  font-size:13px;
+}
+.mr-otp-code-badge{
+  display:inline-block;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:.18em;
+  padding:3px 10px;
+  border-radius:7px;
+  background:#fff;
+  color:#0f513d;
+  border:1px solid #b8d8e0;
+  margin-left:6px;
+}
+.mr-otp-boxes{
+  display:flex;
+  gap:10px;
+  margin:10px 0 8px;
+  flex-wrap:nowrap;
+}
+.mr-otp-digit{
+  width:48px;
+  height:52px;
+  text-align:center;
+  font-size:21px;
+  font-weight:800;
+  border:1.8px solid #c5d6cd;
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink);
+  outline:none;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+.mr-otp-digit:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px #176b5222;
+}
+.mr-otp-meta{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:10px;
+  font-size:13px;
+  color:var(--muted);
+}
+.mr-link-btn{
+  border:0;
+  background:transparent;
+  color:var(--green2);
+  font-weight:750;
+  font-size:13px;
+  padding:2px 4px;
+  text-decoration:underline;
+  cursor:pointer;
+}
+.mr-link-btn:disabled{
+  color:#8a9b93;
+  cursor:not-allowed;
+  text-decoration:none;
+}
+.mr-verified-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+  padding:15px 18px;
+  background:var(--soft);
+  border:1px solid #c8dfd3;
+  border-radius:12px;
+  margin-bottom:16px;
+}
+.mr-verified-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.mr-verified-badge{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--green);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.mr-verified-badge .icon{width:23px;height:23px;}
+.mr-verified-name{
+  font-size:18px;
+  font-weight:800;
+  color:var(--green2);
+  line-height:1.2;
+}
+.mr-verified-sub{
+  font-size:12.5px;
+  color:#3c584c;
+  margin-top:2px;
+}
+.mr-verified-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11.5px;
+  font-weight:800;
+  color:#0f513d;
+  background:#fff;
+  border:1px solid #b9d7c7;
+  padding:2px 9px;
+  border-radius:999px;
+  margin-left:8px;
+  vertical-align:middle;
+}
+.mr-kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:16px;
+}
+.mr-filter-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:10px 0 8px;
+}
+.mr-filter-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.mr-filter-pill{
+  border:1px solid #c9dcd3;
+  background:#fff;
+  color:#28463a;
+  border-radius:999px;
+  padding:5px 13px;
+  font-size:12.5px;
+  font-weight:650;
+  cursor:pointer;
+}
+.mr-filter-pill.active{
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+}
+.mr-row-actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.mr-mini-btn{
+  border:1px solid #c8dcd1;
+  background:var(--soft);
+  color:var(--green2);
+  border-radius:6px;
+  padding:4px 9px;
+  font-size:11.5px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.mr-mini-btn:hover{background:#d7e9df;}
+@media screen{
+  html[data-theme="dark"] .mr-steps,
+  html[data-theme="dark"] .mr-card,
+  html[data-theme="dark"] .mr-verified-bar{
+    background:#141414!important;
+    border-color:#2e2e2e!important;
+    color:#f5f5f5!important;
+  }
+  html[data-theme="dark"] .mr-step-num{
+    background:#1f1f1f!important;
+    border-color:#3a3a3a!important;
+    color:#a3a3a3!important;
+  }
+  html[data-theme="dark"] .mr-step.active,
+  html[data-theme="dark"] .mr-step.done,
+  html[data-theme="dark"] .mr-card-title h3,
+  html[data-theme="dark"] .mr-verified-name{
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .mr-step.active .mr-step-num,
+  html[data-theme="dark"] .mr-verified-badge{
+    background:#ffffff!important;
+    border-color:#ffffff!important;
+    color:#000000!important;
+  }
+  html[data-theme="dark"] .mr-step.done .mr-step-num{
+    background:#262626!important;
+    border-color:#ffffff!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .mr-step-sep{background:#2d2d2d!important;}
+  html[data-theme="dark"] .mr-step-sep.done{background:#ffffff!important;}
+  html[data-theme="dark"] .mr-card-ico{
+    background:#1f1f1f!important;
+    border-color:#383838!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .mr-mode-pill,
+  html[data-theme="dark"] .mr-filter-pill,
+  html[data-theme="dark"] .mr-mini-btn{
+    background:#171717!important;
+    border-color:#363636!important;
+    color:#f5f5f5!important;
+  }
+  html[data-theme="dark"] .mr-mode-pill.active,
+  html[data-theme="dark"] .mr-filter-pill.active{
+    background:#ffffff!important;
+    border-color:#ffffff!important;
+    color:#000000!important;
+  }
+  html[data-theme="dark"] .mr-demo-banner,
+  html[data-theme="dark"] .mr-otp-preview{
+    background:#181818!important;
+    border-color:#383838!important;
+    color:#e5e5e5!important;
+  }
+  html[data-theme="dark"] .mr-demo-banner .icon{color:#e5e5e5!important;}
+  html[data-theme="dark"] .mr-otp-code-badge,
+  html[data-theme="dark"] .mr-verified-tag{
+    background:#0a0a0a!important;
+    border-color:#444444!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .mr-otp-digit{
+    background:#0a0a0a!important;
+    border-color:#404040!important;
+    color:#ffffff!important;
+  }
+  html[data-theme="dark"] .mr-otp-digit:focus{
+    border-color:#ffffff!important;
+    box-shadow:0 0 0 3px rgba(255,255,255,.14)!important;
+  }
+  html[data-theme="dark"] .mr-verified-sub{color:#b8b8b8!important;}
+  html[data-theme="dark"] .mr-link-btn{color:#ffffff!important;}
+  html[data-theme="dark"] .mr-link-btn:disabled{color:#6e6e6e!important;}
+}
+@media print{
+  .mr-steps,.mr-filter-bar,.mr-row-actions,.mr-demo-banner,.mr-th-action,.mr-td-action{display:none!important;}
+  .mr-kpi-grid{grid-template-columns:repeat(4,1fr)!important;}
+}
+
+/* 3D Ashoka Lion Capital Emblem (replaces static photo) */
+.emblem-block{
+  width:auto!important;
+  min-width:98px!important;
+  height:auto!important;
+  flex-direction:column!important;
+  gap:2px!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.ashoka-3d-emblem{
+  width:46px;
+  height:66px;
+  position:relative;
+  border-radius:7px;
+  overflow:hidden;
+  cursor:default;
+  background:transparent;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.ashoka-3d-emblem canvas{
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  image-rendering:auto;
+}
+.emblem-caption-3d{
+  font-size:9px;
+  font-weight:700;
+  color:#000000;
+  line-height:1.15;
+  text-align:center;
+  white-space:nowrap;
+  letter-spacing:0.01em;
+}
+.cs-row-btn{
+  width:100%;
+  border:0;
+  background:transparent;
+  text-align:left;
+  color:inherit;
+  cursor:pointer;
+  transition:background .16s ease;
+}
+.cs-row-btn:hover{
+  background:var(--soft);
+}
+.cs-row-right{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex:0 0 auto;
+}
+.cs-status-pill{
+  font-size:12px;
+  font-weight:700;
+  color:var(--green2);
+  background:var(--green-soft);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:4px 11px;
+  white-space:nowrap;
+}
+.cs-row-btn .trail{
+  width:17px;
+  height:17px;
+  color:var(--muted);
+}
+.rot-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  padding:18px 22px;
+}
+.rot-preset-btn{
+  appearance:none;
+  border:1.6px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:12px;
+  padding:14px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition:border-color .16s ease,background .16s ease,transform .12s ease,box-shadow .16s ease;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.rot-preset-btn:hover{
+  border-color:var(--green);
+  background:var(--soft);
+}
+.rot-preset-btn:active{
+  transform:scale(0.97);
+}
+.rot-preset-btn.active{
+  border-color:var(--green);
+  background:var(--green);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(15,81,61,.24);
+}
+.rot-preset-btn b{
+  font-size:14px;
+  font-weight:700;
+  line-height:1.2;
+}
+.rot-preset-btn small{
+  font-size:11px;
+  opacity:.82;
+  line-height:1.2;
+}
+.rot-slider-wrap{
+  padding:4px 22px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.rot-slider-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13px;
+  color:var(--muted);
+}
+.rot-slider-head strong{
+  color:var(--ink);
+  font-size:13.5px;
+}
+.rot-slider{
+  width:100%;
+  accent-color:var(--green);
+  cursor:pointer;
+}
+.rot-quick-pair{
+  display:flex;
+  gap:10px;
+  padding:0 22px 20px;
+}
+.rot-quick-pair .btn{
+  flex:1;
+}
+@media(max-width:600px){
+  .rot-grid{grid-template-columns:repeat(2,1fr);padding:14px 16px}
+  .rot-slider-wrap,.rot-quick-pair{padding-left:16px;padding-right:16px}
+}
+@media(max-width:480px){
+  .emblem-block{min-width:88px!important;height:auto!important}
+  .ashoka-3d-emblem{width:40px;height:58px}
+  .emblem-caption-3d{font-size:8px}
+}
+@media screen{
+  html[data-theme="dark"] .cs-row-btn:hover{
+    background:#1a1a1a;
+  }
+  html[data-theme="dark"] .cs-status-pill{
+    background:#1f1f1f;
+    border-color:#383838;
+    color:#ffffff;
+  }
+  html[data-theme="dark"] .rot-preset-btn{
+    background:#141414;
+    border-color:#303030;
+    color:#f5f5f5;
+  }
+  html[data-theme="dark"] .rot-preset-btn:hover{
+    background:#1f1f1f;
+    border-color:#ffffff;
+  }
+  html[data-theme="dark"] .rot-preset-btn.active{
+    background:#ffffff;
+    border-color:#ffffff;
+    color:#000000;
+    box-shadow:0 4px 14px rgba(255,255,255,.16);
+  }
+  html[data-theme="dark"] .rot-slider{
+    accent-color:#ffffff;
+  }
+}
+@media screen{
+  html[data-theme="dark"] .ashoka-3d-emblem{
+    background:#ffffff!important;
+    border:1px solid #d8dedb!important;
+    border-radius:6px!important;
+    box-shadow:0 2px 8px rgba(0,0,0,.45)!important;
+  }
+  html[data-theme="dark"] .emblem-caption-3d{
+    color:#ffffff!important;
+  }
+}
+@media print{
+  .ashoka-3d-emblem,.emblem-caption-3d{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -1694,6 +2285,8 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+ <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.6 3 8.3 7 9.5 4-1.2 7-4.9 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-id-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></symbol>
  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
 </svg>
 
@@ -1706,7 +2299,8 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
   </button>
 
   <div class="emblem-block">
-   <img class="official-emblem-img" src="data:image/png;base64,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" alt="अशोक स्तंभ, सत्यमेव जयते, राजस्थान सरकार — Government of Rajasthan" width="96" height="181" decoding="async">
+   <div id="ashoka3dWrap" class="ashoka-3d-emblem" role="img" aria-label="अशोक स्तंभ 3D मॉडल"></div>
+   <span class="emblem-caption-3d" id="emblemCaption3d" data-i18n="header.emblemCaption">राजस्थान सरकार</span>
   </div>
 
   <div class="brand">
@@ -1735,6 +2329,7 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
   <div class="drawer-label" data-i18n="drawer.groupServices">मुख्य सेवाएँ</div>
   <button class="drawer-link active" data-page="home" type="button"><svg class="icon"><use href="#i-home"></use></svg><span data-i18n="nav.home">होम</span><svg class="icon trail"><use href="#i-chevron"></use></svg></button>
   <button class="drawer-link" data-page="jamabandi" type="button"><svg class="icon"><use href="#i-file"></use></svg><span data-i18n="nav.jamabandi">जमाबंदी नकल</span><svg class="icon trail"><use href="#i-chevron"></use></svg></button>
+  <button class="drawer-link" data-page="myRecords" type="button"><svg class="icon"><use href="#i-shield-check"></use></svg><span data-i18n="nav.myRecords">मेरे भूमि अभिलेख</span><svg class="icon trail"><use href="#i-chevron"></use></svg></button>
   <button class="drawer-link" data-page="map" type="button"><svg class="icon"><use href="#i-map"></use></svg><span data-i18n="nav.map">भू-नक्शा</span><svg class="icon trail"><use href="#i-chevron"></use></svg></button>
   <button class="drawer-link" data-page="mutation" type="button"><svg class="icon"><use href="#i-edit"></use></svg><span data-i18n="nav.mutation">नामांतरण</span><svg class="icon trail"><use href="#i-chevron"></use></svg></button>
   <button class="drawer-link" data-page="status" type="button"><svg class="icon"><use href="#i-search"></use></svg><span data-i18n="nav.status">आवेदन स्थिति</span><svg class="icon trail"><use href="#i-chevron"></use></svg></button>
@@ -1845,6 +2440,177 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
       <button class="btn primary" id="printLandBtn" type="button"><svg class="icon"><use href="#i-printer"></use></svg><span data-i18n="jamabandi.printBtn">प्रिंट / PDF सेव करें</span></button>
      </div>
     </div>
+   </div>
+  </section>
+
+  <!-- My Land Records Panel (Aadhaar / Farmer ID + OTP) -->
+  <section class="panel" id="myRecords">
+   <div class="panel-back-bar">
+    <button class="panel-back-btn" type="button" data-nav-back="true">
+     <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+     <span data-i18n="common.back">वापस</span>
+    </button>
+   </div>
+   <h2 data-i18n="myRecords.heading">मेरे भूमि अभिलेख (आधार / फार्मर आईडी)</h2>
+   <p class="sub" data-i18n="myRecords.sub">पहले आधार कार्ड या फार्मर आईडी से OTP सत्यापन करें, फिर अपने नाम दर्ज सभी भूमि अभिलेख देखें।</p>
+
+   <div class="mr-steps" id="mrSteps" aria-label="Verification steps">
+    <div class="mr-step active" data-mr-step-ind="1">
+     <span class="mr-step-num">1</span>
+     <span data-i18n="myRecords.step1">पहचान दर्ज करें</span>
+    </div>
+    <div class="mr-step-sep" data-mr-sep="1"></div>
+    <div class="mr-step" data-mr-step-ind="2">
+     <span class="mr-step-num">2</span>
+     <span data-i18n="myRecords.step2">OTP सत्यापन</span>
+    </div>
+    <div class="mr-step-sep" data-mr-sep="2"></div>
+    <div class="mr-step" data-mr-step-ind="3">
+     <span class="mr-step-num">3</span>
+     <span data-i18n="myRecords.step3">भूमि अभिलेख</span>
+    </div>
+   </div>
+
+   <!-- Step 1: Enter Aadhaar or Farmer ID -->
+   <div class="mr-card" id="mrStep1Card">
+    <div class="mr-card-title">
+     <div class="mr-card-ico" aria-hidden="true"><svg class="icon"><use href="#i-id-card"></use></svg></div>
+     <div>
+      <h3 data-i18n="myRecords.s1Title">पहचान सत्यापन चुनें</h3>
+      <small data-i18n="myRecords.s1Sub">आधार कार्ड (12 अंक) या फार्मर आईडी चुनकर OTP मँगाएँ।</small>
+     </div>
+    </div>
+
+    <div class="mr-mode-pills" role="group" aria-label="ID Type">
+     <button type="button" class="mr-mode-pill active" data-mr-idtype="aadhaar">
+      <svg class="icon" aria-hidden="true"><use href="#i-id-card"></use></svg>
+      <span data-i18n="myRecords.typeAadhaar">आधार कार्ड (Aadhaar)</span>
+     </button>
+     <button type="button" class="mr-mode-pill" data-mr-idtype="farmer">
+      <svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg>
+      <span data-i18n="myRecords.typeFarmer">फार्मर आईडी (Farmer ID)</span>
+     </button>
+    </div>
+
+    <div class="mr-input-row">
+     <div class="field">
+      <label for="mrIdInput" id="mrIdLabel" data-i18n="myRecords.aadhaarLabel">आधार कार्ड नंबर (12 अंक)</label>
+      <input id="mrIdInput" type="text" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="XXXX XXXX XXXX">
+      <span class="mr-input-hint" id="mrIdHint" data-i18n="myRecords.aadhaarHint">उदाहरण: 2345 6789 0123 (परीक्षण हेतु कोई भी 12 अंक दर्ज करें)</span>
+     </div>
+    </div>
+
+    <div class="actions">
+     <button class="btn primary" id="mrSendOtpBtn" type="button">
+      <svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg>
+      <span data-i18n="myRecords.sendOtpBtn">OTP भेजें</span>
+     </button>
+     <button class="btn secondary" id="mrFillSampleIdBtn" type="button">
+      <span data-i18n="myRecords.fillSampleBtn">उदाहरण भरें</span>
+     </button>
+    </div>
+
+    <div class="mr-demo-banner">
+     <svg class="icon" aria-hidden="true"><use href="#i-warning"></use></svg>
+     <div data-i18n="myRecords.demoNotice">प्रीव्यू सत्यापन: यह पोर्टल अभी निर्माणाधीन है और लाइव UIDAI या AgriStack OTP सर्वर से जुड़ा नहीं है। अगले चरण में स्क्रीन पर प्रीव्यू OTP दिखाया जाएगा और नमूना भूमि अभिलेख प्रदर्शित होंगे।</div>
+    </div>
+   </div>
+
+   <!-- Step 2: OTP Verification -->
+   <div class="mr-card" id="mrStep2Card" hidden>
+    <div class="mr-card-title">
+     <div class="mr-card-ico" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"></use></svg></div>
+     <div>
+      <h3 data-i18n="myRecords.s2Title">OTP सत्यापन</h3>
+      <small id="mrOtpSentTo"></small>
+     </div>
+    </div>
+
+    <div class="mr-otp-preview">
+     <div>
+      <span data-i18n="myRecords.previewOtpLabel">प्रीव्यू OTP कोड:</span>
+      <span class="mr-otp-code-badge" id="mrPreviewOtpCode">------</span>
+     </div>
+     <button type="button" class="btn secondary" id="mrAutoFillOtpBtn">
+      <span data-i18n="myRecords.autoFillOtpBtn">ऑटो-फिल करें</span>
+     </button>
+    </div>
+
+    <div class="field">
+     <label id="mrOtpLabel" data-i18n="myRecords.enterOtpLabel">6 अंकों का OTP दर्ज करें</label>
+     <div class="mr-otp-boxes" id="mrOtpBoxes" role="group" aria-labelledby="mrOtpLabel">
+      <input class="mr-otp-digit" type="text" inputmode="numeric" maxlength="1" data-otp-idx="0" aria-label="OTP digit 1">
+      <input class="mr-otp-digit" type="text" inputmode="numeric" maxlength="1" data-otp-idx="1" aria-label="OTP digit 2">
+      <input class="mr-otp-digit" type="text" inputmode="numeric" maxlength="1" data-otp-idx="2" aria-label="OTP digit 3">
+      <input class="mr-otp-digit" type="text" inputmode="numeric" maxlength="1" data-otp-idx="3" aria-label="OTP digit 4">
+      <input class="mr-otp-digit" type="text" inputmode="numeric" maxlength="1" data-otp-idx="4" aria-label="OTP digit 5">
+      <input class="mr-otp-digit" type="text" inputmode="numeric" maxlength="1" data-otp-idx="5" aria-label="OTP digit 6">
+     </div>
+    </div>
+
+    <div class="mr-otp-meta">
+     <button type="button" class="mr-link-btn" id="mrResendOtpBtn" disabled></button>
+     <button type="button" class="mr-link-btn" id="mrChangeIdBtn" data-i18n="myRecords.changeIdBtn">ID बदलें</button>
+    </div>
+
+    <div class="actions">
+     <button class="btn primary" id="mrVerifyOtpBtn" type="button">
+      <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+      <span data-i18n="myRecords.verifyOtpBtn">OTP सत्यापित करें और रिकॉर्ड देखें</span>
+     </button>
+    </div>
+   </div>
+
+   <!-- Step 3: Verified Land Records Display -->
+   <div class="mr-card" id="mrStep3Card" hidden>
+    <div class="mr-verified-bar">
+     <div class="mr-verified-left">
+      <div class="mr-verified-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></div>
+      <div>
+       <div class="mr-verified-name">
+        <span id="mrOwnerName">-</span>
+        <span class="mr-verified-tag" data-i18n="myRecords.verifiedTag">OTP सत्यापित</span>
+       </div>
+       <div class="mr-verified-sub" id="mrOwnerMeta"></div>
+      </div>
+     </div>
+     <div class="actions no-print" style="margin-top:0">
+      <button type="button" class="btn secondary" id="mrPrintRecordsBtn">
+       <svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg>
+       <span data-i18n="jamabandi.printBtn">प्रिंट / PDF सेव करें</span>
+      </button>
+      <button type="button" class="btn primary" id="mrVerifyAnotherBtn">
+       <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+       <span data-i18n="myRecords.verifyAnotherBtn">दूसरा ID सत्यापित करें</span>
+      </button>
+     </div>
+    </div>
+
+    <div class="mr-kpi-grid" id="mrKpiGrid"></div>
+
+    <div class="mr-filter-bar no-print">
+     <strong style="color:var(--green2);font-size:14.5px" data-i18n="myRecords.recordsTableTitle">आपके नाम दर्ज सभी भूमि अभिलेख</strong>
+     <div class="mr-filter-pills" id="mrDistrictFilter"></div>
+    </div>
+
+    <div class="tablewrap">
+     <table>
+      <thead>
+       <tr>
+        <th data-i18n="myRecords.thLocation">जिला / तहसील / गाँव</th>
+        <th data-i18n="myRecords.thKhata">खाता सं.</th>
+        <th data-i18n="myRecords.thKhasra">खसरा सं.</th>
+        <th data-i18n="myRecords.thArea">क्षेत्रफल (हेक्टेयर)</th>
+        <th data-i18n="myRecords.thLandType">भूमि किस्म</th>
+        <th data-i18n="myRecords.thShare">हिस्सा</th>
+        <th class="mr-th-action" data-i18n="myRecords.thAction">देखें</th>
+       </tr>
+      </thead>
+      <tbody id="mrRecordsBody"></tbody>
+     </table>
+    </div>
+
+    <div class="statusline" data-i18n-html="myRecords.recordsDisclaimerHtml">ये UI परीक्षण के लिए प्रदर्शित नमूना भूमि अभिलेख हैं। वास्तविक एवं कानूनी रूप से मान्य रिकॉर्ड देखने के लिए <a href="https://apnakhata.rajasthan.gov.in/" target="_blank" rel="noopener">राजस्थान के आधिकारिक अपना खाता पोर्टल</a> पर जाएँ।</div>
    </div>
   </section>
 
@@ -2007,6 +2773,84 @@ button,a,[role="button"],[role="option"],.app-select-option,.app-select-trigger,
        </span>
       </span>
      </button>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <!-- Row 3: Ashoka Pillar Rotation Settings (opens next page) -->
+    <button class="cs-row cs-row-btn" id="openRotationSettingsBtn" type="button">
+     <div class="cs-left">
+      <div class="cs-ico" aria-hidden="true"><svg class="icon"><use href="#i-refresh"></use></svg></div>
+      <div class="cs-text">
+       <b id="rotRowTitle">अशोक स्तंभ रोटेशन</b>
+       <small id="rotRowSub">मॉडल के घूमने की गति एक क्लिक में बदलें</small>
+      </div>
+     </div>
+     <div class="cs-row-right">
+      <span class="cs-status-pill" id="rotRowBadge">सामान्य</span>
+      <svg class="icon trail" aria-hidden="true"><use href="#i-chevron"></use></svg>
+     </div>
+    </button>
+   </div>
+  </section>
+
+  <!-- Ashoka Pillar Rotation Sub-Page -->
+  <section class="panel" id="rotationSettings">
+   <div class="panel-back-bar">
+    <button class="panel-back-btn" id="backFromRotationBtn" type="button">
+     <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+     <span id="rotBackText">सेटिंग्स पर वापस</span>
+    </button>
+   </div>
+   <h2 id="rotPageHeading">अशोक स्तंभ रोटेशन</h2>
+   <p class="sub" id="rotPageSub">हेडर में दिखने वाले 3D अशोक स्तंभ की घूमने की गति को एक क्लिक में न्यूनतम, सामान्य या अधिकतम करें।</p>
+
+   <div class="compact-settings-card">
+    <div class="cs-row">
+     <div class="cs-left">
+      <div class="cs-ico" aria-hidden="true"><svg class="icon"><use href="#i-refresh"></use></svg></div>
+      <div class="cs-text">
+       <b id="rotCardTitle">एक-क्लिक गति चयन</b>
+       <small id="rotCardCurrent">वर्तमान स्थिति: सामान्य</small>
+      </div>
+     </div>
+     <span class="cs-status-pill" id="rotSpeedReadout">0.004x</span>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <div class="rot-grid" role="group" aria-label="Ashoka Pillar Rotation Presets">
+     <button class="rot-preset-btn" type="button" data-rot-preset="off">
+      <b id="rotLblOff">बंद</b>
+      <small>0x</small>
+     </button>
+     <button class="rot-preset-btn" type="button" data-rot-preset="min">
+      <b id="rotLblMin">न्यूनतम</b>
+      <small>0.0015x</small>
+     </button>
+     <button class="rot-preset-btn active" type="button" data-rot-preset="normal">
+      <b id="rotLblNormal">सामान्य</b>
+      <small>0.004x</small>
+     </button>
+     <button class="rot-preset-btn" type="button" data-rot-preset="max">
+      <b id="rotLblMax">अधिकतम</b>
+      <small>0.022x</small>
+     </button>
+    </div>
+
+    <div class="rot-quick-pair">
+     <button class="btn secondary" id="rotOneClickMin" type="button"><span id="rotQuickMinTxt">एक क्लिक: न्यूनतम</span></button>
+     <button class="btn primary" id="rotOneClickMax" type="button"><span id="rotQuickMaxTxt">एक क्लिक: अधिकतम</span></button>
+    </div>
+
+    <div class="cs-divider"></div>
+
+    <div class="rot-slider-wrap">
+     <div class="rot-slider-head">
+      <span id="rotSliderLabel">बारीक नियंत्रण (स्पीड स्लाइडर)</span>
+      <strong id="rotSliderVal">0.004</strong>
+     </div>
+     <input class="rot-slider" id="rotSpeedSlider" type="range" min="0" max="0.03" step="0.0005" value="0.004" aria-label="Rotation speed slider">
     </div>
    </div>
   </section>
@@ -2198,6 +3042,7 @@ const I18N = {
       menuOpen: "मेन्यू खोलें",
       menuClose: "मेन्यू बंद करें",
       emblemAlt: "भूमि अभिलेख पोर्टल प्रतीक चिह्न",
+      emblemCaption: "राजस्थान सरकार",
       govtLabel: "विकास अधीन",
       govtRight: "विकास अधीन",
       title: "भूमि अभिलेख पोर्टल",
@@ -2218,6 +3063,7 @@ const I18N = {
     nav: {
       home: "होम",
       jamabandi: "जमाबंदी नकल",
+      myRecords: "मेरे भूमि अभिलेख",
       map: "भू-नक्शा",
       mutation: "नामांतरण",
       status: "आवेदन स्थिति",
@@ -2272,6 +3118,66 @@ const I18N = {
       districtFootnote: "जिला, तहसील एवं ग्राम पंचायत नाम सार्वजनिक प्रशासनिक सूचियों के संदर्भ से जोड़े गए हैं।",
       hintHtml: "<b>अन्य सभी सुविधाएँ</b> ऊपर बाईं ओर तीन लाइन वाले मेन्यू में उपलब्ध हैं।",
       disclaimer: "यह निर्माणाधीन पोर्टल है। वास्तविक ऑनलाइन रिकॉर्ड के लिए ऊपर दिए गए बाहरी लिंक उपयोग करें।"
+    },
+    myRecords: {
+      heading: "मेरे भूमि अभिलेख (आधार / फार्मर आईडी)",
+      sub: "पहले आधार कार्ड या फार्मर आईडी से OTP सत्यापन करें, फिर अपने नाम दर्ज सभी भूमि अभिलेख देखें।",
+      step1: "पहचान दर्ज करें",
+      step2: "OTP सत्यापन",
+      step3: "भूमि अभिलेख",
+      s1Title: "पहचान सत्यापन चुनें",
+      s1Sub: "आधार कार्ड (12 अंक) या फार्मर आईडी चुनकर OTP मँगाएँ।",
+      typeAadhaar: "आधार कार्ड (Aadhaar)",
+      typeFarmer: "फार्मर आईडी (Farmer ID)",
+      aadhaarLabel: "आधार कार्ड नंबर (12 अंक)",
+      farmerLabel: "फार्मर आईडी (Farmer ID)",
+      aadhaarPh: "XXXX XXXX XXXX",
+      farmerPh: "उदाहरण: RJ-2025-88421",
+      aadhaarHint: "उदाहरण: 2345 6789 0123 (परीक्षण हेतु कोई भी 12 अंक दर्ज करें)",
+      farmerHint: "उदाहरण: RJ-2025-88421 (6 से 16 अक्षर/अंक दर्ज करें)",
+      sendOtpBtn: "OTP भेजें",
+      fillSampleBtn: "उदाहरण भरें",
+      demoNotice: "प्रीव्यू सत्यापन: यह पोर्टल अभी निर्माणाधीन है और लाइव UIDAI या AgriStack OTP सर्वर से जुड़ा नहीं है। अगले चरण में स्क्रीन पर प्रीव्यू OTP दिखाया जाएगा और नमूना भूमि अभिलेख प्रदर्शित होंगे।",
+      s2Title: "OTP सत्यापन",
+      sentToPrefix: "पंजीकृत मोबाइल पर OTP भेजा गया:",
+      previewOtpLabel: "प्रीव्यू OTP कोड:",
+      autoFillOtpBtn: "ऑटो-फिल करें",
+      enterOtpLabel: "6 अंकों का OTP दर्ज करें",
+      resendReady: "OTP फिर से भेजें",
+      resendWait: "OTP पुनः भेजें:",
+      changeIdBtn: "ID बदलें",
+      verifyOtpBtn: "OTP सत्यापित करें और रिकॉर्ड देखें",
+      verifiedTag: "OTP सत्यापित",
+      verifyAnotherBtn: "दूसरा ID सत्यापित करें",
+      recordsTableTitle: "आपके नाम दर्ज सभी भूमि अभिलेख",
+      allDistricts: "सभी जिले",
+      thLocation: "जिला / तहसील / गाँव",
+      thKhata: "खाता सं.",
+      thKhasra: "खसरा सं.",
+      thArea: "क्षेत्रफल (हेक्टेयर)",
+      thLandType: "भूमि किस्म",
+      thShare: "हिस्सा",
+      thAction: "देखें",
+      openJamabandi: "जमाबंदी",
+      openMap: "नक्शा",
+      kpiAccounts: "कुल खाते",
+      kpiPlots: "कुल खसरे",
+      kpiArea: "कुल क्षेत्रफल (हेक्टेयर)",
+      kpiDistricts: "जुड़े जिले",
+      verifiedBy: "सत्यापन माध्यम:",
+      verifiedAt: "सत्यापन समय:",
+      valAadhaar: "कृपया सही 12 अंकों का आधार कार्ड नंबर दर्ज करें।",
+      valFarmer: "कृपया सही फार्मर आईडी दर्ज करें (कम से कम 6 अक्षर या अंक)।",
+      valOtpLen: "कृपया पूरा 6 अंकों का OTP दर्ज करें।",
+      valOtpWrong: "गलत OTP। कृपया स्क्रीन पर दिखाया गया 6 अंकों का प्रीव्यू OTP दर्ज करें।",
+      otpSentToast: "प्रीव्यू OTP सफलतापूर्वक भेजा गया।",
+      otpResentToast: "नया प्रीव्यू OTP भेजा गया।",
+      otpVerifiedToast: "OTP सत्यापन सफल! आपके भूमि अभिलेख दिख रहे हैं।",
+      recordsDisclaimerHtml: "ये UI परीक्षण के लिए प्रदर्शित नमूना भूमि अभिलेख हैं। वास्तविक एवं कानूनी रूप से मान्य रिकॉर्ड देखने के लिए <a href=\"https://apnakhata.rajasthan.gov.in/\" target=\"_blank\" rel=\"noopener\">राजस्थान के आधिकारिक अपना खाता पोर्टल</a> पर जाएँ।",
+      landIrrigated: "सिंचित कृषि (चाही)",
+      landBarani: "बारानी कृषि",
+      landOrchard: "बागवानी / कृषि",
+      landResidential: "आवासीय भूखंड (आबादी)"
     },
     jamabandi: {
       heading: "जमाबंदी नकल देखें",
@@ -2515,6 +3421,7 @@ const I18N = {
       menuOpen: "Open menu",
       menuClose: "Close menu",
       emblemAlt: "Land Records Portal Emblem",
+      emblemCaption: "Rajasthan Government",
       govtLabel: "Govt. of Rajasthan",
       govtRight: "Under Development",
       title: "Land Records Portal",
@@ -2535,6 +3442,7 @@ const I18N = {
     nav: {
       home: "Home",
       jamabandi: "Jamabandi Copy",
+      myRecords: "My Land Records",
       map: "Bhu-Naksha",
       mutation: "Mutation",
       status: "Application Status",
@@ -2589,6 +3497,66 @@ const I18N = {
       districtFootnote: "District, tehsil, and gram panchayat lists are compiled from publicly available administrative references.",
       hintHtml: "<b>All other features</b> are available in the three-line menu at the top left.",
       disclaimer: "This portal is under development. Use the external links above for live online maps and records."
+    },
+    myRecords: {
+      heading: "My Land Records (Aadhaar / Farmer ID)",
+      sub: "First verify your Aadhaar Card or Farmer ID via OTP to view all land records registered in your name.",
+      step1: "Enter ID",
+      step2: "OTP Verification",
+      step3: "Land Records",
+      s1Title: "Choose Verification ID",
+      s1Sub: "Select Aadhaar Card (12 digits) or Farmer ID to receive an OTP.",
+      typeAadhaar: "Aadhaar Card",
+      typeFarmer: "Farmer ID",
+      aadhaarLabel: "Aadhaar Card Number (12 digits)",
+      farmerLabel: "Farmer ID",
+      aadhaarPh: "XXXX XXXX XXXX",
+      farmerPh: "Example: RJ-2025-88421",
+      aadhaarHint: "Example: 2345 6789 0123 (Enter any 12 digits to test)",
+      farmerHint: "Example: RJ-2025-88421 (6 to 16 letters/digits)",
+      sendOtpBtn: "Send OTP",
+      fillSampleBtn: "Fill Sample",
+      demoNotice: "Preview Verification: This portal is under development and not connected to live UIDAI or AgriStack OTP servers. A preview OTP will be displayed on screen in the next step along with sample land records.",
+      s2Title: "OTP Verification",
+      sentToPrefix: "OTP sent to linked mobile:",
+      previewOtpLabel: "Preview OTP Code:",
+      autoFillOtpBtn: "Auto-fill",
+      enterOtpLabel: "Enter 6-digit OTP",
+      resendReady: "Resend OTP",
+      resendWait: "Resend OTP in:",
+      changeIdBtn: "Change ID",
+      verifyOtpBtn: "Verify OTP & View Records",
+      verifiedTag: "OTP Verified",
+      verifyAnotherBtn: "Verify Another ID",
+      recordsTableTitle: "All Land Records in Your Name",
+      allDistricts: "All Districts",
+      thLocation: "District / Tehsil / Village",
+      thKhata: "Khata No.",
+      thKhasra: "Khasra No.",
+      thArea: "Area (Hectares)",
+      thLandType: "Land Type",
+      thShare: "Share",
+      thAction: "Open",
+      openJamabandi: "Jamabandi",
+      openMap: "Map",
+      kpiAccounts: "Total Accounts",
+      kpiPlots: "Total Khasra Plots",
+      kpiArea: "Total Area (Ha)",
+      kpiDistricts: "Linked Districts",
+      verifiedBy: "Verified via:",
+      verifiedAt: "Verified at:",
+      valAadhaar: "Please enter a valid 12-digit Aadhaar Card number.",
+      valFarmer: "Please enter a valid Farmer ID (at least 6 letters or digits).",
+      valOtpLen: "Please enter the complete 6-digit OTP.",
+      valOtpWrong: "Incorrect OTP. Please enter the 6-digit preview OTP shown on screen.",
+      otpSentToast: "Preview OTP sent successfully.",
+      otpResentToast: "New preview OTP sent.",
+      otpVerifiedToast: "OTP verified! Displaying your land records.",
+      recordsDisclaimerHtml: "These are sample land records displayed for UI testing. Visit the <a href=\"https://apnakhata.rajasthan.gov.in/\" target=\"_blank\" rel=\"noopener\">official Rajasthan Apna Khata portal</a> for real, legally valid records.",
+      landIrrigated: "Irrigated Agri (Chahi)",
+      landBarani: "Rainfed Agri (Barani)",
+      landOrchard: "Orchard / Agri",
+      landResidential: "Residential Plot (Abadi)"
     },
     jamabandi: {
       heading: "View Jamabandi Copy",
@@ -2922,7 +3890,7 @@ function popOverlayToken(name) {
 }
 
 let currentPage = "home";
-const validPages = new Set(["home", "jamabandi", "map", "mutation", "status", "services", "settings"]);
+const validPages = new Set(["home", "jamabandi", "myRecords", "map", "mutation", "status", "services", "settings", "rotationSettings"]);
 let pageHistoryDepth = 0;
 
 function getPageFromEvent(e) {
@@ -3633,6 +4601,8 @@ function applyLanguage(lang, notify = false) {
   if (typeof renderJamabandiLocationBanner === 'function') renderJamabandiLocationBanner();
   if (typeof syncJbModePills === 'function') syncJbModePills();
   if (typeof updateThemeLabels === 'function') updateThemeLabels();
+  if (typeof updateRotationLabels === 'function') updateRotationLabels();
+  if (typeof refreshMyRecordsLanguage === 'function') refreshMyRecordsLanguage();
   if (overlayState.districtOpen && activeDistrictKey) {
     const info = getDistrictFullInfo(activeDistrictKey);
     const saved = getAllDistrictDetails()[activeDistrictKey];
@@ -4450,6 +5420,555 @@ if ($("themeToggleSwitch")) {
   });
 }
 
+/* ---------------------------------------------------------
+   Ashoka Pillar Rotation Settings Page & Controls
+--------------------------------------------------------- */
+const ROT_PRESETS = {
+  off: 0,
+  min: 0.0015,
+  normal: 0.004,
+  max: 0.022
+};
+
+function getRotPresetKey(speed) {
+  if (speed <= 0.0001) return "off";
+  if (Math.abs(speed - ROT_PRESETS.min) < 0.0004) return "min";
+  if (Math.abs(speed - ROT_PRESETS.normal) < 0.0006) return "normal";
+  if (Math.abs(speed - ROT_PRESETS.max) < 0.002) return "max";
+  return "custom";
+}
+
+function getRotLabel(key) {
+  const isEn = currentLang === "en";
+  const map = {
+    off: isEn ? "Off" : "बंद",
+    min: isEn ? "Minimum" : "न्यूनतम",
+    normal: isEn ? "Normal" : "सामान्य",
+    max: isEn ? "Maximum" : "अधिकतम",
+    custom: isEn ? "Custom" : "कस्टम"
+  };
+  return map[key] || map.normal;
+}
+
+function updateRotationLabels() {
+  const isEn = currentLang === "en";
+  const speed = window.Ashoka3DController ? window.Ashoka3DController.getSpeed() : ROT_PRESETS.normal;
+  const presetKey = getRotPresetKey(speed);
+  const presetLabel = getRotLabel(presetKey);
+  const setTxt = (id, val) => { const el = $(id); if (el) el.textContent = val; };
+
+  setTxt("rotRowTitle", isEn ? "Ashoka Pillar Rotation" : "अशोक स्तंभ रोटेशन");
+  setTxt("rotRowSub", isEn ? "Switch rotation to minimum or maximum in one click" : "मॉडल के घूमने की गति एक क्लिक में बदलें");
+  setTxt("rotRowBadge", presetLabel);
+  setTxt("rotBackText", isEn ? "Back to Settings" : "सेटिंग्स पर वापस");
+  setTxt("rotPageHeading", isEn ? "Ashoka Pillar Rotation" : "अशोक स्तंभ रोटेशन");
+  setTxt("rotPageSub", isEn
+    ? "Control the rotation speed of the 3D Ashoka Pillar in the header with one click, matching your active theme."
+    : "हेडर में दिखने वाले 3D अशोक स्तंभ की घूमने की गति को एक क्लिक में न्यूनतम, सामान्य या अधिकतम करें।");
+  setTxt("rotCardTitle", isEn ? "One-Click Speed Selection" : "एक-क्लिक गति चयन");
+  setTxt("rotCardCurrent", (isEn ? "Current status: " : "वर्तमान स्थिति: ") + presetLabel);
+  setTxt("rotSpeedReadout", speed.toFixed(4).replace(/\.?0+$/, "") + "x");
+  setTxt("rotLblOff", getRotLabel("off"));
+  setTxt("rotLblMin", getRotLabel("min"));
+  setTxt("rotLblNormal", getRotLabel("normal"));
+  setTxt("rotLblMax", getRotLabel("max"));
+  setTxt("rotQuickMinTxt", isEn ? "One Click: Minimum" : "एक क्लिक: न्यूनतम");
+  setTxt("rotQuickMaxTxt", isEn ? "One Click: Maximum" : "एक क्लिक: अधिकतम");
+  setTxt("rotSliderLabel", isEn ? "Fine Control (Speed Slider)" : "बारीक नियंत्रण (स्पीड स्लाइडर)");
+  setTxt("rotSliderVal", speed.toFixed(4));
+
+  const slider = $("rotSpeedSlider");
+  if (slider) slider.value = String(speed);
+
+  document.querySelectorAll("[data-rot-preset]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-rot-preset") === presetKey);
+  });
+}
+
+function setRotationSpeed(speed, notify = true) {
+  if (!window.Ashoka3DController) return;
+  const val = window.Ashoka3DController.setSpeed(speed);
+  updateRotationLabels();
+  if (notify) {
+    const label = getRotLabel(getRotPresetKey(val));
+    showToast(
+      currentLang === "en"
+        ? `Ashoka Pillar rotation set to ${label}.`
+        : `अशोक स्तंभ रोटेशन "${label}" सेट हो गया।`,
+      "success"
+    );
+  }
+}
+
+if ($("openRotationSettingsBtn")) {
+  $("openRotationSettingsBtn").addEventListener("click", () => {
+    updateRotationLabels();
+    showPage("rotationSettings");
+  });
+}
+if ($("backFromRotationBtn")) {
+  $("backFromRotationBtn").addEventListener("click", () => {
+    showPage("settings");
+  });
+}
+document.querySelectorAll("[data-rot-preset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const k = btn.getAttribute("data-rot-preset");
+    if (Object.prototype.hasOwnProperty.call(ROT_PRESETS, k)) {
+      setRotationSpeed(ROT_PRESETS[k], true);
+    }
+  });
+});
+if ($("rotOneClickMin")) {
+  $("rotOneClickMin").addEventListener("click", () => setRotationSpeed(ROT_PRESETS.min, true));
+}
+if ($("rotOneClickMax")) {
+  $("rotOneClickMax").addEventListener("click", () => setRotationSpeed(ROT_PRESETS.max, true));
+}
+if ($("rotSpeedSlider")) {
+  $("rotSpeedSlider").addEventListener("input", e => {
+    setRotationSpeed(parseFloat(e.target.value), false);
+  });
+}
+updateRotationLabels();
+
+
+/* ---------------------------------------------------------
+   My Land Records (Aadhaar Card / Farmer ID + OTP Flow)
+--------------------------------------------------------- */
+const mrState = {
+  idType: "aadhaar", // "aadhaar" | "farmer"
+  rawId: "",
+  maskedId: "",
+  maskedMobile: "",
+  otpCode: "",
+  step: 1,
+  resendSec: 0,
+  resendTimer: null,
+  verifiedAt: "",
+  ownerProfile: null,
+  selectedDistrictFilter: "ALL"
+};
+
+const mrSampleOwners = [
+  {
+    hi: "रामपाल सिंह चौधरी",
+    en: "Rampal Singh Choudhary",
+    mobileLast: "7842",
+    records: [
+      { dist: "जोधपुर", tehsil: "जोधपुर", village: "दईजर", khata: "KH-1042", khasra: "125/2", area: 1.8500, landKey: "landIrrigated", share: "1/2" },
+      { dist: "जोधपुर", tehsil: "जोधपुर", village: "दईजर", khata: "KH-1042", khasra: "126/1", area: 0.9400, landKey: "landBarani", share: "1/2" },
+      { dist: "जोधपुर", tehsil: "ओसियां", village: "मथानिया", khata: "KH-2189", khasra: "412/3", area: 2.1200, landKey: "landIrrigated", share: "1/1" },
+      { dist: "पाली", tehsil: "रोहट", village: "रोहट", khata: "KH-0574", khasra: "88/4", area: 0.6800, landKey: "landOrchard", share: "1/3" }
+    ]
+  },
+  {
+    hi: "सुनीता देवी शर्मा",
+    en: "Sunita Devi Sharma",
+    mobileLast: "3915",
+    records: [
+      { dist: "अजमेर", tehsil: "किशनगढ़", village: "सिलोरा", khata: "KH-3310", khasra: "214/1", area: 1.4200, landKey: "landIrrigated", share: "1/1" },
+      { dist: "अजमेर", tehsil: "किशनगढ़", village: "तिलोनिया", khata: "KH-3310", khasra: "219", area: 0.7600, landKey: "landBarani", share: "1/2" },
+      { dist: "जयपुर", tehsil: "जयपुर", village: "कालवाड़", khata: "KH-4902", khasra: "54/2", area: 0.1500, landKey: "landResidential", share: "1/1" }
+    ]
+  },
+  {
+    hi: "महेश कुमार जाट",
+    en: "Mahesh Kumar Jat",
+    mobileLast: "6209",
+    records: [
+      { dist: "बीकानेर", tehsil: "बीकानेर", village: "बीछवाल", khata: "KH-7120", khasra: "308/2", area: 2.6500, landKey: "landIrrigated", share: "1/2" },
+      { dist: "बीकानेर", tehsil: "बीकानेर", village: "बीछवाल", khata: "KH-7120", khasra: "309/1", area: 1.3200, landKey: "landBarani", share: "1/2" },
+      { dist: "नागौर", tehsil: "मेड़ता", village: "गोटन", khata: "KH-1844", khasra: "97/3", area: 1.1800, landKey: "landBarani", share: "1/1" },
+      { dist: "जोधपुर", tehsil: "जोधपुर", village: "करवड़", khata: "KH-6021", khasra: "176/2", area: 0.8900, landKey: "landOrchard", share: "1/4" }
+    ]
+  }
+];
+
+function mrHashString(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = ((h << 5) - h) + str.charCodeAt(i);
+    h |= 0;
+  }
+  return Math.abs(h);
+}
+
+function mrFormatAadhaar(val) {
+  const digits = val.replace(/\D/g, "").slice(0, 12);
+  return digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+}
+
+function mrMaskId(idType, raw) {
+  if (idType === "aadhaar") {
+    const d = raw.replace(/\D/g, "");
+    return "XXXX XXXX " + d.slice(-4);
+  }
+  const clean = raw.toUpperCase().trim();
+  if (clean.length <= 4) return clean;
+  return clean.slice(0, 3) + "****" + clean.slice(-4);
+}
+
+function mrSetStep(stepNum) {
+  mrState.step = stepNum;
+  const s1 = $("mrStep1Card"), s2 = $("mrStep2Card"), s3 = $("mrStep3Card");
+  if (s1) s1.hidden = stepNum !== 1;
+  if (s2) s2.hidden = stepNum !== 2;
+  if (s3) s3.hidden = stepNum !== 3;
+
+  document.querySelectorAll("[data-mr-step-ind]").forEach(el => {
+    const n = Number(el.getAttribute("data-mr-step-ind"));
+    el.classList.toggle("active", n === stepNum);
+    el.classList.toggle("done", n < stepNum);
+  });
+  document.querySelectorAll("[data-mr-sep]").forEach(el => {
+    const n = Number(el.getAttribute("data-mr-sep"));
+    el.classList.toggle("done", n < stepNum);
+  });
+}
+
+function mrSyncIdTypeUI() {
+  const input = $("mrIdInput");
+  const label = $("mrIdLabel");
+  const hint = $("mrIdHint");
+  document.querySelectorAll("[data-mr-idtype]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-mr-idtype") === mrState.idType);
+  });
+  if (!input || !label || !hint) return;
+  if (mrState.idType === "aadhaar") {
+    label.textContent = t("myRecords.aadhaarLabel");
+    input.placeholder = t("myRecords.aadhaarPh");
+    input.setAttribute("inputmode", "numeric");
+    input.setAttribute("maxlength", "14");
+    hint.textContent = t("myRecords.aadhaarHint");
+    input.value = mrFormatAadhaar(input.value);
+  } else {
+    label.textContent = t("myRecords.farmerLabel");
+    input.placeholder = t("myRecords.farmerPh");
+    input.setAttribute("inputmode", "text");
+    input.setAttribute("maxlength", "16");
+    hint.textContent = t("myRecords.farmerHint");
+    input.value = input.value.replace(/\s+/g, "").toUpperCase();
+  }
+}
+
+function mrUpdateResendBtn() {
+  const btn = $("mrResendOtpBtn");
+  if (!btn) return;
+  if (mrState.resendSec > 0) {
+    btn.disabled = true;
+    btn.textContent = `${t("myRecords.resendWait")} ${mrState.resendSec}s`;
+  } else {
+    btn.disabled = false;
+    btn.textContent = t("myRecords.resendReady");
+  }
+}
+
+function mrStartResendTimer() {
+  clearInterval(mrState.resendTimer);
+  mrState.resendSec = 30;
+  mrUpdateResendBtn();
+  mrState.resendTimer = setInterval(() => {
+    mrState.resendSec--;
+    if (mrState.resendSec <= 0) {
+      mrState.resendSec = 0;
+      clearInterval(mrState.resendTimer);
+    }
+    mrUpdateResendBtn();
+  }, 1000);
+}
+
+function mrClearOtpBoxes() {
+  document.querySelectorAll(".mr-otp-digit").forEach(inp => { inp.value = ""; });
+}
+
+function mrGetEnteredOtp() {
+  return Array.from(document.querySelectorAll(".mr-otp-digit")).map(i => i.value.trim()).join("");
+}
+
+function mrGenerateOtp() {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+function mrUpdateOtpHeader() {
+  const sentTo = $("mrOtpSentTo");
+  if (sentTo) {
+    sentTo.textContent = `${t("myRecords.sentToPrefix")} ${mrState.maskedMobile} (${mrState.maskedId})`;
+  }
+  const codeEl = $("mrPreviewOtpCode");
+  if (codeEl) codeEl.textContent = mrState.otpCode || "------";
+  mrUpdateResendBtn();
+}
+
+function mrRenderVerifiedRecords() {
+  const profile = mrState.ownerProfile;
+  if (!profile) return;
+
+  const ownerName = currentLang === "en" ? profile.en : profile.hi;
+  const idTypeLabel = mrState.idType === "aadhaar" ? t("myRecords.typeAadhaar") : t("myRecords.typeFarmer");
+  $("mrOwnerName").textContent = ownerName;
+  $("mrOwnerMeta").textContent = `${t("myRecords.verifiedBy")} ${idTypeLabel} (${mrState.maskedId}) · ${t("myRecords.verifiedAt")} ${mrState.verifiedAt}`;
+
+  const allRecs = profile.records;
+  const uniqueAccounts = new Set(allRecs.map(r => r.khata)).size;
+  const uniqueDists = Array.from(new Set(allRecs.map(r => r.dist)));
+  const totalArea = allRecs.reduce((sum, r) => sum + r.area, 0);
+
+  $("mrKpiGrid").innerHTML =
+    `<div class="info"><small>${escapeHtml(t("myRecords.kpiAccounts"))}</small><b>${uniqueAccounts}</b></div>` +
+    `<div class="info"><small>${escapeHtml(t("myRecords.kpiPlots"))}</small><b>${allRecs.length}</b></div>` +
+    `<div class="info"><small>${escapeHtml(t("myRecords.kpiArea"))}</small><b>${totalArea.toFixed(4)}</b></div>` +
+    `<div class="info"><small>${escapeHtml(t("myRecords.kpiDistricts"))}</small><b>${uniqueDists.length}</b></div>`;
+
+  // District filter pills
+  const filterWrap = $("mrDistrictFilter");
+  filterWrap.innerHTML = "";
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "mr-filter-pill" + (mrState.selectedDistrictFilter === "ALL" ? " active" : "");
+  allBtn.textContent = t("myRecords.allDistricts");
+  allBtn.addEventListener("click", () => {
+    mrState.selectedDistrictFilter = "ALL";
+    mrRenderVerifiedRecords();
+  });
+  filterWrap.appendChild(allBtn);
+
+  uniqueDists.forEach(dKey => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "mr-filter-pill" + (mrState.selectedDistrictFilter === dKey ? " active" : "");
+    b.textContent = getDistrictLabel(dKey);
+    b.addEventListener("click", () => {
+      mrState.selectedDistrictFilter = dKey;
+      mrRenderVerifiedRecords();
+    });
+    filterWrap.appendChild(b);
+  });
+
+  const shown = mrState.selectedDistrictFilter === "ALL"
+    ? allRecs
+    : allRecs.filter(r => r.dist === mrState.selectedDistrictFilter);
+
+  const tbody = $("mrRecordsBody");
+  tbody.innerHTML = shown.map((r, idx) => {
+    const locStr = `${getDistrictLabel(r.dist)} / ${getTehsilLabel(r.dist, r.tehsil)} / ${getVillageLabel(r.village)}`;
+    return (
+      `<tr>` +
+      `<td>${escapeHtml(locStr)}</td>` +
+      `<td><b>${escapeHtml(r.khata)}</b></td>` +
+      `<td>${escapeHtml(r.khasra)}</td>` +
+      `<td>${r.area.toFixed(4)}</td>` +
+      `<td>${escapeHtml(t("myRecords." + r.landKey))}</td>` +
+      `<td>${escapeHtml(r.share)}</td>` +
+      `<td class="mr-td-action"><div class="mr-row-actions">` +
+      `<button type="button" class="mr-mini-btn" data-mr-open-jb="${idx}">${escapeHtml(t("myRecords.openJamabandi"))}</button>` +
+      `<button type="button" class="mr-mini-btn" data-mr-open-map="${idx}">${escapeHtml(t("myRecords.openMap"))}</button>` +
+      `</div></td>` +
+      `</tr>`
+    );
+  }).join("");
+
+  tbody.querySelectorAll("[data-mr-open-jb]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const r = shown[Number(btn.getAttribute("data-mr-open-jb"))];
+      if (!r) return;
+      openJamabandiWithLocation(r.dist, r.tehsil, "", r.village);
+      $("searchType").value = "khasra";
+      AppSelect.sync("searchType");
+      syncJbModePills();
+      updateSearchPlaceholder();
+      $("searchValue").value = r.khasra;
+    });
+  });
+
+  tbody.querySelectorAll("[data-mr-open-map]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const r = shown[Number(btn.getAttribute("data-mr-open-map"))];
+      if (!r) return;
+      showPage("map");
+      if (locationData[r.dist]) {
+        $("mapDistrict").value = r.dist;
+        AppSelect.sync("mapDistrict");
+        updateTehsilOptions("mapDistrict", "mapTehsil", "mapVillage", false);
+        if (locationData[r.dist].tehsils[r.tehsil]) {
+          $("mapTehsil").value = r.tehsil;
+          AppSelect.sync("mapTehsil");
+          $("mapTehsil").dispatchEvent(new Event("change"));
+          $("mapVillage").value = r.village;
+          AppSelect.sync("mapVillage");
+        }
+      }
+      $("khasra").value = r.khasra;
+    });
+  });
+}
+
+function refreshMyRecordsLanguage() {
+  mrSyncIdTypeUI();
+  if (mrState.step === 2) mrUpdateOtpHeader();
+  if (mrState.step === 3 && mrState.ownerProfile) mrRenderVerifiedRecords();
+}
+
+// Bind mode pills
+document.querySelectorAll("[data-mr-idtype]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mrState.idType = btn.getAttribute("data-mr-idtype");
+    $("mrIdInput").value = "";
+    mrSyncIdTypeUI();
+    $("mrIdInput").focus();
+  });
+});
+
+// Format Aadhaar input nicely
+if ($("mrIdInput")) {
+  $("mrIdInput").addEventListener("input", e => {
+    if (mrState.idType === "aadhaar") {
+      e.target.value = mrFormatAadhaar(e.target.value);
+    } else {
+      e.target.value = e.target.value.replace(/[^a-zA-Z0-9\-_]/g, "").toUpperCase().slice(0, 16);
+    }
+  });
+}
+
+if ($("mrFillSampleIdBtn")) {
+  $("mrFillSampleIdBtn").addEventListener("click", () => {
+    $("mrIdInput").value = mrState.idType === "aadhaar" ? "2345 6789 0123" : "RJ-2025-88421";
+  });
+}
+
+// Send OTP
+if ($("mrSendOtpBtn")) {
+  $("mrSendOtpBtn").addEventListener("click", () => {
+    const raw = ($("mrIdInput").value || "").trim();
+    if (mrState.idType === "aadhaar") {
+      const digits = raw.replace(/\D/g, "");
+      if (!/^\d{12}$/.test(digits)) {
+        AppModal.error(t("modal.validationTitle"), t("myRecords.valAadhaar"));
+        return;
+      }
+      mrState.rawId = digits;
+    } else {
+      const clean = raw.replace(/\s+/g, "").toUpperCase();
+      if (!/^[A-Z0-9\-_]{6,16}$/.test(clean)) {
+        AppModal.error(t("modal.validationTitle"), t("myRecords.valFarmer"));
+        return;
+      }
+      mrState.rawId = clean;
+    }
+
+    const idx = mrHashString(mrState.rawId) % mrSampleOwners.length;
+    mrState.ownerProfile = mrSampleOwners[idx];
+    mrState.maskedId = mrMaskId(mrState.idType, mrState.rawId);
+    mrState.maskedMobile = "+91 •••••• " + mrState.ownerProfile.mobileLast;
+    mrState.otpCode = mrGenerateOtp();
+    mrState.selectedDistrictFilter = "ALL";
+    mrClearOtpBoxes();
+    mrUpdateOtpHeader();
+    mrStartResendTimer();
+    mrSetStep(2);
+    showToast(t("myRecords.otpSentToast"), "info");
+    const firstBox = document.querySelector(".mr-otp-digit[data-otp-idx='0']");
+    if (firstBox) setTimeout(() => firstBox.focus(), 60);
+  });
+}
+
+// OTP digit auto-advance, backspace & paste handling
+const mrOtpInputs = Array.from(document.querySelectorAll(".mr-otp-digit"));
+mrOtpInputs.forEach((inp, i) => {
+  inp.addEventListener("input", () => {
+    inp.value = inp.value.replace(/\D/g, "").slice(0, 1);
+    if (inp.value && i < mrOtpInputs.length - 1) mrOtpInputs[i + 1].focus();
+  });
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Backspace" && !inp.value && i > 0) {
+      mrOtpInputs[i - 1].focus();
+    } else if (e.key === "Enter") {
+      $("mrVerifyOtpBtn").click();
+    }
+  });
+  inp.addEventListener("paste", e => {
+    const text = (e.clipboardData || window.clipboardData).getData("text") || "";
+    const digits = text.replace(/\D/g, "").slice(0, 6);
+    if (!digits) return;
+    e.preventDefault();
+    digits.split("").forEach((ch, idx) => {
+      if (mrOtpInputs[idx]) mrOtpInputs[idx].value = ch;
+    });
+    const nextIdx = Math.min(digits.length, mrOtpInputs.length - 1);
+    mrOtpInputs[nextIdx].focus();
+  });
+});
+
+if ($("mrAutoFillOtpBtn")) {
+  $("mrAutoFillOtpBtn").addEventListener("click", () => {
+    mrState.otpCode.split("").forEach((ch, idx) => {
+      if (mrOtpInputs[idx]) mrOtpInputs[idx].value = ch;
+    });
+    if (mrOtpInputs[5]) mrOtpInputs[5].focus();
+  });
+}
+
+if ($("mrResendOtpBtn")) {
+  $("mrResendOtpBtn").addEventListener("click", () => {
+    if (mrState.resendSec > 0) return;
+    mrState.otpCode = mrGenerateOtp();
+    mrClearOtpBoxes();
+    mrUpdateOtpHeader();
+    mrStartResendTimer();
+    showToast(t("myRecords.otpResentToast"), "info");
+  });
+}
+
+if ($("mrChangeIdBtn")) {
+  $("mrChangeIdBtn").addEventListener("click", () => {
+    clearInterval(mrState.resendTimer);
+    mrClearOtpBoxes();
+    mrSetStep(1);
+    $("mrIdInput").focus();
+  });
+}
+
+if ($("mrVerifyOtpBtn")) {
+  $("mrVerifyOtpBtn").addEventListener("click", () => {
+    const entered = mrGetEnteredOtp();
+    if (entered.length !== 6) {
+      AppModal.warning(t("modal.validationTitle"), t("myRecords.valOtpLen"));
+      return;
+    }
+    if (entered !== mrState.otpCode) {
+      AppModal.error(t("modal.badgeError"), t("myRecords.valOtpWrong"));
+      return;
+    }
+    clearInterval(mrState.resendTimer);
+    const now = new Date();
+    mrState.verifiedAt = now.toLocaleString(currentLang === "en" ? "en-IN" : "hi-IN", {
+      day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+    });
+    mrSetStep(3);
+    mrRenderVerifiedRecords();
+    showToast(t("myRecords.otpVerifiedToast"), "success");
+  });
+}
+
+if ($("mrVerifyAnotherBtn")) {
+  $("mrVerifyAnotherBtn").addEventListener("click", () => {
+    clearInterval(mrState.resendTimer);
+    mrClearOtpBoxes();
+    mrState.otpCode = "";
+    mrState.ownerProfile = null;
+    mrState.selectedDistrictFilter = "ALL";
+    $("mrIdInput").value = "";
+    mrSetStep(1);
+    $("mrIdInput").focus();
+  });
+}
+
+if ($("mrPrintRecordsBtn")) {
+  $("mrPrintRecordsBtn").addEventListener("click", () => window.print());
+}
+
+mrSyncIdTypeUI();
+
 /* Initialize custom in-app select pickers & saved language on startup */
 applyTheme(currentTheme, false);
 updateThemeLabels();
@@ -4461,6 +5980,317 @@ try {
   history.replaceState({ page: initialPage }, "", "#" + initialPage);
   if (initialPage !== "home") showPage(initialPage, false);
 } catch (e) {}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function initAshoka3DEmblem(){
+const wrap = document.getElementById('ashoka3dWrap');
+if (!wrap || typeof THREE === 'undefined') return;
+function getSize(){
+  const w = wrap.clientWidth || 46;
+  const h = wrap.clientHeight || 66;
+  return {w, h};
+}
+const {w: initW, h: initH} = getSize();
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, initW/initH, 0.1, 200);
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+} catch (err) {
+  return;
+}
+renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 2.5), 3.5));
+renderer.setSize(initW, initH);
+renderer.domElement.style.display = 'block';
+renderer.domElement.style.width = '100%';
+renderer.domElement.style.height = '100%';
+renderer.domElement.style.pointerEvents = 'none';
+wrap.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x929298, 0.86));
+const sun = new THREE.DirectionalLight(0xffffff, 0.42);
+scene.add(camera); sun.position.set(3,5,8); camera.add(sun);
+
+/* ---------- materials ---------- */
+const stone = new THREE.MeshLambertMaterial({color:0xeeede9, side:THREE.DoubleSide});
+const shade = new THREE.MeshLambertMaterial({color:0xd8d7d3});
+const ink   = new THREE.MeshBasicMaterial({color:0x111111});
+const edge  = new THREE.LineBasicMaterial({color:0x111111});
+// Cartoon outline: back faces pushed out along the normal
+const outline = new THREE.ShaderMaterial({
+  side:THREE.BackSide,
+  uniforms:{t:{value:0.016}},
+  vertexShader:`uniform float t;
+    void main(){
+      vec4 p = modelViewMatrix*vec4(position,1.0);
+      p.xyz += normalize(normalMatrix*normal)*t;
+      gl_Position = projectionMatrix*p;
+    }`,
+  fragmentShader:`void main(){gl_FragColor=vec4(0.06,0.06,0.06,1.0);}`
+});
+
+/* ---------- helpers ---------- */
+const sphereGeo = new THREE.SphereGeometry(1, 24, 18);
+const V = (x,y,z)=>new THREE.Vector3(x,y,z);
+
+function mesh(parent, geo, mat=stone, line=true){
+  const m = new THREE.Mesh(geo, mat);
+  if(line) m.add(new THREE.Mesh(geo, outline));
+  parent.add(m);
+  return m;
+}
+function ball(parent, x,y,z, sx,sy,sz, mat=stone, line=true){
+  const m = mesh(parent, sphereGeo, mat, line);
+  m.position.set(x,y,z); m.scale.set(sx,sy,sz);
+  return m;
+}
+function cyl(parent, rTop, rBot, h, y, mat=stone, seg=72){
+  const m = mesh(parent, new THREE.CylinderGeometry(rTop,rBot,h,seg), mat);
+  m.position.y = y;
+  return m;
+}
+function stroke(parent, pts, r=0.022){
+  const curve = new THREE.CatmullRomCurve3(pts);
+  return mesh(parent, new THREE.TubeGeometry(curve, pts.length*6, r, 6, false), ink, false);
+}
+function ring(parent, radius, y, tube=0.022){
+  const m = mesh(parent, new THREE.TorusGeometry(radius, tube, 8, 120), ink, false);
+  m.rotation.x = Math.PI/2; m.position.y = y;
+  return m;
+}
+
+const model = new THREE.Group();
+scene.add(model);
+
+/* ---------- base disc ---------- */
+cyl(model, 1.86, 1.9, 0.26, 0.13);
+cyl(model, 1.72, 1.86, 0.2, 0.36);
+
+/* ---------- lotus bell ---------- */
+function profile(v){   // radius of the bell at height v (0..1)
+  return new THREE.CatmullRomCurve3([V(1.45,0,0),V(1.93,0.25,0),V(2.08,0.5,0),V(2.1,0.75,0),V(2.3,1,0)])
+    .getPoint(v).x;
+}
+function petal(angle, halfW, lift, height){
+  const NU=20, NV=30, pos=[], idx=[], left=[], right=[];
+  const width = v => v<0.45
+      ? 0.4 + 0.6*Math.sin(v/0.45*Math.PI/2)
+      : Math.pow(Math.max(0,Math.cos((v-0.45)/0.55*Math.PI/2)),0.65);
+  const point = (u,v)=>{
+    const a = angle + u*halfW*width(v);
+    const r = profile(v) + lift + 0.14*(1-u*u)*Math.sin(Math.PI*(0.1+0.8*v));
+    return V(r*Math.sin(a), 0.5+v*height, r*Math.cos(a));
+  };
+  for(let j=0;j<=NV;j++){
+    for(let i=0;i<=NU;i++){
+      const p = point(i/NU*2-1, j/NV); pos.push(p.x,p.y,p.z);
+    }
+    left.push(point(-1,j/NV)); right.push(point(1,j/NV));
+  }
+  for(let j=0;j<NV;j++) for(let i=0;i<NU;i++){
+    const a=j*(NU+1)+i, b=a+1, c=a+NU+1, d=c+1;
+    idx.push(a,b,c, b,d,c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  g.setIndex(idx); g.computeVertexNormals();
+  mesh(model, g, stone, false);
+  stroke(model, left.concat(right.slice().reverse()), 0.03);
+  const bottom=[]; for(let i=0;i<=8;i++) bottom.push(point(i/4-1,0));
+  stroke(model, bottom, 0.03);
+}
+const core=[]; for(let i=0;i<=20;i++) core.push(new THREE.Vector2(profile(i/20)-0.1, 0.45+i/20*1.35));
+mesh(model, new THREE.LatheGeometry(core,72), shade, false);
+for(let i=0;i<10;i++){
+  petal(i*Math.PI/5,             Math.PI/9.6, 0.04, 1.27);
+  petal(i*Math.PI/5+Math.PI/10,  Math.PI/13,  -0.03, 1.32);
+}
+
+/* ---------- abacus drum ---------- */
+cyl(model, 2.24, 2.17, 0.2, 1.9);
+cyl(model, 2.08, 2.08, 1.3, 2.65);
+cyl(model, 2.18, 2.18, 0.18, 3.33);
+cyl(model, 2.17, 2.22, 0.2, 3.52);
+[1.8,2.0,2.11,3.23,3.43,3.62].forEach(y=>ring(model, 2.2, y));
+for(let i=0;i<90;i++){
+  const a=i/90*Math.PI*2;
+  [2.06,3.33].forEach(y=>ball(model, 2.2*Math.sin(a), y, 2.2*Math.cos(a), .062,.062,.062));
+}
+
+function face(angle){ const g=new THREE.Group(); g.rotation.y=angle; model.add(g); return g; }
+
+/* wheels (Dharma Chakra), 24 spokes */
+for(let k=0;k<4;k++){
+  const g = face(k*Math.PI/2);
+  const w = new THREE.Group(); w.position.set(0,2.69,2.17); g.add(w);
+  const disc = mesh(w, new THREE.CylinderGeometry(0.69,0.69,0.14,64));
+  disc.rotation.x = Math.PI/2;
+  [[0.69,0.032],[0.56,0.024],[0.11,0.028]].forEach(([r,t])=>{
+    mesh(w, new THREE.TorusGeometry(r,t,8,72), ink, false).position.z=0.085;
+  });
+  for(let i=0;i<24;i++){
+    const a=i/24*Math.PI*2;
+    stroke(w, [V(.1*Math.cos(a),.1*Math.sin(a),.09), V(.55*Math.cos(a),.55*Math.sin(a),.09)], 0.015);
+    const b=a+Math.PI/24;
+    ball(w, .625*Math.cos(b), .625*Math.sin(b), .08, .026,.026,.026, ink, false);
+  }
+  ball(w,0,0,.1, .08,.08,.05);
+  // little pillars on both sides
+  [-0.43,0.43].forEach(off=>{
+    const p = face(k*Math.PI/2+off), z=2.12;
+    ball(p,0,2.64,z, .075,.4,.075);
+    [2.2,3.08].forEach(y=>mesh(p,new THREE.BoxGeometry(.2,.12,.14)).position.set(0,y,z));
+  });
+}
+
+/* relief animals: lion, horse, elephant, bull */
+const animals = {
+  horse:[[-50,22],[-44,40],[-26,46],[-22,38],[-6,8],[14,10],[36,12],[46,2],[54,-22],[48,-24],[42,-8],[40,-18],[44,-30],[38,-44],[30,-44],[34,-32],[28,-18],[14,-14],[-4,-14],[-8,-28],[-6,-44],[-14,-44],[-17,-28],[-18,-14],[-22,-22],[-32,-28],[-30,-36],[-36,-36],[-40,-24],[-28,-16],[-28,-4],[-30,14],[-40,20]],
+  lion:[[-54,12],[-52,30],[-40,42],[-20,40],[-6,22],[0,8],[20,8],[38,10],[46,22],[56,30],[54,22],[46,6],[42,-4],[44,-18],[38,-32],[46,-44],[30,-44],[28,-30],[22,-14],[4,-14],[0,-30],[6,-44],[-10,-44],[-14,-28],[-20,-18],[-26,-32],[-24,-44],[-40,-44],[-36,-30],[-36,-8],[-38,8],[-48,6]],
+  bull:[[-52,6],[-48,24],[-54,38],[-44,30],[-36,34],[-34,44],[-30,28],[-18,22],[-4,28],[8,14],[32,14],[46,6],[50,-26],[44,-28],[42,-12],[40,-30],[40,-44],[30,-44],[30,-20],[10,-18],[-6,-20],[-8,-44],[-18,-44],[-20,-20],[-24,-32],[-24,-44],[-34,-44],[-34,-18],[-32,-4],[-38,6],[-46,0]],
+  elephant:[[-56,-40],[-48,-40],[-44,-12],[-48,10],[-40,30],[-22,38],[-8,30],[10,36],[36,30],[48,10],[52,-24],[46,-20],[44,-8],[42,-44],[26,-44],[24,-20],[6,-18],[4,-44],[-12,-44],[-14,-20],[-24,-22],[-26,-44],[-38,-44],[-36,-14],[-40,-6],[-46,-44],[-54,-46]]
+};
+function relief(name, angle){
+  const g = face(angle);
+  const s = new THREE.Shape(animals[name].map(p=>new THREE.Vector2(p[0]*0.0105, p[1]*0.0112)));
+  const geo = new THREE.ExtrudeGeometry(s,{depth:0.17,bevelEnabled:false});
+  const m = mesh(g, geo, stone, false);
+  m.position.set(0,2.69,2.04);
+  const front = animals[name].map(p=>V(p[0]*0.0105, p[1]*0.0112, 0.175));
+  front.push(front[0].clone());
+  for(let i=0;i<front.length-1;i++) stroke(m, [front[i],front[i+1]], 0.017);
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,30), edge));
+  const eye = {horse:[-38,32],lion:[-44,26],bull:[-44,20],elephant:[-34,18]}[name];
+  ball(m, eye[0]*0.0105, eye[1]*0.0112, .185, .028,.028,.02, ink, false);
+  if(name==='lion') [[-30,30],[-24,20],[-30,10],[-20,6],[-16,26],[-12,14]].forEach(p=>
+    ball(m, p[0]*0.0105, p[1]*0.0112, .17, .075,.085,.035));
+  stroke(g, [V(-.55,2.17,2.16), V(0,2.17,2.2), V(.55,2.17,2.16)], .02);
+}
+relief('horse',    Math.PI/4);
+relief('elephant', 3*Math.PI/4);
+relief('bull',     5*Math.PI/4);
+relief('lion',     7*Math.PI/4);
+
+/* ---------- the four lions ---------- */
+function lion(angle){
+  const g = face(angle);
+
+  // front legs and paws
+  [-0.62,0.62].forEach(x=>{
+    const leg = mesh(g, new THREE.CylinderGeometry(.42,.27,2.25,28));
+    leg.position.set(x*0.96, 5.0, 1.45);
+    ball(g, x, 3.95, 1.62, .45,.32,.46);
+    for(let i=0;i<4;i++) ball(g, x-.3+i*.2, 3.82, 1.99, .115,.19,.17);
+  });
+  // body and neck core
+  ball(g, 0,6.4,0.7, 1.02,1.55,0.95);
+  ball(g, 0,7.75,0.85, 0.82,0.95,0.78);
+
+  // mane: rows of overlapping locks
+  const rows = 9;
+  for(let r=0;r<rows;r++){
+    const y = 5.2 + r*0.34;
+    const t = (y-6.55)/1.75;
+    const rad = 1.13*Math.sqrt(Math.max(0.2,1-t*t));
+    for(let i=-5;i<=5;i++){
+      const a = (i + (r%2)*0.5)*0.27;
+      if(Math.abs(a)>1.34) continue;
+      const lock = ball(g, rad*Math.sin(a), y + 0.07*Math.abs(i%2), 0.72+rad*0.93*Math.cos(a), .17,.29,.11);
+      lock.rotation.order='YXZ';
+      lock.rotation.set(-t*0.35, a, 0);
+    }
+  }
+
+  // head
+  const h = new THREE.Group(); h.position.set(0,8.55,1.45); g.add(h);
+  ball(h, 0,0,0, .76,.78,.66);
+  // curls framing the face
+  for(let i=0;i<17;i++){
+    const a = -2.25 + i*4.5/16;
+    ball(h, .76*Math.sin(a), .76*Math.cos(a), .02, .2,.2,.2);
+    ball(h, .7*Math.sin(a), .68*Math.cos(a)-.08, -.33, .25,.25,.25);
+  }
+  // ears
+  [-1,1].forEach(s=>{
+    ball(h, s*.62,.68,.12, .24,.26,.13);
+    ball(h, s*.62,.68,.24, .12,.14,.04, shade);
+  });
+  // eyes and brows
+  [-1,1].forEach(s=>{
+    ball(h, s*.29,.19,.61, .15,.115,.07);
+    ball(h, s*.29,.19,.68, .062,.066,.028, ink, false);
+    ball(h, s*.31,.215,.71, .018,.018,.01, stone, false);
+    stroke(h, [V(s*.09,.29,.69), V(s*.28,.39,.69), V(s*.48,.27,.62)], .028);
+  });
+  // nose bridge and nose
+  ball(h, 0,.02,.66, .17,.3,.2);
+  ball(h, 0,-.11,.93, .2,.11,.09, ink, false);
+  // muzzle
+  [-1,1].forEach(s=>{
+    ball(h, s*.2,-.3,.72, .29,.24,.27);
+    for(let i=0;i<3;i++){
+      stroke(h, [V(s*.14,-.24-i*.085,.99), V(s*.3,-.25-i*.09,.97), V(s*.43,-.27-i*.1,.89)], .009);
+    }
+  });
+  stroke(h, [V(0,-.2,1.0), V(0,-.4,.99)], .018);
+  // open mouth, teeth and chin
+  ball(h, 0,-.55,.62, .34,.17,.24, ink, false);
+  [-.19,.19].forEach(x=>{
+    const f = mesh(h, new THREE.ConeGeometry(.055,.17,10));
+    f.position.set(x,-.52,.88); f.rotation.x=Math.PI;
+    const b = mesh(h, new THREE.ConeGeometry(.045,.12,10));
+    b.position.set(x*.75,-.63,.85);
+  });
+  ball(h, 0,-.72,.6, .3,.17,.27);
+}
+for(let k=0;k<4;k++) lion(k*Math.PI/2);
+ball(model, 0,5.8,0, 1.15,2.1,1.15);   // shared central mass
+
+/* ---------- controls ---------- */
+const TARGET = V(0,4.9,0);
+let yaw=0, pitch=0.04, zoom=1, auto=true;
+/* Interactive click/drag/zoom disabled — rotation is controlled only via Settings */
+function resize3D(){
+  const {w, h} = getSize();
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', resize3D);
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(resize3D).observe(wrap);
+}
+
+renderer.setClearColor(0x000000, 0);
+let rotSpeed = 0.004;
+try {
+  const savedRot = parseFloat(localStorage.getItem('ak_ashoka_rot_speed'));
+  if (!Number.isNaN(savedRot) && savedRot >= 0 && savedRot <= 0.05) rotSpeed = savedRot;
+} catch (e) {}
+window.Ashoka3DController = {
+  getSpeed: () => rotSpeed,
+  setSpeed: (s) => {
+    const val = Math.max(0, Math.min(0.03, Number(s) || 0));
+    rotSpeed = val;
+    auto = val > 0;
+    try { localStorage.setItem('ak_ashoka_rot_speed', String(val)); } catch (e) {}
+    return rotSpeed;
+  }
+};
+(function loop(){
+  requestAnimationFrame(loop);
+  if(auto && rotSpeed > 0) yaw += rotSpeed;
+  const half = Math.tan(camera.fov*Math.PI/360);
+  const dist = zoom*Math.max(5.2/half, 2.75/(half*camera.aspect)) + 1.5;  // fit emblem slot cleanly
+  camera.position.set(
+    TARGET.x+dist*Math.sin(yaw)*Math.cos(pitch),
+    TARGET.y+dist*Math.sin(pitch),
+    TARGET.z+dist*Math.cos(yaw)*Math.cos(pitch));
+  camera.lookAt(TARGET);
+  renderer.render(scene,camera);
+})();
+})();
 </script>
 </body>
 </html>
